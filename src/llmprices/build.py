@@ -89,6 +89,103 @@ def derive_events(docs: list[dict], tracking_start: dict[str, str]) -> list[dict
     return events
 
 
+DIFF_TOLERANCE = 0.005  # ignore rounding noise below 0.5%
+
+
+def build_comparisons(docs: list[dict], provider_order: dict[str, int]) -> tuple[list[dict], dict[str, dict], list[dict]]:
+    """Cross-provider views of the same model.
+
+    Returns (index, per-family detail, differences). The model maker's own API (the provider whose
+    id equals the model's vendor, e.g. anthropic for Claude) is the reference. Differences are only
+    computed between identical model ids on global/first-party endpoints, so dated snapshots or
+    regional premiums are never reported as price differences.
+    """
+    by_family: dict[str, list[dict]] = defaultdict(list)
+    for d in docs:
+        by_family[d["family"]].append(d)
+
+    index, details, differences = [], {}, []
+    for family, fdocs in by_family.items():
+        providers = sorted({d["provider"] for d in fdocs}, key=lambda p: provider_order.get(p, 99))
+        if len(providers) < 2:
+            continue
+        vendor = next((d.get("vendor") for d in fdocs if d.get("vendor")), None)
+        maker = vendor if vendor in providers else None
+        maker_docs = {d["model"]: d for d in fdocs if d["provider"] == maker}
+
+        rows = []
+        for d in sorted(fdocs, key=lambda d: (provider_order.get(d["provider"], 99), d["model"])):
+            for o in d["offers"]:
+                if not _is_open(o):
+                    continue
+                rows.append({"provider": d["provider"], "model": d["model"], **_offer_summary(o)})
+
+        # Reference price per (model, tier, context) from the maker's own API.
+        reference: dict[tuple, dict] = {}
+        for m, md in maker_docs.items():
+            for o in md["offers"]:
+                if _is_open(o):
+                    k = OfferKey.from_dict(o)
+                    reference[(m, k.tier, k.context)] = o["history"][-1]["prices"]
+        for r in rows:
+            ref = reference.get((r["model"], r["tier"], r["context"]))
+            if ref and r["provider"] != maker:
+                r["vs_maker"] = {
+                    f: round(r["prices"][f] / ref[f], 4)
+                    for f in r["prices"]
+                    if f in ref and ref[f] > 0
+                }
+
+        # Unexpected differences: same model id, global/first-party endpoint, different price.
+        grouped: dict[tuple, dict] = {}
+        for r in rows:
+            if r["provider"] == maker or r.get("endpoint") not in (None, "global") or "vs_maker" not in r:
+                continue
+            fields = {f: x for f, x in r["vs_maker"].items() if abs(x - 1) > DIFF_TOLERANCE}
+            if not fields:
+                continue
+            ref = reference[(r["model"], r["tier"], r["context"])]
+            key = (r["provider"], r["model"], r["tier"], r["context"], tuple(sorted(r["prices"].items())))
+            g = grouped.setdefault(key, {
+                "family": family, "model": r["model"], "provider": r["provider"], "maker": maker,
+                "tier": r["tier"], "context": r["context"], "regions": [],
+                "fields": {f: {"maker": ref[f], "provider": r["prices"][f], "ratio": x} for f, x in fields.items()},
+                "since": r["since"], "source": r["source"],
+            })
+            if r.get("region"):
+                g["regions"].append(r["region"])
+        differences += grouped.values()
+
+        def price_range(field):
+            vals = [(r["prices"][field], r["provider"]) for r in rows
+                    if r["tier"] == "standard" and r["context"] in ("all", "short") and field in r["prices"]]
+            if not vals:
+                return None
+            lo, hi = min(vals), max(vals)
+            return {"min": lo[0], "min_provider": lo[1], "max": hi[0], "max_provider": hi[1]}
+
+        name = (maker_docs.get(family) or next(iter(maker_docs.values()), None) or fdocs[0])["name"]
+        n_diff = len(grouped)
+        differs_on = []
+        for prov in providers:
+            ratios = [v["ratio"] for g in grouped.values() if g["provider"] == prov for v in g["fields"].values()]
+            if ratios:
+                direction = "cheaper" if max(ratios) < 1 else "pricier" if min(ratios) > 1 else "mixed"
+                differs_on.append({"provider": prov, "direction": direction})
+        index.append({
+            "family": family, "name": name, "vendor": vendor, "maker": maker, "providers": providers,
+            "models": sorted({d["model"] for d in fdocs}), "offers": len(rows),
+            "input": price_range("input"), "output": price_range("output"), "differences": n_diff,
+            "differs_on": differs_on,
+        })
+        details[family] = {"family": family, "name": name, "vendor": vendor, "maker": maker,
+                           "providers": providers, "rows": rows}
+
+    index.sort(key=lambda x: (-x["differences"], x["family"]))
+    differences.sort(key=lambda g: (min(v["ratio"] for v in g["fields"].values()), g["family"]))
+    return index, details, differences
+
+
 def _write(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, separators=(",", ":"), ensure_ascii=False))
@@ -234,6 +331,19 @@ def build(out: Path, config: dict, models_dir: Path = MODELS_DIR) -> None:
             "feed": "feed.xml",
         },
     }
+    compare_index, compare_details, differences = build_comparisons(docs, order)
+    meta["counts"]["compared_models"] = len(compare_index)
+    meta["counts"]["differences"] = len(differences)
+    meta["endpoints"].update({
+        "compare": "api/v1/compare.json",
+        "compare_model": "api/v1/compare/{family}.json",
+        "differences": "api/v1/differences.json",
+    })
+    _write(api / "compare.json", compare_index)
+    for fam, detail in compare_details.items():
+        _write(api / "compare" / f"{fam}.json", detail)
+    _write(api / "differences.json", differences)
+
     _write(api / "index.json", meta)
     _write(api / "providers.json", providers)
     _write(api / "models.json", models_index)

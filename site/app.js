@@ -24,7 +24,7 @@
   };
 
   const state = {
-    meta: null, providers: [], models: [], changes: null, cache: new Map(),
+    meta: null, providers: [], models: [], changes: null, compare: null, differences: null, cache: new Map(),
     filter: { q: "", provider: "all", retired: false, sort: "provider", dir: 1, inTok: "", outTok: "" },
   };
   const app = document.getElementById("app");
@@ -74,6 +74,8 @@
       a.classList.toggle("active", a.dataset.nav === (view || "prices") || (view === "model" && a.dataset.nav === "prices")));
     try {
       if (view === "model" && rest.length >= 2) await renderModel(rest[0], decodeURIComponent(rest.slice(1).join("/")));
+      else if (view === "compare" && rest.length) await renderCompareModel(decodeURIComponent(rest.join("/")));
+      else if (view === "compare") await renderCompare();
       else if (view === "changes") await renderChanges();
       else if (view === "api") renderApi();
       else renderPrices();
@@ -232,7 +234,8 @@
         <aside class="card panel">
           <h2>Same model elsewhere</h2>
           ${also.length ? `<div class="also-on">${also.map((r) => `<a href="#/model/${esc(r.provider)}/${encodeURIComponent(r.model)}">${provBadge(r.provider)}<span class="price">${r.headline ? `${moneyText(r.headline.prices.input)} / ${moneyText(r.headline.prices.output)}` : "not sold"}</span></a>`).join("")}</div>
-          <p class="note">Input / output headline price per 1M tokens.</p>` : `<p class="note">Not found on other tracked providers.</p>`}
+          <p class="note">Input / output headline price per 1M tokens.</p>
+          <a class="btn-link" href="#/compare/${encodeURIComponent(doc.family)}">Compare every variant across providers →</a>` : `<p class="note">Not found on other tracked providers.</p>`}
         </aside>
       </div>
       <section class="card panel" style="margin-bottom:16px">
@@ -441,6 +444,124 @@
   }
   function hideTip() { tooltip.hidden = true; }
 
+  // ------------------------------------------------------------------ compare views
+  const pct = (ratio) => {
+    if (ratio == null) return "";
+    const d = Math.round((ratio - 1) * 1000) / 10;
+    if (Math.abs(d) < 0.5) return '<span class="dash">same</span>';
+    return `<span class="${d > 0 ? "delta-up" : "delta-down"}">${d > 0 ? "+" : "−"}${Math.abs(d)}%</span>`;
+  };
+  const range = (r) => (r ? (r.min === r.max ? moneyText(r.min) : `${moneyText(r.min)} – ${moneyText(r.max)}`) : "-");
+
+  async function loadCompare() {
+    if (!state.compare) [state.compare, state.differences] = await Promise.all([fetchJSON("compare.json"), fetchJSON("differences.json")]);
+  }
+
+  async function renderCompare() {
+    document.title = "Compare providers: Open LLM Prices";
+    app.innerHTML = '<p class="loading">Loading…</p>';
+    await loadCompare();
+    const diffs = state.differences;
+    // one line per model + provider; list the tiers/contexts it applies to
+    const byPair = new Map();
+    for (const g of diffs) {
+      const k = `${g.model}|${g.provider}`;
+      if (!byPair.has(k)) byPair.set(k, { ...g, variants: [] });
+      byPair.get(k).variants.push(g);
+    }
+    const fieldLabel = Object.fromEntries(FIELDS.map((f) => [f.key, f.label.toLowerCase()]));
+    app.innerHTML = `
+      <section class="hero"><div><h1>Same model, different provider</h1>
+        <p>${state.compare.length} models are sold by more than one provider. Compare every tier, endpoint and region side by side, measured against the model maker's own price.</p></div></section>
+
+      <section class="card panel" style="margin-bottom:16px">
+        <div class="panel-head"><h2>Price differences</h2><span class="note" style="margin:0">Same model, global endpoint, compared with the maker's own API</span></div>
+        ${byPair.size ? [...byPair.values()].map((g) => {
+          const v = g.variants[0];
+          const lines = Object.entries(v.fields).filter(([f]) => f === "input" || f === "output")
+            .map(([f, x]) => `${esc(fieldLabel[f])} ${moneyText(x.maker)} → <b>${moneyText(x.provider)}</b> ${pct(x.ratio)}`).join(" · ");
+          return `<a class="diff-row" href="#/compare/${encodeURIComponent(g.family)}">
+            <div><b>${esc(g.model)}</b> on ${provBadge(g.provider)} <span class="dash">vs</span> ${provBadge(g.maker)}</div>
+            <div class="detail">${lines}</div>
+            <div class="dash">${g.variants.map((x) => esc(offerLabel(x))).join(", ")}${v.regions.length ? ` · ${esc(v.regions.join(", "))}` : ""}</div></a>`;
+        }).join("") : '<p class="note">No differences right now: every model shared across providers costs the same on global endpoints as on the maker\'s own API.</p>'}
+        <p class="note">Regional and data-zone endpoints usually add about 10% and are not listed here. They are shown on each model's compare page.</p>
+      </section>
+
+      <section class="controls"><div class="grow"><input id="cq" type="search" placeholder="Filter models…" aria-label="Filter models"></div></section>
+      <div class="card"><div class="table-wrap"><table id="compare-table"></table></div></div>
+      <p class="note">Ranges cover standard-tier list prices across all providers, endpoints and regions (short context). Prices per 1M tokens.</p>`;
+
+    const draw = (q = "") => {
+      const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+      const rows = state.compare.filter((c) => terms.every((t) => `${c.name} ${c.family} ${c.providers.join(" ")}`.toLowerCase().includes(t)));
+      document.getElementById("compare-table").innerHTML = `
+        <thead><tr><th>Model</th><th>Available on</th><th class="num">Input</th><th class="num">Output</th><th class="num">Variants</th><th>Differences</th></tr></thead>
+        <tbody>${rows.map((c) => `<tr class="clickable" data-href="#/compare/${encodeURIComponent(c.family)}" tabindex="0">
+          <td><div class="model-cell"><span class="name">${esc(c.name)}</span>${c.models.length > 1 ? `<span class="id">${esc(c.models.length)} versions</span>` : ""}</div></td>
+          <td><div class="provs">${c.providers.map(provBadge).join("")}</div></td>
+          <td class="num">${range(c.input)}</td><td class="num">${range(c.output)}</td>
+          <td class="num">${c.offers}</td>
+          <td>${c.differs_on.length ? c.differs_on.map((x) => `<span class="badge diff">${x.direction === "mixed" ? "differs" : x.direction} on ${esc(providerName(x.provider))}</span>`).join(" ") : '<span class="dash">same price</span>'}</td>
+        </tr>`).join("") || `<tr><td colspan="6" class="empty">No models match.</td></tr>`}</tbody>`;
+      document.querySelectorAll("#compare-table tr[data-href]").forEach((tr) => {
+        tr.addEventListener("click", () => (location.hash = tr.dataset.href));
+        tr.addEventListener("keydown", (e) => { if (e.key === "Enter") location.hash = tr.dataset.href; });
+      });
+    };
+    document.getElementById("cq").addEventListener("input", (e) => draw(e.target.value));
+    draw();
+  }
+
+  async function renderCompareModel(family) {
+    const key = `compare:${family}`;
+    if (!state.cache.has(key)) {
+      app.innerHTML = '<p class="loading">Loading…</p>';
+      state.cache.set(key, await fetchJSON(`compare/${encodeURIComponent(family)}.json`));
+    }
+    const d = state.cache.get(key);
+    document.title = `${d.name}: compare providers · Open LLM Prices`;
+    const tiers = [...new Set(d.rows.map((r) => r.tier))];
+    const contexts = [...new Set(d.rows.map((r) => r.context))];
+    const f = state.compareFilter && state.compareFilter.family === family ? state.compareFilter
+      : (state.compareFilter = { family, tier: tiers.includes("standard") ? "standard" : tiers[0], context: contexts.includes("all") ? "all" : contexts.includes("short") ? "short" : contexts[0] });
+
+    const rows = d.rows.filter((r) => r.tier === f.tier && r.context === f.context);
+    const shown = FIELDS.filter((x) => rows.some((r) => r.prices[x.key] != null));
+    const lowest = Object.fromEntries(shown.map((x) => [x.key, Math.min(...rows.map((r) => r.prices[x.key] ?? Infinity))]));
+    const order = Object.fromEntries(state.providers.map((p, i) => [p.id, i]));
+    rows.sort((a, b) => (a.prices.input ?? 1e9) - (b.prices.input ?? 1e9) || (a.prices.output ?? 1e9) - (b.prices.output ?? 1e9) || order[a.provider] - order[b.provider]);
+    const multiModel = new Set(d.rows.map((r) => r.model)).size > 1;
+
+    app.innerHTML = `
+      <div class="crumbs"><a href="#/compare">Compare</a> / ${esc(d.name)}</div>
+      <section class="model-head">
+        <div><h1>${esc(d.name)} across providers</h1>
+          <div class="sub">${d.providers.map(provBadge).join("<span>·</span>")}${d.maker ? `<span>·</span><span>reference: ${esc(providerName(d.maker))} (model maker)</span>` : ""}</div></div>
+        <div class="filters-inline">
+          ${tiers.length > 1 ? `<select id="ct" aria-label="Tier">${tiers.map((t) => `<option ${t === f.tier ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>` : ""}
+          ${contexts.length > 1 ? `<select id="cc" aria-label="Context">${contexts.map((c) => `<option value="${esc(c)}" ${c === f.context ? "selected" : ""}>${esc(c)} context</option>`).join("")}</select>` : ""}
+        </div>
+      </section>
+      <div class="card"><div class="table-wrap"><table>
+        <thead><tr><th>Provider</th>${multiModel ? "<th>Version</th>" : ""}<th>Endpoint</th><th>Region</th>${shown.map((x) => `<th class="num">${esc(x.label)}</th>`).join("")}<th class="num">vs maker (in / out)</th><th>Since</th></tr></thead>
+        <tbody>${rows.length ? rows.map((r) => `<tr class="clickable" data-href="#/model/${esc(r.provider)}/${encodeURIComponent(r.model)}" tabindex="0">
+          <td>${provBadge(r.provider)}</td>${multiModel ? `<td class="mono">${esc(r.model)}</td>` : ""}
+          <td>${esc(r.endpoint || (r.provider === d.maker ? "first-party API" : "-"))}</td><td>${esc(r.region || "-")}</td>
+          ${shown.map((x) => { const v = r.prices[x.key]; return `<td class="num ${v != null && v === lowest[x.key] && rows.length > 1 ? "lowest" : ""}">${money(v)}</td>`; }).join("")}
+          <td class="num">${r.provider === d.maker ? '<span class="badge">reference</span>' : r.vs_maker ? `${pct(r.vs_maker.input)} / ${pct(r.vs_maker.output)}` : `<span class="dash" title="${d.maker ? esc(providerName(d.maker)) + " does not list this exact version" : "No model-maker price to compare with"}">${d.maker ? "other version" : "no reference"}</span>`}</td>
+          <td>${esc(fmtDate(r.since))}</td></tr>`).join("") : `<tr><td colspan="9" class="empty">No variants for this tier and context.</td></tr>`}</tbody>
+      </table></div></div>
+      <p class="note"><span class="lowest-key">Bold</span> marks the lowest price in each column. "vs maker" compares the same model version with ${d.maker ? esc(providerName(d.maker)) + "'s" : "the maker's"} own API at the same tier and context. These are public list prices; credits, commitments, discounts, rate limits and data-residency needs can change which option is cheapest for you.</p>`;
+
+    const sel = (id, k) => { const el = document.getElementById(id); if (el) el.addEventListener("change", () => { f[k] = el.value; renderCompareModel(family); }); };
+    sel("ct", "tier"); sel("cc", "context");
+    app.querySelectorAll("tr[data-href]").forEach((tr) => {
+      tr.addEventListener("click", () => (location.hash = tr.dataset.href));
+      tr.addEventListener("keydown", (e) => { if (e.key === "Enter") location.hash = tr.dataset.href; });
+    });
+  }
+
   // ------------------------------------------------------------------ changes view
   async function renderChanges() {
     document.title = "Price changes: Open LLM Prices";
@@ -499,6 +620,9 @@
       ["api/v1/models.json", "One row per provider/model with its headline price (standard tier, global, short context)."],
       ["api/v1/prices.json", "Every current price point, flat: provider, model, tier, endpoint, region, context, prices, since, source."],
       ["api/v1/models/{provider}/{model}.json", "Full history of one model: every variant, every period, with dates, precision and sources.", "api/v1/models/anthropic/claude-opus-4.5.json"],
+      ["api/v1/compare.json", "Models sold by more than one provider, with price ranges and where they differ."],
+      ["api/v1/compare/{family}.json", "Every variant of one model across providers, with its ratio to the model maker's own price.", "api/v1/compare/gpt-5.6-sol.json"],
+      ["api/v1/differences.json", "Same model, global endpoint, priced differently from the model maker's own API."],
       ["api/v1/changes.json", "Change events (change / added / removed), newest first."],
       ["api/v1/providers.json", "Tracked providers, their sources and tracking start dates."],
       ["api/v1/all.json", "Everything, including all history, in one download."],

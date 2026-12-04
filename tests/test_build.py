@@ -40,3 +40,34 @@ def test_build_outputs(tmp_path):
     feed = (out / "feed.xml").read_text()
     assert "Price change: m on Q" in feed
     assert (out / "index.html").exists() and (out / ".nojekyll").exists()
+
+
+def test_comparisons_flag_only_true_differences(tmp_path):
+    from llmprices.build import build_comparisons
+    from llmprices.store import iter_models
+
+    data = tmp_path / "models"
+
+    def ob(provider, model, key, prices):
+        return Observation(provider=provider, model=model, name=model, key=key, prices=prices,
+                           source_url="https://s", vendor="maker")
+
+    apply_observations("maker", [ob("maker", "x", OfferKey(), {"input": 5.0, "output": 30.0}),
+                                 ob("maker", "y", OfferKey(), {"input": 1.0, "output": 2.0})],
+                       date(2026, 1, 1), models_dir=data)
+    apply_observations("cloud", [
+        ob("cloud", "x", OfferKey("standard", "global", "r1"), {"input": 4.0, "output": 20.0}),    # real difference
+        ob("cloud", "x", OfferKey("standard", "regional", "r1"), {"input": 5.5, "output": 33.0}),  # regional premium
+        ob("cloud", "y", OfferKey("standard", "global", "r1"), {"input": 1.0, "output": 2.0}),     # same price
+        ob("cloud", "y-0513", OfferKey("standard", "global", "r1"), {"input": 3.0, "output": 6.0}),  # other version
+    ], date(2026, 1, 1), models_dir=data)
+    docs = [d for _, d in iter_models(data)]
+    index, details, diffs = build_comparisons(docs, {"maker": 0, "cloud": 1})
+
+    assert [(g["model"], g["provider"]) for g in diffs] == [("x", "cloud")]
+    assert diffs[0]["fields"]["output"]["ratio"] == round(20 / 30, 4)
+    by_fam = {c["family"]: c for c in index}
+    assert by_fam["x"]["differs_on"] == [{"provider": "cloud", "direction": "cheaper"}]
+    assert by_fam["y"]["differences"] == 0  # y-0513 shares the family but is never flagged
+    regional = next(r for r in details["x"]["rows"] if r.get("endpoint") == "regional")
+    assert regional["vs_maker"]["input"] == 1.1

@@ -7,6 +7,7 @@ Other tools that list LLM prices keep a price table for their own use. It is upd
 - **History.** Every price is a dated period, so you can answer "what did this model cost on 2026-03-01?"
 - **A source for every price.** Each price links to where it came from, and each change keeps a snapshot of the source as evidence.
 - **Automatic collection.** GitHub Actions checks the providers every 6 hours. Changes arrive as pull requests that a person reviews.
+- **Cross-provider comparison.** The same model on OpenAI, Azure, Anthropic and Bedrock side by side, with differences from the model maker's own price highlighted.
 - **Change alerts.** An Atom feed, a change log in JSON, and a website changes page.
 - **No server.** A static JSON API and website on GitHub Pages. No API key, no sign-up, CORS open.
 
@@ -36,6 +37,9 @@ All files are static JSON. Prices are **USD per 1M tokens**.
 | `api/v1/models.json` | One row per provider/model with its headline price |
 | `api/v1/prices.json` | Every current price point, flat |
 | `api/v1/models/{provider}/{model}.json` | Full history of one model, all variants |
+| `api/v1/compare.json` | Models sold by 2+ providers, price ranges, where they differ |
+| `api/v1/compare/{family}.json` | One model across providers, every variant, ratio to the maker's own price |
+| `api/v1/differences.json` | Same model on a global endpoint priced differently from the maker's API |
 | `api/v1/changes.json` | Change events (change / added / removed), newest first |
 | `api/v1/providers.json` | Providers, sources, tracking start dates |
 | `api/v1/all.json` | Everything in one file |

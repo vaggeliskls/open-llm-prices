@@ -206,6 +206,16 @@ tbody tr.clickable:hover td { background: var(--surface-2); }
 .filters-inline select { height: 30px; padding: 4px 8px; font-size: 13px; }
 tr.selected td { background: var(--accent-soft); }
 
+/* ---------- compare ---------- */
+.btn-link { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 13px; }
+.provs { display: flex; gap: 10px; flex-wrap: wrap; }
+.badge.diff { background: var(--accent-soft); color: var(--accent); }
+td.lowest { font-weight: 700; }
+.lowest-key { font-weight: 700; color: var(--text-primary); }
+.diff-row { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; color: var(--text-primary); font-size: 13px; }
+.diff-row:hover { background: var(--surface-2); text-decoration: none; }
+.diff-row .detail { color: var(--text-secondary); }
+
 /* ---------- changes ---------- */
 .day { margin-bottom: 18px; }
 .day h3 { color: var(--text-secondary); font-size: 13px; font-weight: 600; margin: 0 0 8px; }

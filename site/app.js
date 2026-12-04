@@ -462,6 +462,7 @@
     app.innerHTML = '<p class="loading">Loading…</p>';
     await loadCompare();
     const diffs = state.differences;
+    const mf = state.matrixFilter || (state.matrixFilter = { q: "", mode: "global", tier: "standard" });
     // one line per model + provider; list the tiers/contexts it applies to
     const byPair = new Map();
     for (const g of diffs) {
@@ -472,7 +473,7 @@
     const fieldLabel = Object.fromEntries(FIELDS.map((f) => [f.key, f.label.toLowerCase()]));
     app.innerHTML = `
       <section class="hero"><div><h1>Same model, different provider</h1>
-        <p>${state.compare.length} models are sold by more than one provider. Compare every tier, endpoint and region side by side, measured against the model maker's own price.</p></div></section>
+        <p>${state.compare.length} models are sold by more than one provider. Each row is one model; each column is a provider. Click a price to open it, or a model name to compare every variant.</p></div></section>
 
       <section class="card panel" style="margin-bottom:16px">
         <div class="panel-head"><h2>Price differences</h2><span class="note" style="margin:0">Same model, global endpoint, compared with the maker's own API</span></div>
@@ -488,28 +489,66 @@
         <p class="note">Regional and data-zone endpoints usually add about 10% and are not listed here. They are shown on each model's compare page.</p>
       </section>
 
-      <section class="controls"><div class="grow"><input id="cq" type="search" placeholder="Filter models…" aria-label="Filter models"></div></section>
-      <div class="card"><div class="table-wrap"><table id="compare-table"></table></div></div>
-      <p class="note">Ranges cover standard-tier list prices across all providers, endpoints and regions (short context). Prices per 1M tokens.</p>`;
+      <section class="controls" aria-label="Matrix options">
+        <div class="grow"><input id="cq" type="search" placeholder="Filter models…" aria-label="Filter models" value="${esc(mf.q)}"></div>
+        <div class="chips" role="group" aria-label="Endpoint">
+          ${[["global", "Global endpoints"], ["regional", "Regional & data zone"]].map(([id, n]) => `<button class="chip" data-mode="${id}" aria-pressed="${mf.mode === id}">${n}</button>`).join("")}
+        </div>
+        <div class="chips" role="group" aria-label="Tier">
+          ${[["standard", "Standard"], ["batch", "Batch"]].map(([id, n]) => `<button class="chip" data-mtier="${id}" aria-pressed="${mf.tier === id}">${n}</button>`).join("")}
+        </div>
+      </section>
+      <div class="card"><div class="table-wrap"><table id="compare-table" class="matrix"></table></div></div>
+      <p class="note">Each cell: <b>input / output</b> price per 1M tokens (short context). <span class="lowest-key">Highlighted</span>: cheapest in the row on both input and output. Percentages compare with the model maker's own API. ${mf.mode === "regional" ? "First-party APIs have a single price; their data-residency surcharges are not tracked yet." : "Bedrock and Azure prices shown for one region (us-east-1, eastus2); global prices are the same in every region."}</p>`;
 
-    const draw = (q = "") => {
-      const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-      const rows = state.compare.filter((c) => terms.every((t) => `${c.name} ${c.family} ${c.providers.join(" ")}`.toLowerCase().includes(t)));
-      document.getElementById("compare-table").innerHTML = `
-        <thead><tr><th>Model</th><th>Available on</th><th class="num">Input</th><th class="num">Output</th><th class="num">Variants</th><th>Differences</th></tr></thead>
-        <tbody>${rows.map((c) => `<tr class="clickable" data-href="#/compare/${encodeURIComponent(c.family)}" tabindex="0">
-          <td><div class="model-cell"><span class="name">${esc(c.name)}</span>${c.models.length > 1 ? `<span class="id">${esc(c.models.length)} versions</span>` : ""}</div></td>
-          <td><div class="provs">${c.providers.map(provBadge).join("")}</div></td>
-          <td class="num">${range(c.input)}</td><td class="num">${range(c.output)}</td>
-          <td class="num">${c.offers}</td>
-          <td>${c.differs_on.length ? c.differs_on.map((x) => `<span class="badge diff">${x.direction === "mixed" ? "differs" : x.direction} on ${esc(providerName(x.provider))}</span>`).join(" ") : '<span class="dash">same price</span>'}</td>
-        </tr>`).join("") || `<tr><td colspan="6" class="empty">No models match.</td></tr>`}</tbody>`;
-      document.querySelectorAll("#compare-table tr[data-href]").forEach((tr) => {
-        tr.addEventListener("click", () => (location.hash = tr.dataset.href));
-        tr.addEventListener("keydown", (e) => { if (e.key === "Enter") location.hash = tr.dataset.href; });
+    const providerCols = state.providers.map((p) => p.id).filter((id) => state.compare.some((c) => c.providers.includes(id)));
+    const makerOrder = (c) => providerCols.indexOf(c.maker);
+    const natural = (a, b) => a.localeCompare(b, "en", { numeric: true });
+
+    const cellHtml = (c, prov) => {
+      const cell = c.cells?.[prov]?.[mf.tier]?.[mf.mode];
+      if (!cell || cell.missing === "not sold") return '<td class="cell empty-cell"><span class="dash" title="Not sold by this provider">–</span></td>';
+      if (cell.missing) return `<td class="cell empty-cell"><span class="dash small">${cell.missing === "other endpoints only" ? (mf.mode === "global" ? "regional only" : "global only") : `no ${esc(mf.tier)}`}</span></td>`;
+      const { input, output } = cell.prices;
+      const isMaker = prov === c.maker;
+      const vs = cell.vs_maker;
+      const delta = isMaker ? '<span class="badge">maker</span>' : vs ? `${pct(vs.input)}${Math.abs((vs.output ?? 1) - (vs.input ?? 1)) > 0.005 ? ` / ${pct(vs.output)}` : ""}` : "";
+      const where = [cell.endpoint, cell.model !== c.family ? cell.model : null].filter(Boolean).join(" · ");
+      return `<td class="cell" data-cell="${esc(prov)}|${esc(cell.model)}" data-in="${input ?? ""}" data-out="${output ?? ""}" tabindex="0" title="${esc(providerName(prov))}: ${esc(offerLabel(cell))}">
+        <div class="cell-price">${moneyText(input)} <span class="dash">/</span> ${moneyText(output)}</div>
+        <div class="cell-meta">${delta}${where ? `<span class="dash small">${esc(where)}</span>` : ""}</div></td>`;
+    };
+
+    const draw = () => {
+      const terms = mf.q.toLowerCase().split(/\s+/).filter(Boolean);
+      const rows = state.compare
+        .filter((c) => terms.every((t) => `${c.name} ${c.family} ${c.providers.join(" ")}`.toLowerCase().includes(t)))
+        .sort((a, b) => makerOrder(a) - makerOrder(b) || natural(b.family, a.family));
+      const table = document.getElementById("compare-table");
+      table.innerHTML = `
+        <thead><tr><th>Model</th>${providerCols.map((p) => `<th>${provBadge(p)}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map((c) => `<tr>
+          <td><a class="model-cell" href="#/compare/${encodeURIComponent(c.family)}"><span class="name">${esc(c.name)}</span><span class="id">${c.differs_on.length ? c.differs_on.map((x) => `${x.direction === "mixed" ? "differs" : x.direction} on ${esc(providerName(x.provider))}`).join(", ") : "compare variants →"}</span></a></td>
+          ${providerCols.map((p) => cellHtml(c, p)).join("")}</tr>`).join("") || `<tr><td colspan="${providerCols.length + 1}" class="empty">No models match.</td></tr>`}</tbody>`;
+      // highlight the cell that is cheapest on both input and output (only when one clearly wins)
+      table.querySelectorAll("tbody tr").forEach((tr) => {
+        const cells = [...tr.querySelectorAll("td[data-in]")].filter((td) => td.dataset.in !== "" && td.dataset.out !== "");
+        if (cells.length < 2) return;
+        const minIn = Math.min(...cells.map((td) => +td.dataset.in)), minOut = Math.min(...cells.map((td) => +td.dataset.out));
+        const maxIn = Math.max(...cells.map((td) => +td.dataset.in)), maxOut = Math.max(...cells.map((td) => +td.dataset.out));
+        if (minIn === maxIn && minOut === maxOut) return; // all equal: nothing to highlight
+        cells.filter((td) => +td.dataset.in === minIn && +td.dataset.out === minOut).forEach((td) => td.classList.add("cheapest"));
+      });
+      table.querySelectorAll("td[data-cell]").forEach((td) => {
+        const [prov, model] = td.dataset.cell.split("|");
+        const go = () => (location.hash = `#/model/${prov}/${encodeURIComponent(model)}`);
+        td.addEventListener("click", go);
+        td.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
       });
     };
-    document.getElementById("cq").addEventListener("input", (e) => draw(e.target.value));
+    document.getElementById("cq").addEventListener("input", (e) => { mf.q = e.target.value; draw(); });
+    app.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => { mf.mode = b.dataset.mode; renderCompare(); }));
+    app.querySelectorAll("[data-mtier]").forEach((b) => b.addEventListener("click", () => { mf.tier = b.dataset.mtier; renderCompare(); }));
     draw();
   }
 

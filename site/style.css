@@ -216,6 +216,20 @@ td.lowest { font-weight: 700; }
 .diff-row:hover { background: var(--surface-2); text-decoration: none; }
 .diff-row .detail { color: var(--text-secondary); }
 
+table.matrix th:not(:first-child), table.matrix td.cell { min-width: 150px; }
+table.matrix td { vertical-align: top; }
+table.matrix a.model-cell:hover { text-decoration: none; }
+table.matrix a.model-cell:hover .name { color: var(--accent); }
+td.cell { cursor: pointer; border-left: 1px solid var(--grid); }
+td.cell:hover { background: var(--surface-2); }
+td.empty-cell { cursor: default; color: var(--text-muted); }
+td.empty-cell:hover { background: none; }
+.cell-price { font-weight: 600; font-variant-numeric: tabular-nums; }
+.cell-meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12px; min-height: 18px; }
+.small { font-size: 11.5px; }
+td.cell.cheapest { background: color-mix(in srgb, var(--down) 12%, var(--surface-1)); box-shadow: inset 3px 0 0 var(--down); }
+td.cell.cheapest:hover { background: color-mix(in srgb, var(--down) 18%, var(--surface-1)); }
+
 /* ---------- changes ---------- */
 .day { margin-bottom: 18px; }
 .day h3 { color: var(--text-secondary); font-size: 13px; font-weight: 600; margin: 0 0 8px; }

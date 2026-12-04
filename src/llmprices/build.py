@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import shutil
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -90,9 +90,48 @@ def derive_events(docs: list[dict], tracking_start: dict[str, str]) -> list[dict
 
 
 DIFF_TOLERANCE = 0.005  # ignore rounding noise below 0.5%
+MATRIX_TIERS = ("standard", "batch")
+# Endpoint modes for the comparison matrix. First-party APIs (endpoint None) have one price and
+# appear in both modes.
+MATRIX_MODES = {"global": (None, "global"), "regional": (None, "regional", "datazone")}
 
 
-def build_comparisons(docs: list[dict], provider_order: dict[str, int]) -> tuple[list[dict], dict[str, dict], list[dict]]:
+def _matrix_cells(rows: list[dict], family: str, providers: list[str], primary_regions: dict) -> dict:
+    """{provider: {tier: {mode: cell | {"missing": reason}}}} with one representative price per cell."""
+    cells: dict = {}
+    for prov in providers:
+        prov_rows = [r for r in rows if r["provider"] == prov]
+        cells[prov] = {}
+        for tier in MATRIX_TIERS:
+            cells[prov][tier] = {}
+            tier_rows = [r for r in prov_rows if r["tier"] == tier and r["context"] in ("all", "short")]
+            for mode, endpoints in MATRIX_MODES.items():
+                cands = [r for r in tier_rows if r.get("endpoint") in endpoints]
+                if not cands:
+                    reason = "other endpoints only" if tier_rows else ("not offered" if prov_rows else "not sold")
+                    cells[prov][tier][mode] = {"missing": reason}
+                    continue
+                best = sorted(cands, key=lambda r: (
+                    r["model"] != family,                             # exact version first
+                    -date.fromisoformat(r["since"]).toordinal(),      # else the most recently priced one
+                    r.get("region") not in (None, primary_regions.get(prov)),
+                    r.get("endpoint") == "regional",                 # prefer data zone over single region
+                    r["model"], r.get("region") or "",
+                ))[0]
+                cells[prov][tier][mode] = {
+                    "model": best["model"],
+                    "endpoint": best.get("endpoint"),
+                    "region": best.get("region"),
+                    "context": best["context"],
+                    "prices": {k: best["prices"][k] for k in ("input", "output", "cache_read") if k in best["prices"]},
+                    **({"vs_maker": best["vs_maker"]} if "vs_maker" in best else {}),
+                }
+    return cells
+
+
+def build_comparisons(
+    docs: list[dict], provider_order: dict[str, int], primary_regions: dict | None = None
+) -> tuple[list[dict], dict[str, dict], list[dict]]:
     """Cross-provider views of the same model.
 
     Returns (index, per-family detail, differences). The model maker's own API (the provider whose
@@ -127,8 +166,13 @@ def build_comparisons(docs: list[dict], provider_order: dict[str, int]) -> tuple
                 if _is_open(o):
                     k = OfferKey.from_dict(o)
                     reference[(m, k.tier, k.context)] = o["history"][-1]["prices"]
+        def ref_for(model, tier, context):
+            # "all" (no context split) and "short" (base price below the long-context threshold) are the same price
+            alt = {"all": "short", "short": "all"}.get(context)
+            return reference.get((model, tier, context)) or (alt and reference.get((model, tier, alt)))
+
         for r in rows:
-            ref = reference.get((r["model"], r["tier"], r["context"]))
+            ref = ref_for(r["model"], r["tier"], r["context"])
             if ref and r["provider"] != maker:
                 r["vs_maker"] = {
                     f: round(r["prices"][f] / ref[f], 4)
@@ -144,7 +188,7 @@ def build_comparisons(docs: list[dict], provider_order: dict[str, int]) -> tuple
             fields = {f: x for f, x in r["vs_maker"].items() if abs(x - 1) > DIFF_TOLERANCE}
             if not fields:
                 continue
-            ref = reference[(r["model"], r["tier"], r["context"])]
+            ref = ref_for(r["model"], r["tier"], r["context"])
             key = (r["provider"], r["model"], r["tier"], r["context"], tuple(sorted(r["prices"].items())))
             g = grouped.setdefault(key, {
                 "family": family, "model": r["model"], "provider": r["provider"], "maker": maker,
@@ -177,6 +221,7 @@ def build_comparisons(docs: list[dict], provider_order: dict[str, int]) -> tuple
             "models": sorted({d["model"] for d in fdocs}), "offers": len(rows),
             "input": price_range("input"), "output": price_range("output"), "differences": n_diff,
             "differs_on": differs_on,
+            "cells": _matrix_cells(rows, family, providers, primary_regions or {}),
         })
         details[family] = {"family": family, "name": name, "vendor": vendor, "maker": maker,
                            "providers": providers, "rows": rows}
@@ -331,7 +376,8 @@ def build(out: Path, config: dict, models_dir: Path = MODELS_DIR) -> None:
             "feed": "feed.xml",
         },
     }
-    compare_index, compare_details, differences = build_comparisons(docs, order)
+    primary_regions = {pid: (p.get("regions") or [None])[0] for pid, p in pconf.items()}
+    compare_index, compare_details, differences = build_comparisons(docs, order, primary_regions)
     meta["counts"]["compared_models"] = len(compare_index)
     meta["counts"]["differences"] = len(differences)
     meta["endpoints"].update({

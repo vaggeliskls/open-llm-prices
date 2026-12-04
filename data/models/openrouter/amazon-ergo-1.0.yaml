@@ -1,0 +1,19 @@
+provider: openrouter
+model: amazon-ergo-1.0
+name: Amazon Ergo
+vendor: amazon
+family: ergo-1.0
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/amazon/ergo-1.0
+    prices:
+      input: 1.0
+      output: 3.0
+      cache_read: 0.03

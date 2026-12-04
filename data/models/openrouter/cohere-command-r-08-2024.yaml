@@ -1,0 +1,18 @@
+provider: openrouter
+model: cohere-command-r-08-2024
+name: Command R (08-2024)
+vendor: cohere
+family: command-r-08-2024
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/cohere/command-r-08-2024
+    prices:
+      input: 0.15
+      output: 0.6

@@ -1,0 +1,19 @@
+provider: openrouter
+model: baidu-ernie-light-dt-1.0-intl
+name: ERNIE-Light-DT-1.0
+vendor: baidu
+family: ernie-light-dt-1.0-intl
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/baidu/ernie-light-dt-1.0-intl
+    prices:
+      input: 1.13
+      output: 3.94
+      cache_read: 0.113

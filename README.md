@@ -19,25 +19,31 @@ Other tools that list LLM prices keep a price table for their own use. It is upd
 | 🔌 **API** | [https://vaggeliskls.github.io/open-llm-prices/api/v1/](https://vaggeliskls.github.io/open-llm-prices/api/v1/index.json): [endpoints](#api) |
 | 📰 **Feed** | [https://vaggeliskls.github.io/open-llm-prices/feed.xml](https://vaggeliskls.github.io/open-llm-prices/feed.xml) |
 
-## Coverage (v0.1)
+## Coverage
 
 | Provider | Source | How |
 |---|---|---|
 | OpenAI | [docs pricing page](https://developers.openai.com/api/docs/pricing) (markdown version) | page parser |
 | Anthropic | [docs pricing page](https://platform.claude.com/docs/en/about-claude/pricing) (markdown version) | page parser |
+| Google Gemini | [Gemini API pricing page](https://ai.google.dev/gemini-api/docs/pricing) (markdown version) | page parser |
+| xAI | [models docs page](https://docs.x.ai/docs/models) (markdown version) | page parser |
 | Azure OpenAI | [Azure Retail Prices API](https://learn.microsoft.com/rest/api/cost-management/retail-prices/azure-retail-prices) | official API, no auth |
 | Amazon Bedrock | [AWS Price List bulk files](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-ppslong.html) | official files, no auth |
+| Groq | [supported models page](https://console.groq.com/docs/models) (markdown version) | page parser |
+| OpenRouter | [models API](https://openrouter.ai/api/v1/models) | official API, no auth |
 
-v0.1 tracks **text-token prices**: input, output, cache read, cache write (short and long TTL), across service tiers (standard, batch, flex, priority, fast, ultrafast), endpoints (global, data zone, regional), regions and context lengths. Not yet covered: image, audio, realtime, fine-tuning, provisioned throughput, tool fees.
+The project tracks **text-token prices**: input, output, cache read, cache write (short and long TTL), across service tiers (standard, batch, flex, priority, fast, ultrafast), endpoints (global, data zone, regional), regions and context lengths. Not yet covered: image, audio, realtime, fine-tuning, provisioned throughput, tool fees.
 
 ## API
 
-All files are static JSON. Prices are **USD per 1M tokens**.
+All files are static JSON (plus two CSV files for spreadsheets). Prices are **USD per 1M tokens**.
 
 | Endpoint | Contents |
 |---|---|
 | `api/v1/models.json` | One row per provider/model with its headline price |
 | `api/v1/prices.json` | Every current price point, flat |
+| `api/v1/prices.csv` | The same current prices as CSV |
+| `api/v1/history.csv` | Every price period ever recorded, as CSV |
 | `api/v1/models/{provider}/{model}.json` | Full history of one model, all variants |
 | `api/v1/compare.json` | Models sold by 2+ providers, price ranges, where they differ |
 | `api/v1/compare/{family}.json` | One model across providers, every variant, ratio to the maker's own price |

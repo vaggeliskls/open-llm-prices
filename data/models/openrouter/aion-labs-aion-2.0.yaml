@@ -1,0 +1,19 @@
+provider: openrouter
+model: aion-labs-aion-2.0
+name: Aion-2.0
+vendor: aion-labs
+family: aion-2.0
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/aion-labs/aion-2.0
+    prices:
+      input: 0.8
+      output: 1.6
+      cache_read: 0.2

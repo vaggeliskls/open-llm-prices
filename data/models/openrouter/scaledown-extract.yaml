@@ -1,0 +1,18 @@
+provider: openrouter
+model: scaledown-extract
+name: Extract
+vendor: scaledown
+family: extract
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/scaledown/extract
+    prices:
+      input: 0.04
+      output: 0.0

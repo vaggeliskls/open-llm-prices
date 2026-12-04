@@ -1,0 +1,19 @@
+provider: openrouter
+model: deepseek-deepseek-v4-flash
+name: DeepSeek V4 Flash 0423
+vendor: deepseek
+family: deepseek-v4-flash
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/deepseek/deepseek-v4-flash
+    prices:
+      input: 0.09
+      output: 0.18
+      cache_read: 0.018

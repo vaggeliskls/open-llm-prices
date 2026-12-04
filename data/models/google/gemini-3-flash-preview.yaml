@@ -1,0 +1,55 @@
+provider: google
+model: gemini-3-flash-preview
+name: Gemini 3 Flash Preview
+vendor: google
+family: gemini-3-flash-preview
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://ai.google.dev/gemini-api/docs/pricing#gemini-3-flash-preview
+    prices:
+      input: 0.5
+      output: 3.0
+      cache_read: 0.05
+- tier: batch
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://ai.google.dev/gemini-api/docs/pricing#gemini-3-flash-preview
+    prices:
+      input: 0.25
+      output: 1.5
+      cache_read: 0.05
+- tier: flex
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://ai.google.dev/gemini-api/docs/pricing#gemini-3-flash-preview
+    prices:
+      input: 0.25
+      output: 1.5
+      cache_read: 0.05
+- tier: priority
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://ai.google.dev/gemini-api/docs/pricing#gemini-3-flash-preview
+    prices:
+      input: 0.9
+      output: 5.4
+      cache_read: 0.09

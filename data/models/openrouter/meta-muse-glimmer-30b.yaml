@@ -1,0 +1,19 @@
+provider: openrouter
+model: meta-muse-glimmer-30b
+name: Muse Glimmer 30B
+vendor: meta
+family: muse-glimmer-30b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/meta/muse-glimmer-30b
+    prices:
+      input: 0.3
+      output: 1.2
+      cache_read: 0.04

@@ -1,0 +1,19 @@
+provider: openrouter
+model: inclusionai-lingsante-3.1-air-vl
+name: LingSante 3.1 Air VL
+vendor: inclusionai
+family: lingsante-3.1-air-vl
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/inclusionai/lingsante-3.1-air-vl
+    prices:
+      input: 0.06
+      output: 0.18
+      cache_read: 0.012

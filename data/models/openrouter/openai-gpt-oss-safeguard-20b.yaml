@@ -1,0 +1,19 @@
+provider: openrouter
+model: openai-gpt-oss-safeguard-20b
+name: gpt-oss-safeguard-20b
+vendor: openai
+family: gpt-oss-safeguard-20b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/openai/gpt-oss-safeguard-20b
+    prices:
+      input: 0.17
+      output: 0.36
+      cache_read: 0.09

@@ -1,0 +1,20 @@
+provider: openrouter
+model: openai-gpt-6.1-sol-pro
+name: GPT-6.1 Sol Pro
+vendor: openai
+family: gpt-6.1-sol-pro
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/openai/gpt-6.1-sol-pro
+    prices:
+      input: 2.0
+      output: 10.0
+      cache_read: 0.1
+      cache_write: 2.5

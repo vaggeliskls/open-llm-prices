@@ -1,0 +1,18 @@
+provider: openrouter
+model: nvidia-nemotron-3-super-120b-a12b
+name: Nemotron 3 Super
+vendor: nvidia
+family: nemotron-3-super-120b-a12b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/nvidia/nemotron-3-super-120b-a12b
+    prices:
+      input: 0.075
+      output: 0.4

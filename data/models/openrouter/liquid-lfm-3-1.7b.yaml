@@ -1,0 +1,19 @@
+provider: openrouter
+model: liquid-lfm-3-1.7b
+name: LFM3-1.7B
+vendor: liquid
+family: lfm-3-1.7b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/liquid/lfm-3-1.7b
+    prices:
+      input: 0.08
+      output: 0.2
+      cache_read: 0.02

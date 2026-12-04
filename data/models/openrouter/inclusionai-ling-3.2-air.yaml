@@ -1,0 +1,19 @@
+provider: openrouter
+model: inclusionai-ling-3.2-air
+name: Ling 3.2 Air
+vendor: inclusionai
+family: ling-3.2-air
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/inclusionai/ling-3.2-air
+    prices:
+      input: 0.5
+      output: 1.0
+      cache_read: 0.05

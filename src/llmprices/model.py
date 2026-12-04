@@ -66,6 +66,7 @@ class Observation:
     status: str = "active"
     context_threshold: int | None = None  # input-token boundary between short/long context
     effective_from: date | None = None  # only when the source states it
+    family: str | None = None  # cross-provider link; derived from the model id when not given
 
 
 @dataclass

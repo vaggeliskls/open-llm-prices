@@ -1,0 +1,19 @@
+provider: openrouter
+model: qwen-qwen3.6-flash
+name: Qwen3.6 Flash
+vendor: qwen
+family: qwen3.6-flash
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen3.6-flash
+    prices:
+      input: 0.1875
+      output: 1.125
+      cache_write: 0.234375

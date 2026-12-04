@@ -1,0 +1,19 @@
+provider: openrouter
+model: openai-gpt-5-nano
+name: GPT-5 Nano
+vendor: openai
+family: gpt-5-nano
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/openai/gpt-5-nano
+    prices:
+      input: 0.05
+      output: 0.4
+      cache_read: 0.005

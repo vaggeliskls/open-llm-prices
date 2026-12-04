@@ -1,0 +1,19 @@
+provider: openrouter
+model: gryphe-mythomax-l2-13b
+name: MythoMax 13B
+vendor: gryphe
+family: mythomax-l2-13b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/gryphe/mythomax-l2-13b
+    prices:
+      input: 0.3
+      output: 0.5
+      cache_read: 0.2

@@ -1,0 +1,19 @@
+provider: openrouter
+model: upstage-solar-pro-4-contributor
+name: Solar Pro 4 Contributor
+vendor: upstage
+family: solar-pro-4-contributor
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/upstage/solar-pro-4-contributor
+    prices:
+      input: 0.09
+      output: 0.36
+      cache_read: 0.018

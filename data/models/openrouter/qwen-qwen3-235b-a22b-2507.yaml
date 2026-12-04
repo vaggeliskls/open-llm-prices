@@ -1,0 +1,19 @@
+provider: openrouter
+model: qwen-qwen3-235b-a22b-2507
+name: Qwen3 235B A22B Instruct 2507
+vendor: qwen
+family: qwen3-235b-a22b-2507
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen3-235b-a22b-2507
+    prices:
+      input: 0.14
+      output: 0.8
+      cache_read: 0.05

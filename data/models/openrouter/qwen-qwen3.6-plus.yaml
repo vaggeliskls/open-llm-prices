@@ -1,0 +1,19 @@
+provider: openrouter
+model: qwen-qwen3.6-plus
+name: Qwen3.6 Plus
+vendor: qwen
+family: qwen3.6-plus
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen3.6-plus
+    prices:
+      input: 0.325
+      output: 1.95
+      cache_write: 0.40625

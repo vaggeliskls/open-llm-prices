@@ -1,0 +1,18 @@
+provider: openrouter
+model: mistralai-mistral-small-3.1-24b-instruct
+name: Mistral Small 3.1 24B
+vendor: mistral
+family: mistral-small-3.1-24b-instruct
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/mistralai/mistral-small-3.1-24b-instruct
+    prices:
+      input: 0.351
+      output: 0.555

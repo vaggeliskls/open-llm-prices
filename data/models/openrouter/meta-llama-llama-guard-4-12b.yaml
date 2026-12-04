@@ -1,0 +1,18 @@
+provider: openrouter
+model: meta-llama-llama-guard-4-12b
+name: Llama Guard 4 12B
+vendor: meta
+family: llama-guard-4-12b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/meta-llama/llama-guard-4-12b
+    prices:
+      input: 0.18
+      output: 0.18

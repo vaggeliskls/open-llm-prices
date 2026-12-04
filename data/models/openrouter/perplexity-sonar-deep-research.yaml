@@ -1,0 +1,18 @@
+provider: openrouter
+model: perplexity-sonar-deep-research
+name: Sonar Deep Research
+vendor: perplexity
+family: sonar-deep-research
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/perplexity/sonar-deep-research
+    prices:
+      input: 2.0
+      output: 8.0

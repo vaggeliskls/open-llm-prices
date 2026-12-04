@@ -1,0 +1,18 @@
+provider: openrouter
+model: aion-labs-aion-rp-llama-3.1-8b
+name: Aion-RP 1.0 (8B)
+vendor: aion-labs
+family: aion-rp-llama-3.1-8b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/aion-labs/aion-rp-llama-3.1-8b
+    prices:
+      input: 0.8
+      output: 1.6

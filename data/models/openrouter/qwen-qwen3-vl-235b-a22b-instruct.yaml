@@ -1,0 +1,19 @@
+provider: openrouter
+model: qwen-qwen3-vl-235b-a22b-instruct
+name: Qwen3 VL 235B A22B Instruct
+vendor: qwen
+family: qwen3-vl-235b-a22b-instruct
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen3-vl-235b-a22b-instruct
+    prices:
+      input: 0.21
+      output: 1.9
+      cache_read: 0.1

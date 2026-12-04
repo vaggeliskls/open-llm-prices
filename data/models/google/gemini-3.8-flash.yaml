@@ -1,0 +1,55 @@
+provider: google
+model: gemini-3.8-flash
+name: Gemini 3.8 Flash
+vendor: google
+family: gemini-3.8-flash
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash
+    prices:
+      input: 0.75
+      output: 3.75
+      cache_read: 0.075
+- tier: batch
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash
+    prices:
+      input: 0.375
+      output: 1.875
+      cache_read: 0.0375
+- tier: flex
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash
+    prices:
+      input: 0.375
+      output: 1.875
+      cache_read: 0.0375
+- tier: priority
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash
+    prices:
+      input: 1.35
+      output: 6.75
+      cache_read: 0.135

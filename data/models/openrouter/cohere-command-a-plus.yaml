@@ -1,0 +1,19 @@
+provider: openrouter
+model: cohere-command-a-plus
+name: Command A+
+vendor: cohere
+family: command-a-plus
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/cohere/command-a-plus
+    prices:
+      input: 0.3
+      output: 1.5
+      cache_read: 0.15

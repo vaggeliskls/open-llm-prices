@@ -1,0 +1,18 @@
+provider: openrouter
+model: openai-gpt-audio-mini
+name: GPT Audio Mini
+vendor: openai
+family: gpt-audio-mini
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/openai/gpt-audio-mini
+    prices:
+      input: 0.6
+      output: 2.4

@@ -1,0 +1,19 @@
+provider: openrouter
+model: moonshotai-kimi-k2.6
+name: Kimi K2.6
+vendor: moonshotai
+family: kimi-k2.6
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/moonshotai/kimi-k2.6
+    prices:
+      input: 0.65
+      output: 3.41
+      cache_read: 0.15

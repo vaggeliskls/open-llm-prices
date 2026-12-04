@@ -1,0 +1,19 @@
+provider: openrouter
+model: fireworks-ember-1
+name: Ember-1
+vendor: fireworks
+family: ember-1
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/fireworks/ember-1
+    prices:
+      input: 3.0
+      output: 15.0
+      cache_read: 0.3

@@ -1,0 +1,19 @@
+provider: openrouter
+model: thinkingmachines-inkling-small
+name: Inkling Small
+vendor: thinkingmachines
+family: inkling-small
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/thinkingmachines/inkling-small
+    prices:
+      input: 0.45
+      output: 1.2
+      cache_read: 0.1

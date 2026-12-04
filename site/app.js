@@ -120,7 +120,7 @@
         <label>Output tokens <input id="out-tok" type="number" min="0" step="1000" placeholder="e.g. 500000" value="${esc(state.filter.outTok)}"></label>
         <span class="hint" style="margin:0">Adds a cost column using each model's headline price.</span>
       </section>
-      <p class="hint">Headline price per model: standard tier, global endpoint where offered, short context. Open a model for every tier, region and its full history.</p>
+      <p class="hint">Headline price per model: standard tier, global endpoint where offered, short context. Open a model for every tier, region and its full history. Download: <a href="api/v1/prices.csv" download>current prices (CSV)</a> · <a href="api/v1/history.csv" download>full history (CSV)</a>.</p>
       <div class="card"><div class="table-wrap"><table id="price-table"></table></div></div>`;
 
     const q = document.getElementById("q");
@@ -536,11 +536,13 @@
         <div class="cell-meta">${delta}${where ? `<span class="dash small">${esc(where)}</span>` : ""}</div></td>`;
     };
 
+    // providers with a real price under the current filter; the most widely sold models come first
+    const priced = (c) => Math.min(3, providerCols.filter((p) => c.cells?.[p]?.[mf.tier]?.[mf.mode]?.prices).length);
     const draw = () => {
       const terms = mf.q.toLowerCase().split(/\s+/).filter(Boolean);
       const rows = state.compare
         .filter((c) => terms.every((t) => `${c.name} ${c.family} ${c.providers.join(" ")}`.toLowerCase().includes(t)))
-        .sort((a, b) => makerOrder(a) - makerOrder(b) || natural(b.family, a.family));
+        .sort((a, b) => priced(b) - priced(a) || makerOrder(a) - makerOrder(b) || natural(b.family, a.family));
       const table = document.getElementById("compare-table");
       table.innerHTML = `
         <thead><tr><th>Model</th>${providerCols.map((p) => `<th>${provBadge(p)}</th>`).join("")}</tr></thead>
@@ -681,6 +683,8 @@
     const ep = [
       ["api/v1/models.json", "One row per provider/model with its headline price (standard tier, global, short context)."],
       ["api/v1/prices.json", "Every current price point, flat: provider, model, tier, endpoint, region, context, prices, since, source."],
+      ["api/v1/prices.csv", "The same current prices as a CSV file, for spreadsheets."],
+      ["api/v1/history.csv", "Every price period ever recorded, as CSV: filter by date to get the price on any day."],
       ["api/v1/models/{provider}/{model}.json", "Full history of one model: every variant, every period, with dates, precision and sources.", "api/v1/models/anthropic/claude-opus-4.5.json"],
       ["api/v1/compare.json", "Models sold by more than one provider, with price ranges and where they differ."],
       ["api/v1/compare/{family}.json", "Every variant of one model across providers, with its ratio to the model maker's own price.", "api/v1/compare/gpt-5.6-sol.json"],

@@ -1,0 +1,19 @@
+provider: openrouter
+model: particle-ai-particle-1
+name: Particle-1
+vendor: particle-ai
+family: particle-1
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/particle-ai/particle-1
+    prices:
+      input: 0.07
+      output: 0.5
+      cache_read: 0.03

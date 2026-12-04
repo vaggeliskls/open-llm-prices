@@ -1,0 +1,18 @@
+provider: openrouter
+model: bytedance-seed-seed-2.0-mini
+name: Seed-2.0-Mini
+vendor: bytedance-seed
+family: seed-2.0-mini
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/bytedance-seed/seed-2.0-mini
+    prices:
+      input: 0.1
+      output: 0.4

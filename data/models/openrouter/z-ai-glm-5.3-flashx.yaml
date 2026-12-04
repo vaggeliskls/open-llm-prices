@@ -1,0 +1,19 @@
+provider: openrouter
+model: z-ai-glm-5.3-flashx
+name: GLM 5.3 FlashX
+vendor: z-ai
+family: glm-5.3-flashx
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/z-ai/glm-5.3-flashx
+    prices:
+      input: 0.37
+      output: 1.25
+      cache_read: 0.075

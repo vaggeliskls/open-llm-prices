@@ -1,0 +1,18 @@
+provider: openrouter
+model: amazon-nova-pro-v1
+name: Nova Pro 1.0
+vendor: amazon
+family: nova-pro-v1
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/amazon/nova-pro-v1
+    prices:
+      input: 0.8
+      output: 3.2

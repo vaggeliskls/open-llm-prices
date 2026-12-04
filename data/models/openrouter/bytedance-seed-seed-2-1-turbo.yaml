@@ -1,0 +1,18 @@
+provider: openrouter
+model: bytedance-seed-seed-2-1-turbo
+name: Seed 2.1 Turbo
+vendor: bytedance-seed
+family: seed-2-1-turbo
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/bytedance-seed/seed-2-1-turbo
+    prices:
+      input: 0.5
+      output: 2.5

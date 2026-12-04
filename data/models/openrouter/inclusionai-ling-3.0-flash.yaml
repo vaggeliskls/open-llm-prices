@@ -1,0 +1,19 @@
+provider: openrouter
+model: inclusionai-ling-3.0-flash
+name: Ling 3.0 Flash
+vendor: inclusionai
+family: ling-3.0-flash
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/inclusionai/ling-3.0-flash
+    prices:
+      input: 0.021
+      output: 0.063
+      cache_read: 0.0042

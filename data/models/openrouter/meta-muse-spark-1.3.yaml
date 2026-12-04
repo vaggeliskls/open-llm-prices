@@ -1,0 +1,19 @@
+provider: openrouter
+model: meta-muse-spark-1.3
+name: Muse Spark 1.3
+vendor: meta
+family: muse-spark-1.3
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/meta/muse-spark-1.3
+    prices:
+      input: 1.25
+      output: 4.25
+      cache_read: 0.15

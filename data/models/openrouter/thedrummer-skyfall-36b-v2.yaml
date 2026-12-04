@@ -1,0 +1,19 @@
+provider: openrouter
+model: thedrummer-skyfall-36b-v2
+name: Skyfall 36B V2
+vendor: thedrummer
+family: skyfall-36b-v2
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/thedrummer/skyfall-36b-v2
+    prices:
+      input: 0.55
+      output: 0.8
+      cache_read: 0.25

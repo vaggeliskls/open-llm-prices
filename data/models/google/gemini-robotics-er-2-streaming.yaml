@@ -1,0 +1,18 @@
+provider: google
+model: gemini-robotics-er-2-streaming
+name: Gemini Robotics ER 2 Streaming Preview
+vendor: google
+family: gemini-robotics-er-2-streaming
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://ai.google.dev/gemini-api/docs/pricing#gemini-robotics-er-2-streaming
+    prices:
+      input: 1.0
+      output: 5.0

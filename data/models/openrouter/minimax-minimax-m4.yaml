@@ -1,0 +1,19 @@
+provider: openrouter
+model: minimax-minimax-m4
+name: MiniMax M4
+vendor: minimax
+family: minimax-m4
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/minimax/minimax-m4
+    prices:
+      input: 0.8
+      output: 3.1
+      cache_read: 0.05

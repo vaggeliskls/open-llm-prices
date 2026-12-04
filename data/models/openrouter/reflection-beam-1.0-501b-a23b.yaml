@@ -1,0 +1,19 @@
+provider: openrouter
+model: reflection-beam-1.0-501b-a23b
+name: Beam 1.0 501B A23B
+vendor: reflection
+family: beam-1.0-501b-a23b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/reflection/beam-1.0-501b-a23b
+    prices:
+      input: 0.3
+      output: 1.0
+      cache_read: 0.04

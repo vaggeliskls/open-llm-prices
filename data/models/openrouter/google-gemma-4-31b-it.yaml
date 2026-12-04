@@ -1,0 +1,18 @@
+provider: openrouter
+model: google-gemma-4-31b-it
+name: Gemma 4 31B
+vendor: google
+family: gemma-4-31b-it
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.2
+      output: 0.4

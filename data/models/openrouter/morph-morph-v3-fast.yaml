@@ -1,0 +1,18 @@
+provider: openrouter
+model: morph-morph-v3-fast
+name: Morph V3 Fast
+vendor: morph
+family: morph-v3-fast
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/morph/morph-v3-fast
+    prices:
+      input: 0.8
+      output: 1.2

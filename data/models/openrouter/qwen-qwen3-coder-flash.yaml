@@ -1,0 +1,20 @@
+provider: openrouter
+model: qwen-qwen3-coder-flash
+name: Qwen3 Coder Flash
+vendor: qwen
+family: qwen3-coder-flash
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen3-coder-flash
+    prices:
+      input: 0.195
+      output: 0.975
+      cache_read: 0.039
+      cache_write: 0.24375

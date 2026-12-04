@@ -1,0 +1,19 @@
+provider: openrouter
+model: z-ai-glm-5.4
+name: GLM 5.4
+vendor: z-ai
+family: glm-5.4
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/z-ai/glm-5.4
+    prices:
+      input: 1.4
+      output: 4.4
+      cache_read: 0.26

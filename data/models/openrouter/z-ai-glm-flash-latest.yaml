@@ -1,0 +1,19 @@
+provider: openrouter
+model: z-ai-glm-flash-latest
+name: GLM Flash Latest
+vendor: ~z-ai
+family: glm-flash-latest
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/~z-ai/glm-flash-latest
+    prices:
+      input: 0.0356
+      output: 0.0815
+      cache_read: 0.03

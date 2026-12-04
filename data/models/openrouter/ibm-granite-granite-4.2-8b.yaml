@@ -1,0 +1,19 @@
+provider: openrouter
+model: ibm-granite-granite-4.2-8b
+name: Granite 4.2 8B
+vendor: ibm-granite
+family: granite-4.2-8b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/ibm-granite/granite-4.2-8b
+    prices:
+      input: 0.06
+      output: 0.15
+      cache_read: 0.015

@@ -1,0 +1,19 @@
+provider: openrouter
+model: z-ai-glm-4.5-air
+name: GLM 4.5 Air
+vendor: z-ai
+family: glm-4.5-air
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/z-ai/glm-4.5-air
+    prices:
+      input: 0.2
+      output: 1.1
+      cache_read: 0.03

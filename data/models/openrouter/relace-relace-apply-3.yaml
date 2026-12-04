@@ -1,0 +1,18 @@
+provider: openrouter
+model: relace-relace-apply-3
+name: Relace Apply 3
+vendor: relace
+family: relace-apply-3
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/relace/relace-apply-3
+    prices:
+      input: 0.85
+      output: 1.25

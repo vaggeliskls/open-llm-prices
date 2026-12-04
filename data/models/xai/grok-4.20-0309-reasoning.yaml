@@ -1,0 +1,33 @@
+provider: xai
+model: grok-4.20-0309-reasoning
+name: grok-4.20-0309-reasoning
+vendor: xai
+family: grok-4.20-0309-reasoning
+status: active
+offers:
+- tier: standard
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://docs.x.ai/docs/models
+    prices:
+      input: 1.25
+      output: 2.5
+      cache_read: 0.2
+  context_threshold: 200000
+- tier: standard
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://docs.x.ai/docs/models
+    prices:
+      input: 2.5
+      output: 5.0
+      cache_read: 0.4
+  context_threshold: 200000

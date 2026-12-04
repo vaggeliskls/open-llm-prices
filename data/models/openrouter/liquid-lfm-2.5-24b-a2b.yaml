@@ -1,0 +1,19 @@
+provider: openrouter
+model: liquid-lfm-2.5-24b-a2b
+name: LFM2.5-24B-A2B
+vendor: liquid
+family: lfm-2.5-24b-a2b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/liquid/lfm-2.5-24b-a2b
+    prices:
+      input: 0.05
+      output: 0.7
+      cache_read: 0.025

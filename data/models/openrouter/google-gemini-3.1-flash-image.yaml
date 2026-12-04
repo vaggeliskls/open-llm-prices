@@ -1,0 +1,18 @@
+provider: openrouter
+model: google-gemini-3.1-flash-image
+name: Nano Banana 2 (Gemini 3.1 Flash Image)
+vendor: google
+family: gemini-3.1-flash-image
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/google/gemini-3.1-flash-image
+    prices:
+      input: 0.5
+      output: 3.0

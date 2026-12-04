@@ -1,0 +1,19 @@
+provider: openrouter
+model: tencent-hy4-flash
+name: Hy4 flash
+vendor: tencent
+family: hy4-flash
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/tencent/hy4-flash
+    prices:
+      input: 0.07
+      output: 0.281
+      cache_read: 0.003

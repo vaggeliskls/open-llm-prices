@@ -1,0 +1,19 @@
+provider: openrouter
+model: qwen-qwen3-vl-8b-instruct
+name: Qwen3 VL 8B Instruct
+vendor: qwen
+family: qwen3-vl-8b-instruct
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen3-vl-8b-instruct
+    prices:
+      input: 0.25
+      output: 0.75
+      cache_read: 0.12

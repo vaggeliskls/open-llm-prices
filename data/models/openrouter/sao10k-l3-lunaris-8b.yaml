@@ -1,0 +1,18 @@
+provider: openrouter
+model: sao10k-l3-lunaris-8b
+name: Llama 3 8B Lunaris
+vendor: sao10k
+family: l3-lunaris-8b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/sao10k/l3-lunaris-8b
+    prices:
+      input: 0.04
+      output: 0.05

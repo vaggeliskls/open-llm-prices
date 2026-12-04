@@ -1,0 +1,19 @@
+provider: openrouter
+model: inference-net-schematron-v2-turbo
+name: Schematron V2 Turbo
+vendor: inference-net
+family: schematron-v2-turbo
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/inference-net/schematron-v2-turbo
+    prices:
+      input: 0.03
+      output: 0.15
+      cache_read: 0.03

@@ -1,0 +1,20 @@
+provider: openrouter
+model: google-gemini-2.5-pro-preview
+name: Gemini 2.5 Pro Preview 06-05
+vendor: google
+family: gemini-2.5-pro-preview
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/google/gemini-2.5-pro-preview
+    prices:
+      input: 1.25
+      output: 10.0
+      cache_read: 0.125
+      cache_write: 0.375

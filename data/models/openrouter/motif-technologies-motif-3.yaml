@@ -1,0 +1,19 @@
+provider: openrouter
+model: motif-technologies-motif-3
+name: Motif 3
+vendor: motif-technologies
+family: motif-3
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/motif-technologies/motif-3
+    prices:
+      input: 0.3
+      output: 1.2
+      cache_read: 0.06

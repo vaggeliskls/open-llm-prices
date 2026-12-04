@@ -1,0 +1,19 @@
+provider: openrouter
+model: moonshotai-kimi-k2.7-code
+name: Kimi K2.7 Code
+vendor: moonshotai
+family: kimi-k2.7-code
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/moonshotai/kimi-k2.7-code
+    prices:
+      input: 0.63
+      output: 3.5
+      cache_read: 0.15

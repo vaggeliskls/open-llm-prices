@@ -1,0 +1,19 @@
+provider: openrouter
+model: tngtech-deepseek-r1t2-chimera
+name: DeepSeek R1T2 Chimera
+vendor: tngtech
+family: deepseek-r1t2-chimera
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/tngtech/deepseek-r1t2-chimera
+    prices:
+      input: 1.0
+      output: 2.625
+      cache_read: 0.02

@@ -1,0 +1,19 @@
+provider: openrouter
+model: minimax-minimax-m3.1-flash
+name: MiniMax M3.1 Flash
+vendor: minimax
+family: minimax-m3.1-flash
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/minimax/minimax-m3.1-flash
+    prices:
+      input: 0.075
+      output: 0.3
+      cache_read: 0.0075

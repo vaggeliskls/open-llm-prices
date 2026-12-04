@@ -1,0 +1,19 @@
+provider: openrouter
+model: amazon-nova-premier-v1
+name: Nova Premier 1.0
+vendor: amazon
+family: nova-premier-v1
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/amazon/nova-premier-v1
+    prices:
+      input: 2.5
+      output: 12.5
+      cache_read: 0.625

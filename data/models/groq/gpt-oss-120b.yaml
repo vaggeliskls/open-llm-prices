@@ -1,0 +1,18 @@
+provider: groq
+model: gpt-oss-120b
+name: GPT OSS 120B
+vendor: openai
+family: gpt-oss-120b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://console.groq.com/docs/models
+    prices:
+      input: 0.33
+      output: 0.71

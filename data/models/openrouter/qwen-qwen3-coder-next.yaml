@@ -1,0 +1,19 @@
+provider: openrouter
+model: qwen-qwen3-coder-next
+name: Qwen3 Coder Next
+vendor: qwen
+family: qwen3-coder-next
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen3-coder-next
+    prices:
+      input: 0.12
+      output: 0.8
+      cache_read: 0.07

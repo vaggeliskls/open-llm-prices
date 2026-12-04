@@ -1,0 +1,19 @@
+provider: openrouter
+model: sakana-fugu-ultra-v2
+name: Fugu Ultra v2
+vendor: sakana
+family: fugu-ultra-v2
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/sakana/fugu-ultra-v2
+    prices:
+      input: 5.0
+      output: 30.0
+      cache_read: 0.5

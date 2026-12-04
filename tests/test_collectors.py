@@ -237,3 +237,146 @@ def test_openai_older_layouts():
     got = {(o.model, o.key.tier, o.key.context): o.prices["input"] for o in parse(md)[0]}
     assert got == {("gpt-a", "standard", "short"): 1, ("gpt-a", "standard", "long"): 2, ("gpt-b", "standard", "all"): 1,
                    ("gpt-a", "fast", "all"): 2, ("gpt-a", "batch", "all"): 0.5, ("gpt-a", "flex", "all"): 0.6}
+
+
+def test_xai_parse():
+    from llmprices.collectors import xai
+    md = ("| Model | Context | Input / 1M tokens | Cached input / 1M tokens | Output / 1M tokens |\n| --- | --- | --- | --- | --- |\n"
+          "| grok-4.7 (< 200k prompt tokens) | 500k | $2.00 | $0.50 | $6.00 |\n"
+          "| grok-4.7 (≥ 200k prompt tokens) | 500k | $4.00 | $1.00 | $12.00 |\n"
+          "| grok-mini | 1M | $0.20 | - | $0.50 |\n| grok-odd (weekends only) | 1M | $1 | $1 | $1 |\n\n"
+          "| Model | Cost |\n| --- | --- |\n| grok-imagine-image | $0.02 / image |\n")
+    obs, warnings = xai.parse(md)
+    got = {(o.model, o.key.context): (o.prices, o.context_threshold) for o in obs}
+    assert got == {("grok-4.7", "short"): ({"input": 2.0, "cache_read": 0.5, "output": 6.0}, 200000),
+                   ("grok-4.7", "long"): ({"input": 4.0, "cache_read": 1.0, "output": 12.0}, 200000),
+                   ("grok-mini", "all"): ({"input": 0.2, "output": 0.5}, None)}
+    assert len(warnings) == 1  # the row with an unknown note is skipped, not guessed
+
+
+def test_groq_parse():
+    from llmprices.collectors import groq
+    md = ("| MODEL ID | SPEED (T/SEC) | PRICE PER 1M TOKENS | RATE LIMITS |\n| --- | --- | --- | --- |\n"
+          "| [![OpenAI](https://x/logo.svg)GPT OSS 120B](/docs/model/openai/gpt-oss-120b)openai/gpt-oss-120b | 500 | $0.33 input$0.71 output | 250K |\n"
+          "| [![Meta](https://x/m.png)Llama 3.1 8B](/docs/model/llama-3.1-8b-instant)Enterprisellama-3.1-8b-instant | 560 | ContactSales | x |\n"
+          "| [![OpenAI](https://x/logo.svg)Whisper](/docs/model/whisper-large-v3)whisper-large-v3 | - | $0.111 per hour | x |\n")
+    obs, _ = groq.parse(md)
+    assert [(o.model, o.vendor, o.family, o.prices) for o in obs] == [
+        ("gpt-oss-120b", "openai", "gpt-oss-120b", {"input": 0.33, "output": 0.71})]
+
+
+def test_openrouter_parse():
+    from llmprices.collectors import openrouter
+    data = [{"id": f"vendor/model-{i}", "name": f"Vendor: Model {i}", "pricing": {"prompt": "0.000001", "completion": "0.000002"}} for i in range(20)]
+    data += [
+        {"id": "anthropic/claude-3.5-sonnet", "name": "Anthropic: Claude 3.5 Sonnet",
+         "pricing": {"prompt": "0.000003", "completion": "0.000015", "input_cache_read": "0.0000003", "input_cache_write": "0.00000375", "web_search": "0.01"}},
+        {"id": "vendor/free-one:free", "pricing": {"prompt": "0", "completion": "0"}},
+        {"id": "vendor/zero", "pricing": {"prompt": "0", "completion": "0"}},
+        {"id": "openrouter/auto", "pricing": {"prompt": "-1", "completion": "-1"}},
+    ]
+    obs, _ = openrouter.parse({"data": data})
+    by = {o.model: o for o in obs}
+    assert len(obs) == 21
+    c = by["anthropic-claude-3.5-sonnet"]
+    assert c.prices == {"input": 3.0, "output": 15.0, "cache_read": 0.3, "cache_write": 3.75}
+    assert c.family == "claude-sonnet-3.5" and c.vendor == "anthropic" and c.name == "Claude 3.5 Sonnet"
+
+
+GOOGLE_MD = """
+## Gemini 9 Pro  {% id="gemini-9-pro" %}
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $2.00, prompts <= 200k tokens   
+  $4.00, prompts > 200k tokens
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Free of charge
+  * $12.00, prompts <= 200k tokens   
+  $18.00, prompts > 200k
+
+  ---
+
+  * Context caching price
+  * Not available
+  * $0.20, prompts <= 200k tokens   
+  $0.40, prompts > 200k   
+  $4.50 / 1,000,000 tokens per hour (storage price)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Batch" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $0.375 through December 31, 2026.   
+  $0.75 starting January 1, 2027.
+
+  ---
+
+  * Output price
+  * Not available
+  * $1.875 (text) through December 31, 2026.
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+
+## Gemini Talk  {% id="gemini-talk" %}
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $0.50 (text)
+
+  ---
+
+  * Output price
+  * Not available
+  * $10.00 (audio)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+"""
+
+
+def test_google_parse(monkeypatch):
+    from llmprices.collectors import google
+    monkeypatch.setattr(google, "parse", google.parse)
+    md = GOOGLE_MD + "".join(GOOGLE_MD.replace("gemini-9-pro", f"gemini-x{i}").replace("gemini-talk", f"talk-{i}") for i in range(2))
+    obs, _ = google.parse(md)
+    got = {(o.model, o.key.tier, o.key.context): o for o in obs if o.model in ("gemini-9-pro", "gemini-talk")}
+    assert set(got) == {("gemini-9-pro", "standard", "short"), ("gemini-9-pro", "standard", "long"), ("gemini-9-pro", "batch", "all")}
+    assert got[("gemini-9-pro", "standard", "long")].prices == {"input": 4.0, "output": 18.0, "cache_read": 0.4}
+    assert got[("gemini-9-pro", "standard", "short")].context_threshold == 200000
+    assert got[("gemini-9-pro", "batch", "all")].prices == {"input": 0.375, "output": 1.875}  # current price, not the scheduled one

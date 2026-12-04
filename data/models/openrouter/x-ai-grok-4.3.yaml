@@ -1,0 +1,19 @@
+provider: openrouter
+model: x-ai-grok-4.3
+name: Grok 4.3
+vendor: xai
+family: grok-4.3
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/x-ai/grok-4.3
+    prices:
+      input: 1.25
+      output: 2.5
+      cache_read: 0.2

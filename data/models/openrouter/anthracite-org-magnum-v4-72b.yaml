@@ -1,0 +1,19 @@
+provider: openrouter
+model: anthracite-org-magnum-v4-72b
+name: Magnum v4 72B
+vendor: anthracite-org
+family: magnum-v4-72b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/anthracite-org/magnum-v4-72b
+    prices:
+      input: 2.5
+      output: 5.0
+      cache_read: 2.5

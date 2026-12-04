@@ -1,0 +1,19 @@
+provider: openrouter
+model: deepseek-deepseek-flash-latest
+name: DeepSeek Flash Latest
+vendor: ~deepseek
+family: deepseek-flash-latest
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/~deepseek/deepseek-flash-latest
+    prices:
+      input: 0.02
+      output: 0.2
+      cache_read: 0.001

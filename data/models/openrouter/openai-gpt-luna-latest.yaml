@@ -1,0 +1,20 @@
+provider: openrouter
+model: openai-gpt-luna-latest
+name: GPT Luna Latest
+vendor: ~openai
+family: gpt-luna-latest
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/~openai/gpt-luna-latest
+    prices:
+      input: 0.1
+      output: 0.5
+      cache_read: 0.01
+      cache_write: 0.125

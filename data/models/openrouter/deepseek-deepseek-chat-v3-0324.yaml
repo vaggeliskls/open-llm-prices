@@ -1,0 +1,18 @@
+provider: openrouter
+model: deepseek-deepseek-chat-v3-0324
+name: DeepSeek V3 0324
+vendor: deepseek
+family: deepseek-chat-v3-0324
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/deepseek/deepseek-chat-v3-0324
+    prices:
+      input: 0.25
+      output: 1.0

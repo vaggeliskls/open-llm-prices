@@ -1,0 +1,20 @@
+provider: openrouter
+model: google-gemini-pro-latest
+name: Gemini Pro Latest
+vendor: ~google
+family: gemini-pro-latest
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/~google/gemini-pro-latest
+    prices:
+      input: 4.0
+      output: 20.0
+      cache_read: 0.2
+      cache_write: 0.375

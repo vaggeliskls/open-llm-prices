@@ -1,0 +1,20 @@
+provider: openrouter
+model: openai-gpt-6.2-astra-pro
+name: GPT-6.2 Astra Pro
+vendor: openai
+family: gpt-6.2-astra-pro
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/openai/gpt-6.2-astra-pro
+    prices:
+      input: 8.0
+      output: 40.0
+      cache_read: 0.4
+      cache_write: 10.0

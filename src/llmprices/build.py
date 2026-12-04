@@ -14,6 +14,7 @@
 
 from __future__ import annotations
 
+import csv
 import json
 import shutil
 from collections import defaultdict
@@ -22,7 +23,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 from . import __version__
-from .model import CONTEXTS, TIERS, OfferKey
+from .model import CONTEXTS, PRICE_FIELDS, TIERS, OfferKey
 from .store import MODELS_DIR, ROOT, iter_models
 
 SITE_DIR = ROOT / "site"
@@ -238,6 +239,15 @@ def build_comparisons(
     return index, details, differences
 
 
+def _write_csv(path: Path, columns: list[str], rows: list[dict]) -> None:
+    """Spreadsheet-friendly copy. Empty cell = not applicable / not priced."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=columns, extrasaction="ignore")
+        w.writeheader()
+        w.writerows({c: ("" if r.get(c) is None else r[c]) for c in columns} for r in rows)
+
+
 def _write(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, separators=(",", ":"), ensure_ascii=False))
@@ -418,6 +428,14 @@ def build(out: Path, config: dict, models_dir: Path = MODELS_DIR) -> None:
     _write(api / "models.json", models_index)
     _write(api / "prices.json", prices_flat)
     _write(api / "changes.json", events)
+    _write_csv(api / "prices.csv", ["provider", "model", "tier", "endpoint", "region", "context", *PRICE_FIELDS,
+                                    "since", "precision", "source"],
+               [{**r, **r["prices"]} for r in prices_flat])
+    _write_csv(api / "history.csv", ["provider", "model", "tier", "endpoint", "region", "context", "from", "to",
+                                     *PRICE_FIELDS, "precision", "source"],
+               [{"provider": d["provider"], "model": d["model"], **{k: o.get(k) for k in ("tier", "endpoint", "region", "context")},
+                 "from": p["from"], "to": p["to"], **p["prices"], "precision": p["precision"], "source": p["source"]}
+                for d in docs for o in d["offers"] for p in o["history"]])
     _write(api / "all.json", {"meta": meta, "providers": providers, "models": docs})
     (out / "feed.xml").write_text(_atom(events, config, {p["id"]: p for p in providers}, generated))
 

@@ -1,0 +1,19 @@
+provider: openrouter
+model: google-gemma-3-27b-it
+name: Gemma 3 27B
+vendor: google
+family: gemma-3-27b-it
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/google/gemma-3-27b-it
+    prices:
+      input: 0.08
+      output: 0.45
+      cache_read: 0.04

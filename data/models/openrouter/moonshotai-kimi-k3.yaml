@@ -1,0 +1,19 @@
+provider: openrouter
+model: moonshotai-kimi-k3
+name: Kimi K3
+vendor: moonshotai
+family: kimi-k3
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/moonshotai/kimi-k3
+    prices:
+      input: 0.192
+      output: 16.0
+      cache_read: 0.182

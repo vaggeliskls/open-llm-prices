@@ -1,0 +1,19 @@
+provider: openrouter
+model: meta-llama-llama-4-maverick
+name: Llama 4 Maverick
+vendor: meta
+family: llama-4-maverick
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/meta-llama/llama-4-maverick
+    prices:
+      input: 0.35
+      output: 1.0
+      cache_read: 0.17

@@ -1,0 +1,18 @@
+provider: openrouter
+model: mistralai-mistral-medium-3-5
+name: Mistral Medium 3.5
+vendor: mistral
+family: mistral-medium-3-5
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/mistralai/mistral-medium-3-5
+    prices:
+      input: 1.5
+      output: 7.5

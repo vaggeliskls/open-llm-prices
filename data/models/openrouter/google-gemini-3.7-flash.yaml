@@ -1,0 +1,20 @@
+provider: openrouter
+model: google-gemini-3.7-flash
+name: Gemini 3.7 Flash
+vendor: google
+family: gemini-3.7-flash
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/google/gemini-3.7-flash
+    prices:
+      input: 0.75
+      output: 3.75
+      cache_read: 0.075
+      cache_write: 0.041667

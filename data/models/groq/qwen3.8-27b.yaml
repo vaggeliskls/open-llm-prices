@@ -1,0 +1,18 @@
+provider: groq
+model: qwen3.8-27b
+name: Qwen/Qwen3.8-27B
+vendor: qwen
+family: qwen3.8-27b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://console.groq.com/docs/models
+    prices:
+      input: 0.8
+      output: 4.0

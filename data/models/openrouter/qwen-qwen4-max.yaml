@@ -1,0 +1,20 @@
+provider: openrouter
+model: qwen-qwen4-max
+name: Qwen4 Max
+vendor: qwen
+family: qwen4-max
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen4-max
+    prices:
+      input: 1.425
+      output: 4.275
+      cache_read: 0.07125
+      cache_write: 1.78125

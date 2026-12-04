@@ -1,0 +1,20 @@
+provider: openrouter
+model: openai-gpt-6-luna
+name: GPT-6 Luna
+vendor: openai
+family: gpt-6-luna
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/openai/gpt-6-luna
+    prices:
+      input: 0.1
+      output: 0.5
+      cache_read: 0.01
+      cache_write: 0.125

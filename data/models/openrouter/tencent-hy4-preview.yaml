@@ -1,0 +1,19 @@
+provider: openrouter
+model: tencent-hy4-preview
+name: Hy4 preview
+vendor: tencent
+family: hy4-preview
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/tencent/hy4-preview
+    prices:
+      input: 0.7506
+      output: 2.2509
+      cache_read: 0.0378

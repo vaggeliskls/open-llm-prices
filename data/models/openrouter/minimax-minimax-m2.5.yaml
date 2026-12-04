@@ -1,0 +1,19 @@
+provider: openrouter
+model: minimax-minimax-m2.5
+name: MiniMax M2.5
+vendor: minimax
+family: minimax-m2.5
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/minimax/minimax-m2.5
+    prices:
+      input: 0.3
+      output: 1.2
+      cache_read: 0.06

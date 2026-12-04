@@ -1,0 +1,20 @@
+provider: openrouter
+model: qwen-qwen3.7-max
+name: Qwen3.7 Max
+vendor: qwen
+family: qwen3.7-max
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen3.7-max
+    prices:
+      input: 1.475
+      output: 4.425
+      cache_read: 0.295
+      cache_write: 1.84375

@@ -1,0 +1,19 @@
+provider: openrouter
+model: openai-gpt-chat-latest
+name: GPT Chat Latest
+vendor: openai
+family: gpt-chat-latest
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/openai/gpt-chat-latest
+    prices:
+      input: 5.0
+      output: 30.0
+      cache_read: 0.5

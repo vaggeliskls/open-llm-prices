@@ -1,0 +1,19 @@
+provider: openrouter
+model: google-gemma-4-26b-a4b-it
+name: 'Gemma 4 26B A4B '
+vendor: google
+family: gemma-4-26b-a4b-it
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/google/gemma-4-26b-a4b-it
+    prices:
+      input: 0.09
+      output: 0.3
+      cache_read: 0.05

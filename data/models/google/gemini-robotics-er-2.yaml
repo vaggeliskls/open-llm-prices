@@ -1,0 +1,31 @@
+provider: google
+model: gemini-robotics-er-2
+name: Gemini Robotics ER 2 Preview
+vendor: google
+family: gemini-robotics-er-2
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://ai.google.dev/gemini-api/docs/pricing#gemini-robotics-er-2
+    prices:
+      input: 1.0
+      output: 5.0
+      cache_read: 0.1
+- tier: batch
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://ai.google.dev/gemini-api/docs/pricing#gemini-robotics-er-2
+    prices:
+      input: 0.5
+      output: 2.5
+      cache_read: 0.05

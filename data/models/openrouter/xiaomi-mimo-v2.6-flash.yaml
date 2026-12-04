@@ -1,0 +1,19 @@
+provider: openrouter
+model: xiaomi-mimo-v2.6-flash
+name: MiMo-V2.6-Flash
+vendor: xiaomi
+family: mimo-v2.6-flash
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/xiaomi/mimo-v2.6-flash
+    prices:
+      input: 0.14
+      output: 0.28
+      cache_read: 0.0028

@@ -1,0 +1,19 @@
+provider: openrouter
+model: kt-midm-k-3.0-pro
+name: Mi:dm K 3.0 Pro
+vendor: kt
+family: midm-k-3.0-pro
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/kt/midm-k-3.0-pro
+    prices:
+      input: 0.2
+      output: 0.8
+      cache_read: 0.04

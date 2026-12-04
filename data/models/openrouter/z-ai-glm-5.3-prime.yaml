@@ -1,0 +1,19 @@
+provider: openrouter
+model: z-ai-glm-5.3-prime
+name: GLM 5.3 Prime
+vendor: z-ai
+family: glm-5.3-prime
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/z-ai/glm-5.3-prime
+    prices:
+      input: 1.68
+      output: 5.28
+      cache_read: 0.336

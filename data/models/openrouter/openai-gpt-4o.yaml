@@ -1,0 +1,19 @@
+provider: openrouter
+model: openai-gpt-4o
+name: GPT-4o
+vendor: openai
+family: gpt-4o
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/openai/gpt-4o
+    prices:
+      input: 2.5
+      output: 10.0
+      cache_read: 1.25

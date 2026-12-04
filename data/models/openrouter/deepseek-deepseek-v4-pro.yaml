@@ -1,0 +1,19 @@
+provider: openrouter
+model: deepseek-deepseek-v4-pro
+name: DeepSeek V4 Pro 0423
+vendor: deepseek
+family: deepseek-v4-pro
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/deepseek/deepseek-v4-pro
+    prices:
+      input: 0.77754
+      output: 1.571
+      cache_read: 0.2

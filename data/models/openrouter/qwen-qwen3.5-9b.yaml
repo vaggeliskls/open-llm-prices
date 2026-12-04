@@ -1,0 +1,19 @@
+provider: openrouter
+model: qwen-qwen3.5-9b
+name: Qwen3.5-9B
+vendor: qwen
+family: qwen3.5-9b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen3.5-9b
+    prices:
+      input: 0.085
+      output: 0.125
+      cache_read: 0.0765

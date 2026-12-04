@@ -1,0 +1,18 @@
+provider: openrouter
+model: meta-llama-llama-4-scout
+name: Llama 4 Scout
+vendor: meta
+family: llama-4-scout
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/meta-llama/llama-4-scout
+    prices:
+      input: 0.1
+      output: 0.3

@@ -1,0 +1,19 @@
+provider: openrouter
+model: inference-net-schematron-v2-small
+name: Schematron V2 Small
+vendor: inference-net
+family: schematron-v2-small
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/inference-net/schematron-v2-small
+    prices:
+      input: 0.05
+      output: 0.23
+      cache_read: 0.05

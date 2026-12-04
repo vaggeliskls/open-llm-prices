@@ -1,0 +1,19 @@
+provider: openrouter
+model: mistralai-voxtral-small-24b-2507
+name: Voxtral Small 24B 2507
+vendor: mistral
+family: voxtral-small-24b-2507
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/mistralai/voxtral-small-24b-2507
+    prices:
+      input: 0.1
+      output: 0.3
+      cache_read: 0.01

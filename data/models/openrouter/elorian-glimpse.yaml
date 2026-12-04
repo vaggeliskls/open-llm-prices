@@ -1,0 +1,19 @@
+provider: openrouter
+model: elorian-glimpse
+name: Glimpse
+vendor: elorian
+family: glimpse
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/elorian/glimpse
+    prices:
+      input: 0.6
+      output: 3.0
+      cache_read: 0.06

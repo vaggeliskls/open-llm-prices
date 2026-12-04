@@ -1,0 +1,19 @@
+provider: openrouter
+model: moonshotai-kimi-pro-latest
+name: Kimi Pro Latest
+vendor: ~moonshotai
+family: kimi-pro-latest
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/~moonshotai/kimi-pro-latest
+    prices:
+      input: 0.2403
+      output: 8.1523
+      cache_read: 0.2

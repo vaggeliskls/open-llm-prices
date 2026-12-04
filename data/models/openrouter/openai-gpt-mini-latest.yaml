@@ -1,0 +1,19 @@
+provider: openrouter
+model: openai-gpt-mini-latest
+name: GPT Mini Latest
+vendor: ~openai
+family: gpt-mini-latest
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/~openai/gpt-mini-latest
+    prices:
+      input: 0.75
+      output: 4.5
+      cache_read: 0.075

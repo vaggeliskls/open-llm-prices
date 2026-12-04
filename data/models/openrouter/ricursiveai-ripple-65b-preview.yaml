@@ -1,0 +1,19 @@
+provider: openrouter
+model: ricursiveai-ripple-65b-preview
+name: Ripple 65B Preview
+vendor: ricursiveai
+family: ripple-65b-preview
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/ricursiveai/ripple-65b-preview
+    prices:
+      input: 0.2
+      output: 0.6
+      cache_read: 0.02

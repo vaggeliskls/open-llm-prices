@@ -1,0 +1,19 @@
+provider: openrouter
+model: qwen-qwen3.8-max-prime
+name: Qwen3.8 Max Prime
+vendor: qwen
+family: qwen3.8-max-prime
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen3.8-max-prime
+    prices:
+      input: 4.0
+      output: 12.0
+      cache_read: 0.5

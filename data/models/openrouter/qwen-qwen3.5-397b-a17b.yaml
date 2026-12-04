@@ -1,0 +1,19 @@
+provider: openrouter
+model: qwen-qwen3.5-397b-a17b
+name: Qwen3.5 397B A17B
+vendor: qwen
+family: qwen3.5-397b-a17b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen3.5-397b-a17b
+    prices:
+      input: 0.5
+      output: 3.6
+      cache_read: 0.3

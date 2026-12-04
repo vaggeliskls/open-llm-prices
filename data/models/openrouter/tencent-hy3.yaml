@@ -1,0 +1,19 @@
+provider: openrouter
+model: tencent-hy3
+name: Hy3
+vendor: tencent
+family: hy3
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/tencent/hy3
+    prices:
+      input: 0.0825
+      output: 0.33
+      cache_read: 0.020625

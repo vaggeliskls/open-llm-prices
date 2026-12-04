@@ -1,0 +1,55 @@
+provider: google
+model: gemini-4-hydrogen
+name: Gemini 4 Hydrogen
+vendor: google
+family: gemini-4-hydrogen
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://ai.google.dev/gemini-api/docs/pricing#gemini-4-hydrogen
+    prices:
+      input: 1.5
+      output: 7.5
+      cache_read: 0.075
+- tier: batch
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://ai.google.dev/gemini-api/docs/pricing#gemini-4-hydrogen
+    prices:
+      input: 0.75
+      output: 3.75
+      cache_read: 0.0375
+- tier: flex
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://ai.google.dev/gemini-api/docs/pricing#gemini-4-hydrogen
+    prices:
+      input: 0.75
+      output: 3.75
+      cache_read: 0.0375
+- tier: priority
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://ai.google.dev/gemini-api/docs/pricing#gemini-4-hydrogen
+    prices:
+      input: 2.7
+      output: 13.5
+      cache_read: 0.135

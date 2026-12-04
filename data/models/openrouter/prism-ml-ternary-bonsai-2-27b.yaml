@@ -1,0 +1,19 @@
+provider: openrouter
+model: prism-ml-ternary-bonsai-2-27b
+name: Ternary Bonsai 2 27B
+vendor: prism-ml
+family: ternary-bonsai-2-27b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/prism-ml/ternary-bonsai-2-27b
+    prices:
+      input: 0.075
+      output: 0.5
+      cache_read: 0.0375

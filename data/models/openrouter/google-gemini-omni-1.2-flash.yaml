@@ -1,0 +1,18 @@
+provider: openrouter
+model: google-gemini-omni-1.2-flash
+name: Gemini Omni 1.2 Flash
+vendor: google
+family: gemini-omni-1.2-flash
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/google/gemini-omni-1.2-flash
+    prices:
+      input: 1.5
+      output: 9.0

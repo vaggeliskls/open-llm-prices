@@ -1,0 +1,20 @@
+provider: openrouter
+model: google-gemini-3.8-flash
+name: Gemini 3.8 Flash
+vendor: google
+family: gemini-3.8-flash
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/google/gemini-3.8-flash
+    prices:
+      input: 0.825
+      output: 4.125
+      cache_read: 0.0825
+      cache_write: 0.041667

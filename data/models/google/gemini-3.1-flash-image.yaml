@@ -1,0 +1,18 @@
+provider: google
+model: gemini-3.1-flash-image
+name: Gemini 3.1 Flash Image (Nano Banana 2)
+vendor: google
+family: gemini-3.1-flash-image
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-image
+    prices:
+      input: 0.5
+      output: 3.0

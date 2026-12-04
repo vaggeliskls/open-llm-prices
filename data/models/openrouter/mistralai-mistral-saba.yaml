@@ -1,0 +1,19 @@
+provider: openrouter
+model: mistralai-mistral-saba
+name: Saba
+vendor: mistral
+family: mistral-saba
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/mistralai/mistral-saba
+    prices:
+      input: 0.2
+      output: 0.6
+      cache_read: 0.02

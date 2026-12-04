@@ -1,0 +1,20 @@
+provider: openrouter
+model: openai-gpt-sol-latest
+name: GPT Sol Latest
+vendor: ~openai
+family: gpt-sol-latest
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/~openai/gpt-sol-latest
+    prices:
+      input: 2.0
+      output: 10.0
+      cache_read: 0.1
+      cache_write: 2.5

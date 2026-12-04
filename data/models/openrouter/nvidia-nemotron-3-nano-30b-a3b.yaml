@@ -1,0 +1,19 @@
+provider: openrouter
+model: nvidia-nemotron-3-nano-30b-a3b
+name: Nemotron 3 Nano 30B A3B
+vendor: nvidia
+family: nemotron-3-nano-30b-a3b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/nvidia/nemotron-3-nano-30b-a3b
+    prices:
+      input: 0.06
+      output: 0.24
+      cache_read: 0.012

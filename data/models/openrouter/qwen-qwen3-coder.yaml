@@ -1,0 +1,19 @@
+provider: openrouter
+model: qwen-qwen3-coder
+name: Qwen3 Coder 480B A35B
+vendor: qwen
+family: qwen3-coder
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen3-coder
+    prices:
+      input: 0.3
+      output: 1.0
+      cache_read: 0.1

@@ -1,0 +1,19 @@
+provider: openrouter
+model: z-ai-glm-4.7
+name: GLM 4.7
+vendor: z-ai
+family: glm-4.7
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/z-ai/glm-4.7
+    prices:
+      input: 0.4
+      output: 1.75
+      cache_read: 0.08

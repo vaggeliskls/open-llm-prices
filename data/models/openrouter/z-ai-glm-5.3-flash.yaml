@@ -1,0 +1,19 @@
+provider: openrouter
+model: z-ai-glm-5.3-flash
+name: GLM 5.3 Flash
+vendor: z-ai
+family: glm-5.3-flash
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/z-ai/glm-5.3-flash
+    prices:
+      input: 0.15
+      output: 0.5
+      cache_read: 0.03

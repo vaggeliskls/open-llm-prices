@@ -1,0 +1,18 @@
+provider: openrouter
+model: amazon-nova-lite-v1
+name: Nova Lite 1.0
+vendor: amazon
+family: nova-lite-v1
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/amazon/nova-lite-v1
+    prices:
+      input: 0.06
+      output: 0.24

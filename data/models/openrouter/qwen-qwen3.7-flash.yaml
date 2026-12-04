@@ -1,0 +1,20 @@
+provider: openrouter
+model: qwen-qwen3.7-flash
+name: Qwen3.7 Flash
+vendor: qwen
+family: qwen3.7-flash
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen3.7-flash
+    prices:
+      input: 0.03
+      output: 0.13
+      cache_read: 0.006
+      cache_write: 0.038

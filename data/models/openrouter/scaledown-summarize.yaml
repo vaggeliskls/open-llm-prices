@@ -1,0 +1,18 @@
+provider: openrouter
+model: scaledown-summarize
+name: Summarize
+vendor: scaledown
+family: summarize
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/scaledown/summarize
+    prices:
+      input: 0.04
+      output: 0.0

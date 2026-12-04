@@ -1,0 +1,19 @@
+provider: openrouter
+model: mistralai-codestral-2508
+name: Codestral 2508
+vendor: mistral
+family: codestral-2508
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/mistralai/codestral-2508
+    prices:
+      input: 0.3
+      output: 0.9
+      cache_read: 0.03

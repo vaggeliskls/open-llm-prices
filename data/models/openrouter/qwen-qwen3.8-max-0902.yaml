@@ -1,0 +1,19 @@
+provider: openrouter
+model: qwen-qwen3.8-max-0902
+name: Qwen3.8 Max (0902)
+vendor: qwen
+family: qwen3.8-max-0902
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen3.8-max-0902
+    prices:
+      input: 2.0
+      output: 6.0
+      cache_read: 0.25

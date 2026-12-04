@@ -1,0 +1,21 @@
+provider: openrouter
+model: anthropic-claude-opus-latest
+name: Claude Opus Latest
+vendor: ~anthropic
+family: claude-opus-latest
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/~anthropic/claude-opus-latest
+    prices:
+      input: 4.0
+      output: 20.0
+      cache_read: 0.2
+      cache_write: 5.0
+      cache_write_long: 8.0

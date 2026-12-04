@@ -1,0 +1,19 @@
+provider: openrouter
+model: nousresearch-hermes-4-405b
+name: Hermes 4 405B
+vendor: nousresearch
+family: hermes-4-405b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/nousresearch/hermes-4-405b
+    prices:
+      input: 1.0
+      output: 3.0
+      cache_read: 0.2

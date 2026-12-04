@@ -196,7 +196,7 @@ def apply_observations(
                 "model": model_id,
                 "name": first.name,
                 "vendor": first.vendor or provider,
-                "family": family_of(model_id),
+                "family": first.family or family_of(model_id),
                 "status": first.status,
                 "offers": [],
             }

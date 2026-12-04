@@ -1,0 +1,18 @@
+provider: openrouter
+model: perceptron-perceptron-mk1.5
+name: Perceptron Mk1.5
+vendor: perceptron
+family: perceptron-mk1.5
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/perceptron/perceptron-mk1.5
+    prices:
+      input: 0.15
+      output: 1.5

@@ -1,0 +1,20 @@
+provider: openrouter
+model: x-ai-grok-latest
+name: Grok Latest
+vendor: ~x-ai
+family: grok-latest
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/~x-ai/grok-latest
+    prices:
+      input: 2.0
+      output: 6.0
+      cache_read: 0.5
+      cache_write: 0.0

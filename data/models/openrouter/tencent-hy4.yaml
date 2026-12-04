@@ -1,0 +1,19 @@
+provider: openrouter
+model: tencent-hy4
+name: Hy4
+vendor: tencent
+family: hy4
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/tencent/hy4
+    prices:
+      input: 0.417
+      output: 1.2505
+      cache_read: 0.021

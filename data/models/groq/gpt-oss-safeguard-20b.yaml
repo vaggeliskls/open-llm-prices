@@ -1,0 +1,18 @@
+provider: groq
+model: gpt-oss-safeguard-20b
+name: Safety GPT OSS 20B
+vendor: openai
+family: gpt-oss-safeguard-20b
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://console.groq.com/docs/models
+    prices:
+      input: 0.17
+      output: 0.36

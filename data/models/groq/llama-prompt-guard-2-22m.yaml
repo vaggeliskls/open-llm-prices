@@ -1,0 +1,18 @@
+provider: groq
+model: llama-prompt-guard-2-22m
+name: Llama Prompt Guard 2 22M
+vendor: meta
+family: llama-prompt-guard-2-22m
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://console.groq.com/docs/models
+    prices:
+      input: 0.03
+      output: 0.03

@@ -1,0 +1,18 @@
+provider: openrouter
+model: qwen-qwen-2.5-coder-32b-instruct
+name: Qwen2.5 Coder 32B Instruct
+vendor: qwen
+family: qwen-2.5-coder-32b-instruct
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen-2.5-coder-32b-instruct
+    prices:
+      input: 0.66
+      output: 1.0

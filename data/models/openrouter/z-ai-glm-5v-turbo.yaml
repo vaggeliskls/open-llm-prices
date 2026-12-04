@@ -1,0 +1,19 @@
+provider: openrouter
+model: z-ai-glm-5v-turbo
+name: GLM 5V Turbo
+vendor: z-ai
+family: glm-5v-turbo
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://openrouter.ai/z-ai/glm-5v-turbo
+    prices:
+      input: 1.2
+      output: 4.0
+      cache_read: 0.24

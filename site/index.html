@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open LLM Prices: LLM API prices with full history</title>
+  <meta name="description" content="Open, automatically tracked LLM API prices for OpenAI, Anthropic, Azure OpenAI and Amazon Bedrock, with full price history, sources and change alerts.">
+  <link rel="alternate" type="application/atom+xml" title="Price changes" href="feed.xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23257de0'/><path d='M7 22l6-7 5 4 7-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M7 22l6-7 5 4 7-9"/></svg>
+      <span>Open LLM Prices</span>
+    </a>
+    <nav>
+      <a href="#/" data-nav="prices">Prices</a>
+      <a href="#/changes" data-nav="changes">Changes</a>
+      <a href="#/api" data-nav="api">API</a>
+      <a id="repo-link" href="#" target="_blank" rel="noopener">GitHub</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="app" aria-live="polite">
+    <p class="loading">Loading prices…</p>
+  </main>
+
+  <footer class="footer">
+    <p>
+      Prices in <strong>USD per 1M tokens</strong>, public list prices only. Always confirm with the provider before you rely on a number.
+      Data <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> ·
+      code MIT · <a href="feed.xml">Atom feed</a> · <span id="generated"></span>
+    </p>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

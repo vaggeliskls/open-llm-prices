@@ -1,0 +1,55 @@
+provider: openai
+model: gpt-5.4-mini
+name: gpt-5.4-mini
+vendor: openai
+family: gpt-5.4-mini
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 0.75
+      output: 4.5
+      cache_read: 0.075
+- tier: batch
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 0.375
+      output: 2.25
+      cache_read: 0.0375
+- tier: flex
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 0.375
+      output: 2.25
+      cache_read: 0.0375
+- tier: fast
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 1.5
+      output: 9.0
+      cache_read: 0.15

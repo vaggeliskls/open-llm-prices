@@ -1,0 +1,55 @@
+provider: openai
+model: gpt-5.5-pro
+name: gpt-5.5-pro
+vendor: openai
+family: gpt-5.5-pro
+status: active
+offers:
+- tier: standard
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 30.0
+      output: 180.0
+  context_threshold: 272000
+- tier: standard
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 60.0
+      output: 270.0
+  context_threshold: 272000
+- tier: batch
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 15.0
+      output: 90.0
+  context_threshold: 272000
+- tier: flex
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 15.0
+      output: 90.0
+  context_threshold: 272000

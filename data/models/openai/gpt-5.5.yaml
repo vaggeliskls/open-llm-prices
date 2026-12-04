@@ -1,0 +1,98 @@
+provider: openai
+model: gpt-5.5
+name: gpt-5.5
+vendor: openai
+family: gpt-5.5
+status: active
+offers:
+- tier: standard
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 5.0
+      output: 30.0
+      cache_read: 0.5
+  context_threshold: 272000
+- tier: standard
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 10.0
+      output: 45.0
+      cache_read: 1.0
+  context_threshold: 272000
+- tier: batch
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 2.5
+      output: 15.0
+      cache_read: 0.25
+  context_threshold: 272000
+- tier: batch
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 5.0
+      output: 22.5
+      cache_read: 0.5
+  context_threshold: 272000
+- tier: flex
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 2.5
+      output: 15.0
+      cache_read: 0.25
+  context_threshold: 272000
+- tier: flex
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 5.0
+      output: 22.5
+      cache_read: 0.5
+  context_threshold: 272000
+- tier: fast
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 12.5
+      output: 75.0
+      cache_read: 1.25
+  context_threshold: 272000

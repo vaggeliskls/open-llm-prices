@@ -1,0 +1,7 @@
+dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+collect-report.md
+.DS_Store

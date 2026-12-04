@@ -1,0 +1,63 @@
+provider: bedrock
+model: grok-4.3
+name: xai.grok-4.3
+vendor: xai
+family: grok-4.3
+status: active
+offers:
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 1.25
+      output: 2.5
+      cache_read: 0.2
+- tier: batch
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.625
+      output: 1.25
+      cache_read: 0.1
+- tier: flex
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.625
+      output: 1.25
+      cache_read: 0.1
+- tier: priority
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 2.1875
+      output: 4.375
+      cache_read: 0.35

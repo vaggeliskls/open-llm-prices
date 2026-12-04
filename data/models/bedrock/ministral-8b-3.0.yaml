@@ -1,0 +1,111 @@
+provider: bedrock
+model: ministral-8b-3.0
+name: Ministral 8B 3.0
+vendor: mistral
+family: ministral-8b-3.0
+status: active
+offers:
+- tier: standard
+  endpoint: regional
+  region: eu-central-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.18
+      output: 0.18
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.15
+      output: 0.15
+- tier: batch
+  endpoint: regional
+  region: eu-central-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.09
+      output: 0.09
+- tier: batch
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.07
+      output: 0.07
+- tier: flex
+  endpoint: regional
+  region: eu-central-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.09
+      output: 0.09
+- tier: flex
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.07
+      output: 0.07
+- tier: priority
+  endpoint: regional
+  region: eu-central-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.315
+      output: 0.315
+- tier: priority
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.26
+      output: 0.26

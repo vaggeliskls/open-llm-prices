@@ -1,0 +1,187 @@
+provider: bedrock
+model: gpt-6.1-sol
+name: OpenAI GPT-6.1 Sol
+vendor: openai
+family: gpt-6.1-sol
+status: active
+offers:
+- tier: standard
+  endpoint: global
+  region: eu-central-1
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 2.0
+      output: 10.0
+      cache_read: 0.1
+      cache_write: 2.5
+- tier: standard
+  endpoint: global
+  region: eu-central-1
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 4.0
+      output: 15.0
+      cache_read: 0.2
+      cache_write: 5.0
+- tier: standard
+  endpoint: global
+  region: us-east-1
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 2.0
+      output: 10.0
+      cache_read: 0.1
+      cache_write: 2.5
+- tier: standard
+  endpoint: global
+  region: us-east-1
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 4.0
+      output: 15.0
+      cache_read: 0.2
+      cache_write: 5.0
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 2.2
+      output: 11.0
+      cache_read: 0.11
+      cache_write: 2.75
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 4.4
+      output: 16.5
+      cache_read: 0.22
+      cache_write: 5.5
+- tier: ultrafast
+  endpoint: global
+  region: eu-central-1
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 12.0
+      output: 60.0
+      cache_read: 0.6
+      cache_write: 15.0
+- tier: ultrafast
+  endpoint: global
+  region: eu-central-1
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 24.0
+      output: 90.0
+      cache_read: 1.2
+      cache_write: 30.0
+- tier: ultrafast
+  endpoint: global
+  region: us-east-1
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 12.0
+      output: 60.0
+      cache_read: 0.6
+      cache_write: 15.0
+- tier: ultrafast
+  endpoint: global
+  region: us-east-1
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 24.0
+      output: 90.0
+      cache_read: 1.2
+      cache_write: 30.0
+- tier: ultrafast
+  endpoint: regional
+  region: us-east-1
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 13.2
+      output: 66.0
+      cache_read: 0.66
+      cache_write: 16.5
+- tier: ultrafast
+  endpoint: regional
+  region: us-east-1
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 26.4
+      output: 99.0
+      cache_read: 1.32
+      cache_write: 33.0

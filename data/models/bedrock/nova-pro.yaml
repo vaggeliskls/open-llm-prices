@@ -1,0 +1,122 @@
+provider: bedrock
+model: nova-pro
+name: Nova Pro
+vendor: amazon
+family: nova-pro
+status: active
+offers:
+- tier: standard
+  endpoint: regional
+  region: eu-central-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 1.05
+      output: 4.2
+      cache_read: 0.2625
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.8
+      output: 3.2
+      cache_read: 0.2
+      cache_write: 0.0
+- tier: batch
+  endpoint: regional
+  region: eu-central-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.525
+      output: 2.1
+- tier: batch
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.4
+      output: 1.6
+- tier: flex
+  endpoint: regional
+  region: eu-central-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.525
+      output: 2.1
+      cache_read: 0.13125
+      cache_write: 0.0
+- tier: flex
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.4
+      output: 1.6
+      cache_read: 0.1
+      cache_write: 0.0
+- tier: priority
+  endpoint: regional
+  region: eu-central-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 1.8375
+      output: 7.35
+      cache_read: 0.459375
+      cache_write: 0.0
+- tier: priority
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 1.4
+      output: 5.6
+      cache_read: 0.35
+      cache_write: 0.0

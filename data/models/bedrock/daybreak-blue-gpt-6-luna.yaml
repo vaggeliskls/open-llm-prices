@@ -1,0 +1,97 @@
+provider: bedrock
+model: daybreak-blue-gpt-6-luna
+name: 'OpenAI Daybreak Blue: GPT-6 Luna'
+vendor: openai
+family: daybreak-blue-gpt-6-luna
+status: active
+offers:
+- tier: standard
+  endpoint: global
+  region: eu-central-1
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.1
+      output: 0.5
+      cache_read: 0.01
+      cache_write: 0.125
+- tier: standard
+  endpoint: global
+  region: eu-central-1
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.2
+      output: 0.75
+      cache_read: 0.02
+      cache_write: 0.25
+- tier: standard
+  endpoint: global
+  region: us-east-1
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.1
+      output: 0.5
+      cache_read: 0.01
+      cache_write: 0.125
+- tier: standard
+  endpoint: global
+  region: us-east-1
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.2
+      output: 0.75
+      cache_read: 0.02
+      cache_write: 0.25
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.11
+      output: 0.55
+      cache_read: 0.011
+      cache_write: 0.1375
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 0.22
+      output: 0.825
+      cache_read: 0.022
+      cache_write: 0.275

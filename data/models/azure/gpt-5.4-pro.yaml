@@ -1,0 +1,267 @@
+provider: azure
+model: gpt-5.4-pro
+name: GPT-5.4-pro
+vendor: openai
+family: gpt-5.4-pro
+status: active
+offers:
+- tier: standard
+  endpoint: datazone
+  region: eastus2
+  context: all
+  history:
+  - from: '2026-03-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 33.0
+      output: 198.0
+- tier: standard
+  endpoint: datazone
+  region: eastus2
+  context: long
+  history:
+  - from: '2026-03-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 66.0
+      output: 297.0
+- tier: standard
+  endpoint: datazone
+  region: swedencentral
+  context: all
+  history:
+  - from: '2026-03-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 33.0
+      output: 198.0
+- tier: standard
+  endpoint: datazone
+  region: swedencentral
+  context: long
+  history:
+  - from: '2026-03-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 66.0
+      output: 297.0
+- tier: standard
+  endpoint: global
+  region: eastus2
+  context: all
+  history:
+  - from: '2026-03-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 30.0
+      output: 180.0
+- tier: standard
+  endpoint: global
+  region: eastus2
+  context: long
+  history:
+  - from: '2026-03-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 60.0
+      output: 270.0
+- tier: standard
+  endpoint: global
+  region: swedencentral
+  context: all
+  history:
+  - from: '2026-03-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 30.0
+      output: 180.0
+- tier: standard
+  endpoint: global
+  region: swedencentral
+  context: long
+  history:
+  - from: '2026-03-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 60.0
+      output: 270.0
+- tier: batch
+  endpoint: datazone
+  region: eastus2
+  context: all
+  history:
+  - from: '2026-03-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 16.5
+      output: 99.0
+- tier: batch
+  endpoint: datazone
+  region: eastus2
+  context: long
+  history:
+  - from: '2026-04-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 33.0
+      output: 148.5
+- tier: batch
+  endpoint: datazone
+  region: swedencentral
+  context: all
+  history:
+  - from: '2026-03-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 16.5
+      output: 99.0
+- tier: batch
+  endpoint: datazone
+  region: swedencentral
+  context: long
+  history:
+  - from: '2026-04-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 33.0
+      output: 148.5
+- tier: batch
+  endpoint: global
+  region: eastus2
+  context: all
+  history:
+  - from: '2026-03-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 15.0
+      output: 90.0
+- tier: batch
+  endpoint: global
+  region: eastus2
+  context: long
+  history:
+  - from: '2026-04-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 30.0
+      output: 135.0
+- tier: batch
+  endpoint: global
+  region: swedencentral
+  context: all
+  history:
+  - from: '2026-03-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 15.0
+      output: 90.0
+- tier: batch
+  endpoint: global
+  region: swedencentral
+  context: long
+  history:
+  - from: '2026-04-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 30.0
+      output: 135.0
+- tier: flex
+  endpoint: global
+  region: eastus2
+  context: all
+  history:
+  - from: '2026-09-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 15.0
+      output: 90.0
+- tier: flex
+  endpoint: global
+  region: eastus2
+  context: long
+  history:
+  - from: '2026-09-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 30.0
+      output: 135.0
+- tier: flex
+  endpoint: global
+  region: swedencentral
+  context: all
+  history:
+  - from: '2026-09-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 15.0
+      output: 90.0
+- tier: flex
+  endpoint: global
+  region: swedencentral
+  context: long
+  history:
+  - from: '2026-09-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 30.0
+      output: 135.0

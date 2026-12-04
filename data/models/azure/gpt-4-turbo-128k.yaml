@@ -1,0 +1,107 @@
+provider: azure
+model: gpt-4-turbo-128k
+name: GPT-4-turbo-128k
+vendor: openai
+family: gpt-4-turbo-128k
+status: active
+offers:
+- tier: standard
+  region: eastus2
+  context: all
+  history:
+  - from: '2024-05-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 10.0
+- tier: standard
+  region: swedencentral
+  context: all
+  history:
+  - from: '2024-05-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 10.0
+- tier: standard
+  endpoint: global
+  region: eastus2
+  context: all
+  history:
+  - from: '2024-06-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 10.0
+      output: 30.0
+- tier: standard
+  endpoint: global
+  region: swedencentral
+  context: all
+  history:
+  - from: '2024-06-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 10.0
+      output: 30.0
+- tier: standard
+  endpoint: regional
+  region: eastus2
+  context: all
+  history:
+  - from: '2025-09-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 11.0
+      output: 33.0
+- tier: standard
+  endpoint: regional
+  region: swedencentral
+  context: all
+  history:
+  - from: '2025-09-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 12.1
+      output: 36.3
+- tier: batch
+  endpoint: global
+  region: eastus2
+  context: all
+  history:
+  - from: '2025-09-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 5.0
+      output: 15.0
+- tier: batch
+  endpoint: global
+  region: swedencentral
+  context: all
+  history:
+  - from: '2024-08-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 5.0
+      output: 15.0

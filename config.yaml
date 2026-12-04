@@ -1,0 +1,31 @@
+# Site settings. Change `url` and `repo` if you fork the project.
+site:
+  title: Open LLM Prices
+  tagline: The open, automatically tracked history of LLM API prices.
+  url: https://vaggeliskls.github.io/open-llm-prices
+  repo: https://github.com/vaggeliskls/open-llm-prices
+
+# Providers to collect. Order is display order.
+providers:
+  openai:
+    name: OpenAI
+    url: https://openai.com
+    pricing_url: https://developers.openai.com/api/docs/pricing
+    kind: page
+  anthropic:
+    name: Anthropic
+    url: https://anthropic.com
+    pricing_url: https://platform.claude.com/docs/en/about-claude/pricing
+    kind: page
+  azure:
+    name: Azure OpenAI
+    url: https://azure.microsoft.com/products/ai-services/openai-service
+    pricing_url: https://azure.microsoft.com/pricing/details/azure-openai/
+    kind: api
+    regions: [eastus2, swedencentral]
+  bedrock:
+    name: Amazon Bedrock
+    url: https://aws.amazon.com/bedrock/
+    pricing_url: https://aws.amazon.com/bedrock/pricing/
+    kind: api
+    regions: [us-east-1, eu-central-1]

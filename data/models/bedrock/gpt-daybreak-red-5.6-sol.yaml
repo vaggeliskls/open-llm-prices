@@ -1,0 +1,52 @@
+provider: bedrock
+model: gpt-daybreak-red-5.6-sol
+name: OpenAI GPT-Daybreak-Red-5.6-Sol
+vendor: openai
+family: gpt-daybreak-red-5.6-sol
+status: active
+offers:
+- tier: standard
+  endpoint: global
+  region: eu-central-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 12.5
+      output: 75.0
+      cache_read: 1.25
+      cache_write: 15.625
+- tier: standard
+  endpoint: global
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 12.5
+      output: 75.0
+      cache_read: 1.25
+      cache_write: 15.625
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 13.75
+      output: 82.5
+      cache_read: 1.375
+      cache_write: 17.1875

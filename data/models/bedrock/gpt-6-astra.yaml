@@ -1,0 +1,187 @@
+provider: bedrock
+model: gpt-6-astra
+name: OpenAI GPT-6 Astra
+vendor: openai
+family: gpt-6-astra
+status: active
+offers:
+- tier: standard
+  endpoint: global
+  region: eu-central-1
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 10.0
+      output: 50.0
+      cache_read: 1.0
+      cache_write: 12.5
+- tier: standard
+  endpoint: global
+  region: eu-central-1
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 20.0
+      output: 75.0
+      cache_read: 2.0
+      cache_write: 25.0
+- tier: standard
+  endpoint: global
+  region: us-east-1
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 10.0
+      output: 50.0
+      cache_read: 1.0
+      cache_write: 12.5
+- tier: standard
+  endpoint: global
+  region: us-east-1
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 20.0
+      output: 75.0
+      cache_read: 2.0
+      cache_write: 25.0
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 11.0
+      output: 55.0
+      cache_read: 1.1
+      cache_write: 13.75
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 22.0
+      output: 82.5
+      cache_read: 2.2
+      cache_write: 27.5
+- tier: ultrafast
+  endpoint: global
+  region: eu-central-1
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 60.0
+      output: 300.0
+      cache_read: 6.0
+      cache_write: 75.0
+- tier: ultrafast
+  endpoint: global
+  region: eu-central-1
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 120.0
+      output: 450.0
+      cache_read: 12.0
+      cache_write: 150.0
+- tier: ultrafast
+  endpoint: global
+  region: us-east-1
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 60.0
+      output: 300.0
+      cache_read: 6.0
+      cache_write: 75.0
+- tier: ultrafast
+  endpoint: global
+  region: us-east-1
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 120.0
+      output: 450.0
+      cache_read: 12.0
+      cache_write: 150.0
+- tier: ultrafast
+  endpoint: regional
+  region: us-east-1
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 66.0
+      output: 330.0
+      cache_read: 6.6
+      cache_write: 82.5
+- tier: ultrafast
+  endpoint: regional
+  region: us-east-1
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 132.0
+      output: 495.0
+      cache_read: 13.2
+      cache_write: 165.0

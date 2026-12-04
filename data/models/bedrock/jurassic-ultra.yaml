@@ -1,0 +1,20 @@
+provider: bedrock
+model: jurassic-ultra
+name: Jurassic Ultra
+vendor: ai21-labs
+family: jurassic-ultra
+status: active
+offers:
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 18.8
+      output: 18.8

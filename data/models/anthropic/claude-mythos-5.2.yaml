@@ -1,0 +1,32 @@
+provider: anthropic
+model: claude-mythos-5.2
+name: Claude Mythos 5.2
+vendor: anthropic
+family: claude-mythos-5.2
+status: limited
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing
+    prices:
+      input: 8.0
+      output: 40.0
+      cache_read: 0.2
+      cache_write: 10.0
+      cache_write_long: 16.0
+- tier: batch
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://platform.claude.com/docs/en/about-claude/pricing#batch-processing
+    prices:
+      input: 4.0
+      output: 20.0

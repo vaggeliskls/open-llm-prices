@@ -1,0 +1,33 @@
+provider: azure
+model: gpt-35-turbo-16k-0125
+name: GPT-35-turbo-16k-0125
+vendor: openai
+family: gpt-35-turbo-16k
+status: active
+offers:
+- tier: standard
+  endpoint: regional
+  region: eastus2
+  context: all
+  history:
+  - from: '2025-09-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 0.55
+      output: 1.65
+- tier: standard
+  endpoint: regional
+  region: swedencentral
+  context: all
+  history:
+  - from: '2025-09-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 0.605
+      output: 1.815

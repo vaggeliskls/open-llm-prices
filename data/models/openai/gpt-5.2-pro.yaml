@@ -1,0 +1,29 @@
+provider: openai
+model: gpt-5.2-pro
+name: gpt-5.2-pro
+vendor: openai
+family: gpt-5.2-pro
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 21.0
+      output: 168.0
+- tier: batch
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 10.5
+      output: 84.0

@@ -1,0 +1,35 @@
+provider: azure
+model: chat-latest-05052026
+name: chat-latest-05052026
+vendor: openai
+family: chat-latest
+status: active
+offers:
+- tier: standard
+  endpoint: global
+  region: eastus2
+  context: all
+  history:
+  - from: '2026-05-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 5.0
+      output: 30.0
+      cache_read: 0.5
+- tier: standard
+  endpoint: global
+  region: swedencentral
+  context: all
+  history:
+  - from: '2026-05-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 5.0
+      output: 30.0
+      cache_read: 0.5

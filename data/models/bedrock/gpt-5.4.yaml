@@ -1,0 +1,35 @@
+provider: bedrock
+model: gpt-5.4
+name: OpenAI GPT-5.4
+vendor: openai
+family: gpt-5.4
+status: active
+offers:
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: short
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 2.75
+      output: 16.5
+      cache_read: 0.275
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: long
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 5.5
+      output: 24.75
+      cache_read: 0.55

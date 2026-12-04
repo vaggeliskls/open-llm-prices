@@ -1,0 +1,175 @@
+provider: azure
+model: gpt-5.2
+name: GPT-5.2
+vendor: openai
+family: gpt-5.2
+status: active
+offers:
+- tier: standard
+  endpoint: datazone
+  region: eastus2
+  context: all
+  history:
+  - from: '2025-12-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 1.925
+      output: 15.4
+      cache_read: 0.1925
+- tier: standard
+  endpoint: datazone
+  region: swedencentral
+  context: all
+  history:
+  - from: '2025-12-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 1.925
+      output: 15.4
+      cache_read: 0.1925
+- tier: standard
+  endpoint: global
+  region: eastus2
+  context: all
+  history:
+  - from: '2025-12-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 1.75
+      output: 14.0
+      cache_read: 0.175
+- tier: standard
+  endpoint: global
+  region: swedencentral
+  context: all
+  history:
+  - from: '2025-12-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 1.75
+      output: 14.0
+      cache_read: 0.175
+- tier: batch
+  endpoint: datazone
+  region: eastus2
+  context: all
+  history:
+  - from: '2025-12-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 0.9625
+      output: 7.7
+      cache_read: 0.09625
+- tier: batch
+  endpoint: datazone
+  region: swedencentral
+  context: all
+  history:
+  - from: '2025-12-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 0.9625
+      output: 7.7
+      cache_read: 0.09625
+- tier: batch
+  endpoint: global
+  region: eastus2
+  context: all
+  history:
+  - from: '2025-12-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 0.875
+      output: 7.0
+      cache_read: 0.0875
+- tier: batch
+  endpoint: global
+  region: swedencentral
+  context: all
+  history:
+  - from: '2025-12-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 0.875
+      output: 7.0
+      cache_read: 0.0875
+- tier: priority
+  endpoint: datazone
+  region: eastus2
+  context: all
+  history:
+  - from: '2026-03-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 3.85
+      output: 30.8
+      cache_read: 0.385
+- tier: priority
+  endpoint: datazone
+  region: swedencentral
+  context: all
+  history:
+  - from: '2026-03-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 3.85
+      output: 30.8
+      cache_read: 0.385
+- tier: priority
+  endpoint: global
+  region: eastus2
+  context: all
+  history:
+  - from: '2026-03-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 3.5
+      output: 28.0
+      cache_read: 0.35
+- tier: priority
+  endpoint: global
+  region: swedencentral
+  context: all
+  history:
+  - from: '2026-03-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 3.5
+      output: 28.0
+      cache_read: 0.35

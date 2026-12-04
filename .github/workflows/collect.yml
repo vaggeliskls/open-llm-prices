@@ -1,0 +1,74 @@
+# Every 6 hours: fetch prices from all providers. If anything changed, open (or update)
+# a pull request for a human to review. Nothing is published without a merge.
+name: Collect prices
+
+on:
+  schedule:
+    - cron: "17 */6 * * *" # odd minute: the top of the hour is congested on Actions
+  workflow_dispatch:
+    inputs:
+      providers:
+        description: "Providers to collect (space separated, empty = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Collect
+        id: collect
+        continue-on-error: true
+        env:
+          PROVIDERS: ${{ github.event.inputs.providers }}
+        # $PROVIDERS is intentionally unquoted: space-separated provider names
+        run: uv run llmprices collect $PROVIDERS --report collect-report.md
+
+      - name: Validate data
+        run: uv run llmprices validate
+
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/price-update
+          delete-branch: true
+          add-paths: |
+            data/**
+            snapshots/**
+          commit-message: "data: price update"
+          title: "Price update"
+          body-path: collect-report.md
+          labels: price-update
+
+      - name: Report collector failure
+        if: steps.collect.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Collector failure"
+          body="$(cat collect-report.md 2>/dev/null || echo 'See the workflow logs.')
+
+          Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          existing=$(gh issue list --label collector-failure --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh label create collector-failure --color B60205 --force >/dev/null
+            gh issue create --title "$title" --label collector-failure --body "$body"
+          fi

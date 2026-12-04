@@ -1,0 +1,42 @@
+provider: openai
+model: gpt-4o-mini
+name: gpt-4o-mini
+vendor: openai
+family: gpt-4o-mini
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 0.15
+      output: 0.6
+      cache_read: 0.075
+- tier: batch
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 0.075
+      output: 0.3
+- tier: fast
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://developers.openai.com/api/docs/pricing
+    prices:
+      input: 0.25
+      output: 1.0
+      cache_read: 0.125

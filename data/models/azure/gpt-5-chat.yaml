@@ -1,0 +1,35 @@
+provider: azure
+model: gpt-5-chat
+name: GPT-5-chat
+vendor: openai
+family: gpt-5-chat
+status: active
+offers:
+- tier: standard
+  endpoint: global
+  region: eastus2
+  context: all
+  history:
+  - from: '2025-08-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 1.25
+      output: 10.0
+      cache_read: 0.125
+- tier: standard
+  endpoint: global
+  region: swedencentral
+  context: all
+  history:
+  - from: '2025-08-01'
+    to: null
+    precision: official
+    observed: '2026-12-04'
+    source: https://azure.microsoft.com/pricing/details/azure-openai/
+    prices:
+      input: 1.25
+      output: 10.0
+      cache_read: 0.125

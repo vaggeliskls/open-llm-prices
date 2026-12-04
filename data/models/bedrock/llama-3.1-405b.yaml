@@ -1,0 +1,20 @@
+provider: bedrock
+model: llama-3.1-405b
+name: Llama 3.1 405B
+vendor: meta
+family: llama-3.1-405b
+status: active
+offers:
+- tier: batch
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 1.2
+      output: 1.2

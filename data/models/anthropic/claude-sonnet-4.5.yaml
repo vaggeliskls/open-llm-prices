@@ -1,0 +1,32 @@
+provider: anthropic
+model: claude-sonnet-4.5
+name: Claude Sonnet 4.5
+vendor: anthropic
+family: claude-sonnet-4.5
+status: retired
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing
+    prices:
+      input: 3.0
+      output: 15.0
+      cache_read: 0.3
+      cache_write: 3.75
+      cache_write_long: 6.0
+- tier: batch
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://platform.claude.com/docs/en/about-claude/pricing#batch-processing
+    prices:
+      input: 1.5
+      output: 7.5

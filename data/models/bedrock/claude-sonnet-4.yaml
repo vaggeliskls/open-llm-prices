@@ -1,0 +1,78 @@
+provider: bedrock
+model: claude-sonnet-4
+name: Claude Sonnet 4
+vendor: anthropic
+family: claude-sonnet-4
+status: active
+offers:
+- tier: standard
+  endpoint: global
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 3.0
+      output: 15.0
+      cache_read: 0.3
+      cache_write: 3.75
+- tier: standard
+  endpoint: regional
+  region: eu-central-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 3.0
+      output: 15.0
+      cache_read: 0.3
+      cache_write: 3.75
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 3.0
+      output: 15.0
+      cache_read: 0.3
+      cache_write: 3.75
+- tier: batch
+  endpoint: global
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 1.5
+      output: 7.5
+- tier: batch
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-12-04'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 1.5
+      output: 7.5

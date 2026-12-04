@@ -2,6 +2,8 @@
 
 **The open, automatically tracked history of LLM API prices: every provider, every change, a source for every number.**
 
+**🌐 [vaggeliskls.github.io/open-llm-prices](https://vaggeliskls.github.io/open-llm-prices/)** · [Compare providers](https://vaggeliskls.github.io/open-llm-prices/#/compare) · [Changes](https://vaggeliskls.github.io/open-llm-prices/#/changes) · [API](https://vaggeliskls.github.io/open-llm-prices/#/api)
+
 Other tools that list LLM prices keep a price table for their own use. It is updated by hand, it holds only today's number, and nobody is told when something changes. This project tracks prices as its main job:
 
 - **History.** Every price is a dated period, so you can answer "what did this model cost on 2026-03-01?"
@@ -13,9 +15,9 @@ Other tools that list LLM prices keep a price table for their own use. It is upd
 
 | | |
 |---|---|
-| 🌐 **Website** | `https://vaggeliskls.github.io/open-llm-prices`: searchable table, cost estimator, history charts |
-| 🔌 **API** | `https://vaggeliskls.github.io/open-llm-prices/api/v1/`: [endpoints](#api) |
-| 📰 **Feed** | `https://vaggeliskls.github.io/open-llm-prices/feed.xml` |
+| 🌐 **Website** | [https://vaggeliskls.github.io/open-llm-prices](https://vaggeliskls.github.io/open-llm-prices/): searchable table, cost estimator, history charts, provider comparison |
+| 🔌 **API** | [https://vaggeliskls.github.io/open-llm-prices/api/v1/](https://vaggeliskls.github.io/open-llm-prices/api/v1/index.json): [endpoints](#api) |
+| 📰 **Feed** | [https://vaggeliskls.github.io/open-llm-prices/feed.xml](https://vaggeliskls.github.io/open-llm-prices/feed.xml) |
 
 ## Coverage (v0.1)
 

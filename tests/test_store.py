@@ -95,3 +95,33 @@ def test_validation_catches_overlap(tmp_path):
     path = tmp_path / "p" / "m1.yaml"
     path.write_text(path.read_text().replace("to: '2026-02-01'", "to: '2026-03-01'"))
     assert any("overlaps" in e for e in validate_all(tmp_path))
+
+
+def test_future_effective_date_never_opens_a_future_period(tmp_path):
+    apply_observations("p", [obs()], date(2026, 12, 1), models_dir=tmp_path)
+    apply_observations("p", [obs(prices={"input": 9.0, "output": 9.0}, eff=date(2027, 1, 1))],
+                       date(2026, 12, 2), models_dir=tmp_path)
+    old, new = history(tmp_path)
+    assert new["from"] == "2026-12-02" and new["precision"] == "observed"
+    many = [obs(f"x{i}") for i in range(10)]
+    apply_observations("p", many, date(2026, 12, 3), models_dir=tmp_path, allow_mass_removal=True)
+    assert history(tmp_path)[-1]["to"] == "2026-12-03"
+    assert validate_all(tmp_path) == []
+
+
+def test_threshold_name_and_status_are_refreshed(tmp_path):
+    a = obs(); a.context_threshold = 200_000
+    apply_observations("p", [a], date(2026, 1, 1), models_dir=tmp_path)
+    b = obs(); b.context_threshold = 272_000; b.name = "New Name"; b.status = "retired"
+    r = apply_observations("p", [b], date(2026, 1, 2), models_dir=tmp_path)
+    doc = next(d for _, d in iter_models(tmp_path))
+    assert doc["offers"][0]["context_threshold"] == 272_000 and doc["name"] == "New Name" and doc["status"] == "retired"
+    assert r.has_changes and len(history(tmp_path)) == 1  # reported, but no new price period
+
+
+def test_validation_rejects_bad_source_and_nan(tmp_path):
+    apply_observations("p", [obs()], date(2026, 1, 1), models_dir=tmp_path)
+    path = tmp_path / "p" / "m1.yaml"
+    path.write_text(path.read_text().replace("https://example.com", "javascript:alert(1)").replace("input: 1.0", "input: .nan"))
+    errors = validate_all(tmp_path)
+    assert any("http(s) source" in e for e in errors) and any("input must be" in e for e in errors)

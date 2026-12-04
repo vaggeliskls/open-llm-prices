@@ -8,7 +8,7 @@ offers:
 - tier: standard
   context: short
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-29'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -17,11 +17,12 @@ offers:
       input: 5.0
       output: 30.0
       cache_read: 0.5
+    backfilled_from: '2026-07-29'
   context_threshold: 272000
 - tier: standard
   context: long
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-29'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -30,11 +31,12 @@ offers:
       input: 10.0
       output: 45.0
       cache_read: 1.0
+    backfilled_from: '2026-07-29'
   context_threshold: 272000
 - tier: batch
   context: short
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-29'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -43,11 +45,12 @@ offers:
       input: 2.5
       output: 15.0
       cache_read: 0.25
+    backfilled_from: '2026-07-29'
   context_threshold: 272000
 - tier: batch
   context: long
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-29'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -56,11 +59,12 @@ offers:
       input: 5.0
       output: 22.5
       cache_read: 0.5
+    backfilled_from: '2026-07-29'
   context_threshold: 272000
 - tier: flex
   context: short
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-29'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -69,11 +73,12 @@ offers:
       input: 2.5
       output: 15.0
       cache_read: 0.25
+    backfilled_from: '2026-07-29'
   context_threshold: 272000
 - tier: flex
   context: long
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-29'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -82,11 +87,12 @@ offers:
       input: 5.0
       output: 22.5
       cache_read: 0.5
+    backfilled_from: '2026-07-29'
   context_threshold: 272000
 - tier: fast
-  context: short
+  context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-29'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -95,4 +101,4 @@ offers:
       input: 12.5
       output: 75.0
       cache_read: 1.25
-  context_threshold: 272000
+    backfilled_from: '2026-07-29'

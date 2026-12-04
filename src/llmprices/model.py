@@ -83,9 +83,17 @@ def slugify(name: str) -> str:
     return s.strip("-.")
 
 
+def canonical_claude(slug: str) -> str:
+    """Anthropic renamed older models ("Claude 3.5 Sonnet" -> "Claude Sonnet 3.5").
+    Use the current tier-first order everywhere: claude-3.5-sonnet -> claude-sonnet-3.5."""
+    m = re.fullmatch(r"claude-(\d+(?:\.\d+)?)-(opus|sonnet|haiku)(-.*)?", slug)
+    return f"claude-{m.group(2)}-{m.group(1)}{m.group(3) or ''}" if m else slug
+
+
 def family_of(model_id: str) -> str:
-    """Cross-provider identity: strips snapshot date suffixes (gpt-4o-1120 -> gpt-4o)."""
-    return re.sub(r"-(\d{4}|\d{8}|\d{4}-\d{2}-\d{2})$", "", model_id)
+    """Cross-provider identity: strips snapshot date suffixes (gpt-4o-1120 -> gpt-4o)
+    and normalises naming differences between providers."""
+    return canonical_claude(re.sub(r"-(\d{4}|\d{8}|\d{4}-\d{2}-\d{2})$", "", model_id))
 
 
 def prices_equal(a: dict[str, float], b: dict[str, float], tol: float = 1e-9) -> bool:

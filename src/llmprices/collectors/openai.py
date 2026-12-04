@@ -22,7 +22,7 @@ SECTION_TIERS = {
     "batch": "batch",
     "flex": "flex",
     "fast": "fast",
-    "priority": "priority",
+    "priority": "fast",  # OpenAI renamed Priority processing to Fast in 2026
     "ultrafast": "ultrafast",
     "ultrafast promotion": "ultrafast",  # the price currently charged during a promotion
 }
@@ -68,6 +68,8 @@ def parse(markdown: str) -> tuple[list[Observation], list[str]]:
             current = hm.group(1).strip().lower()
         elif re.match(r"^#{1,3}\s", line):
             current = None
+        elif current and (sm := re.match(r"^####\s+(.+?)\s*$", line.strip())) and sm.group(1).lower() in SECTION_TIERS:
+            current = sm.group(1).lower()  # "#### Flex" inside the Batch section
         section_at.append(current)
 
     seen_tiers = set()
@@ -90,6 +92,9 @@ def parse(markdown: str) -> tuple[list[Observation], list[str]]:
                     v = parse_price(row[i])
                     if v is not None:
                         by_context.setdefault(col[0], {})[col[1]] = v
+            # A model with no long-context price has one price for every prompt size.
+            if "short" in by_context and "long" not in by_context and "all" not in by_context:
+                by_context["all"] = by_context.pop("short")
             for context, prices in by_context.items():
                 if "input" not in prices and "output" not in prices:
                     continue

@@ -2,7 +2,7 @@ provider: bedrock
 model: claude-3.5-sonnet-v2
 name: Claude 3.5 Sonnet v2
 vendor: anthropic
-family: claude-3.5-sonnet-v2
+family: claude-sonnet-3.5-v2
 status: active
 offers:
 - tier: standard
@@ -10,7 +10,7 @@ offers:
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -20,12 +20,13 @@ offers:
       output: 15.0
       cache_read: 0.3
       cache_write: 3.75
+    backfilled_from: '2026-07-01'
 - tier: batch
   endpoint: regional
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -33,3 +34,4 @@ offers:
     prices:
       input: 1.5
       output: 7.5
+    backfilled_from: '2026-07-01'

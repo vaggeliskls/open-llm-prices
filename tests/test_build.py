@@ -71,3 +71,35 @@ def test_comparisons_flag_only_true_differences(tmp_path):
     assert by_fam["y"]["differences"] == 0  # y-0513 shares the family but is never flagged
     regional = next(r for r in details["x"]["rows"] if r.get("endpoint") == "regional")
     assert regional["vs_maker"]["input"] == 1.1
+
+
+def test_events_removed_then_returned_and_backfill(tmp_path):
+    from llmprices.build import derive_events
+
+    def period(frm, to, prices, precision="observed", observed=True):
+        p = {"from": frm, "to": to, "precision": precision, "source": "https://s", "prices": prices}
+        if observed:
+            p["observed"] = frm
+        return p
+
+    a, b = {"input": 1.0}, {"input": 2.0}
+    doc = {"provider": "p", "model": "m", "name": "M", "offers": [
+        {"tier": "standard", "history": [
+            period("2025-01-01", "2025-06-01", a, "first_seen", observed=False),  # archive start: no event
+            period("2025-06-01", "2026-01-01", b, "backfill", observed=False),    # change
+            period("2026-01-01", "2026-02-01", b, "first_seen"),                  # same price, same day: no event
+            period("2026-03-01", None, b),                                        # removed 02-01, back 03-01
+        ]},
+        {"tier": "batch", "history": [period("2025-09-01", None, a, "backfill", observed=False)]},  # appeared later
+    ]}
+    events = derive_events([doc], {"p": "2026-01-01"})
+    got = sorted((e["date"], e["type"], e["offer"]["tier"]) for e in events)
+    assert got == [("2025-06-01", "change", "standard"), ("2025-09-01", "added", "batch"),
+                   ("2026-02-01", "removed", "standard"), ("2026-03-01", "added", "standard")]
+
+
+def test_build_refuses_to_delete_the_repo(tmp_path):
+    import pytest
+    (tmp_path / "pyproject.toml").write_text("")
+    with pytest.raises(SystemExit):
+        build(tmp_path, CONFIG, models_dir=tmp_path / "models")

@@ -10,7 +10,7 @@ offers:
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -18,3 +18,4 @@ offers:
     prices:
       input: 0.3
       output: 0.6
+    backfilled_from: '2026-07-01'

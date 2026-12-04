@@ -2,7 +2,7 @@ provider: bedrock
 model: claude-3.5-haiku
 name: Claude 3.5 Haiku
 vendor: anthropic
-family: claude-3.5-haiku
+family: claude-haiku-3.5
 status: active
 offers:
 - tier: standard
@@ -10,7 +10,7 @@ offers:
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -20,12 +20,13 @@ offers:
       output: 4.0
       cache_read: 0.08
       cache_write: 1.0
+    backfilled_from: '2026-07-01'
 - tier: batch
   endpoint: regional
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -33,3 +34,4 @@ offers:
     prices:
       input: 0.4
       output: 2.0
+    backfilled_from: '2026-07-01'

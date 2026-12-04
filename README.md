@@ -104,6 +104,19 @@ Safety rails:
 - A raw **snapshot** of the source is stored with every change in [`snapshots/`](snapshots).
 - Parsers never guess: meters or rows they can't decode are skipped and reported.
 
+## History before tracking began
+
+Live tracking started in December 2026. Older history is reconstructed with `uv run llmprices backfill [provider]` from archived copies of the same official sources:
+
+| Provider | Archive | Reaches back to |
+|---|---|---|
+| Anthropic | Internet Archive copies of the pricing docs | late 2024 |
+| OpenAI | Internet Archive copies of the pricing docs | mid 2026 |
+| Amazon Bedrock | Every published version of the AWS Price List | 2023 |
+| Azure OpenAI | Not needed: the API states effective dates | n/a |
+
+Backfilled periods have `precision: backfill` (or `first_seen` for the oldest one) and no `observed` field. Their start date is the date of the first archive copy that shows the price, so the real change happened on or before that day. The command is safe to re-run: it rebuilds only the reconstructed periods and never touches what the live collector recorded.
+
 ## Run locally
 
 Requires [uv](https://docs.astral.sh/uv/).

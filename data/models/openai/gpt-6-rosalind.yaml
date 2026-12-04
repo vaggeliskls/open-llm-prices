@@ -1,0 +1,35 @@
+provider: openai
+model: gpt-6-rosalind
+name: gpt-6-rosalind
+vendor: openai
+family: gpt-6-rosalind
+status: retired
+offers:
+- tier: standard
+  context: short
+  history:
+  - from: '2026-10-31'
+    to: '2026-11-13'
+    precision: backfill
+    source: https://web.archive.org/web/20261031103542/https://developers.openai.com/api/docs/pricing.md
+    prices:
+      input: 15.0
+      output: 75.0
+      cache_read: 1.5
+      cache_write: 18.75
+      cache_write_long: 37.5
+  context_threshold: 272000
+- tier: standard
+  context: long
+  history:
+  - from: '2026-10-31'
+    to: '2026-11-13'
+    precision: backfill
+    source: https://web.archive.org/web/20261031103542/https://developers.openai.com/api/docs/pricing.md
+    prices:
+      input: 30.0
+      output: 112.5
+      cache_read: 3.0
+      cache_write: 37.5
+      cache_write_long: 75.0
+  context_threshold: 272000

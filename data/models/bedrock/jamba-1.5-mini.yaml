@@ -10,7 +10,7 @@ offers:
   region: eu-central-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -18,12 +18,13 @@ offers:
     prices:
       input: 0.2
       output: 0.4
+    backfilled_from: '2026-07-01'
 - tier: standard
   endpoint: regional
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -31,3 +32,4 @@ offers:
     prices:
       input: 0.2
       output: 0.4
+    backfilled_from: '2026-07-01'

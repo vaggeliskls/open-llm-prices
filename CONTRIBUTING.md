@@ -14,6 +14,7 @@ Edit the model's file in `data/models/<provider>/<model>.yaml`:
 
 - **The price changed:** set `to` on the current period to the change date and add a new period starting that day. Never edit an old period's prices unless they were recorded wrong.
 - Every period needs a `source` URL and a `precision` (`official` if the source states the date, otherwise `observed`).
+- Add `observed: 'YYYY-MM-DD'` (today) to a period you add by hand. Only periods reconstructed from archives (`precision: backfill`) leave it out.
 - Run `uv run llmprices validate` before opening the PR.
 
 ## Add a provider

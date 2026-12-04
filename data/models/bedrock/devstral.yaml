@@ -1,20 +1,19 @@
 provider: bedrock
 model: devstral
 name: Devstral
-vendor: mistral-ai
+vendor: unknown
 family: devstral
-status: active
+status: retired
 offers:
 - tier: standard
   endpoint: regional
   region: eu-central-1
   context: all
   history:
-  - from: '2026-12-04'
-    to: null
-    precision: first_seen
-    observed: '2026-12-04'
-    source: https://aws.amazon.com/bedrock/pricing/
+  - from: '2026-02-01'
+    to: '2026-03-01'
+    precision: backfill
+    source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260313162108/index.json
     prices:
       input: 0.48
       output: 2.4
@@ -23,11 +22,10 @@ offers:
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
-    to: null
-    precision: first_seen
-    observed: '2026-12-04'
-    source: https://aws.amazon.com/bedrock/pricing/
+  - from: '2026-02-01'
+    to: '2026-03-01'
+    precision: backfill
+    source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260313162108/index.json
     prices:
       input: 0.4
       output: 2.0
@@ -36,11 +34,10 @@ offers:
   region: eu-central-1
   context: all
   history:
-  - from: '2026-12-04'
-    to: null
-    precision: first_seen
-    observed: '2026-12-04'
-    source: https://aws.amazon.com/bedrock/pricing/
+  - from: '2026-02-01'
+    to: '2026-03-01'
+    precision: backfill
+    source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260313162108/index.json
     prices:
       input: 0.24
       output: 1.2
@@ -49,11 +46,10 @@ offers:
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
-    to: null
-    precision: first_seen
-    observed: '2026-12-04'
-    source: https://aws.amazon.com/bedrock/pricing/
+  - from: '2026-02-01'
+    to: '2026-03-01'
+    precision: backfill
+    source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260313162108/index.json
     prices:
       input: 0.2
       output: 1.0
@@ -62,11 +58,10 @@ offers:
   region: eu-central-1
   context: all
   history:
-  - from: '2026-12-04'
-    to: null
-    precision: first_seen
-    observed: '2026-12-04'
-    source: https://aws.amazon.com/bedrock/pricing/
+  - from: '2026-02-01'
+    to: '2026-03-01'
+    precision: backfill
+    source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260313162108/index.json
     prices:
       input: 0.24
       output: 1.2
@@ -75,11 +70,10 @@ offers:
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
-    to: null
-    precision: first_seen
-    observed: '2026-12-04'
-    source: https://aws.amazon.com/bedrock/pricing/
+  - from: '2026-02-01'
+    to: '2026-03-01'
+    precision: backfill
+    source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260313162108/index.json
     prices:
       input: 0.2
       output: 1.0
@@ -88,11 +82,10 @@ offers:
   region: eu-central-1
   context: all
   history:
-  - from: '2026-12-04'
-    to: null
-    precision: first_seen
-    observed: '2026-12-04'
-    source: https://aws.amazon.com/bedrock/pricing/
+  - from: '2026-02-01'
+    to: '2026-03-01'
+    precision: backfill
+    source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260313162108/index.json
     prices:
       input: 0.84
       output: 4.2
@@ -101,11 +94,10 @@ offers:
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
-    to: null
-    precision: first_seen
-    observed: '2026-12-04'
-    source: https://aws.amazon.com/bedrock/pricing/
+  - from: '2026-02-01'
+    to: '2026-03-01'
+    precision: backfill
+    source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260313162108/index.json
     prices:
       input: 0.7
       output: 3.5

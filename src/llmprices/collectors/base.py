@@ -75,3 +75,22 @@ def iter_tables(lines: list[str]):
             i = j
         else:
             i += 1
+
+
+def html_tables_to_markdown(html: str) -> str:
+    """Rewrite every <table> in an HTML page as a markdown table, so page parsers can
+    read archived HTML snapshots with the same code as markdown sources."""
+    out = []
+    for table in re.findall(r"<table.*?</table>", html, re.S | re.I):
+        rows = []
+        for tr in re.findall(r"<tr.*?</tr>", table, re.S | re.I):
+            cells = [clean_cell(c).replace("|", "/") for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, re.S | re.I)]
+            if cells:
+                rows.append(cells)
+        if len(rows) < 2:
+            continue
+        out.append("| " + " | ".join(rows[0]) + " |")
+        out.append("|" + " --- |" * len(rows[0]))
+        out += ["| " + " | ".join(r) + " |" for r in rows[1:]]
+        out.append("")
+    return "\n".join(out)

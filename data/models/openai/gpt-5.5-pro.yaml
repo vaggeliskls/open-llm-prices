@@ -8,7 +8,7 @@ offers:
 - tier: standard
   context: short
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-29'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -16,11 +16,12 @@ offers:
     prices:
       input: 30.0
       output: 180.0
+    backfilled_from: '2026-07-29'
   context_threshold: 272000
 - tier: standard
   context: long
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-29'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -28,11 +29,12 @@ offers:
     prices:
       input: 60.0
       output: 270.0
+    backfilled_from: '2026-07-29'
   context_threshold: 272000
 - tier: batch
-  context: short
+  context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-29'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -40,11 +42,11 @@ offers:
     prices:
       input: 15.0
       output: 90.0
-  context_threshold: 272000
+    backfilled_from: '2026-07-29'
 - tier: flex
-  context: short
+  context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-29'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -52,4 +54,4 @@ offers:
     prices:
       input: 15.0
       output: 90.0
-  context_threshold: 272000
+    backfilled_from: '2026-07-29'

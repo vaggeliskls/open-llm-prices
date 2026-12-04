@@ -105,6 +105,7 @@ def normalize_model(tokens: list[str]) -> str | None:
     if tokens and tokens[0] == "az":
         tokens = tokens[1:]
     tokens = [x for t in tokens for x in ALIASES.get(t, [t])]
+    tokens = ["0125" if t == "125" else t for t in tokens]  # "…-Batch-125" is the 0125 snapshot
     if not tokens:
         return None
     out: list[str] = []

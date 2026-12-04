@@ -10,7 +10,7 @@ offers:
   region: us-east-1
   context: short
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -19,12 +19,13 @@ offers:
       input: 5.5
       output: 33.0
       cache_read: 0.55
+    backfilled_from: '2026-07-01'
 - tier: standard
   endpoint: regional
   region: us-east-1
   context: long
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -33,3 +34,4 @@ offers:
       input: 11.0
       output: 49.5
       cache_read: 1.1
+    backfilled_from: '2026-07-01'

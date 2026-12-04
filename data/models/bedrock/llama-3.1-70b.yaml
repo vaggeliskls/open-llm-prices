@@ -10,24 +10,33 @@ offers:
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2024-11-01'
+    to: '2024-12-01'
+    precision: backfill
+    source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20241201191632/index.json
+    prices:
+      input: 0.99
+      output: 0.99
+  - from: '2024-12-01'
     to: null
-    precision: first_seen
+    precision: backfill
     observed: '2026-12-04'
     source: https://aws.amazon.com/bedrock/pricing/
     prices:
       input: 0.72
       output: 0.72
+    backfilled_from: '2024-12-01'
 - tier: batch
   endpoint: regional
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2025-01-01'
     to: null
-    precision: first_seen
+    precision: backfill
     observed: '2026-12-04'
     source: https://aws.amazon.com/bedrock/pricing/
     prices:
       input: 0.36
       output: 0.36
+    backfilled_from: '2025-01-01'

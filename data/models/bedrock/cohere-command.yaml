@@ -1,0 +1,21 @@
+provider: bedrock
+model: cohere-command
+name: Command
+vendor: cohere
+family: cohere-command
+status: active
+offers:
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2026-07-01'
+    to: null
+    precision: first_seen
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 1.0
+      output: 2.0
+    backfilled_from: '2026-07-01'

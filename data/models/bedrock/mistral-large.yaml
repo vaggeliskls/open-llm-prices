@@ -1,0 +1,28 @@
+provider: bedrock
+model: mistral-large
+name: Mistral Large
+vendor: mistral
+family: mistral-large
+status: active
+offers:
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: all
+  history:
+  - from: '2024-04-01'
+    to: '2024-06-01'
+    precision: backfill
+    source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20240423222737/index.json
+    prices:
+      input: 8.0
+      output: 24.0
+  - from: '2024-06-01'
+    to: null
+    precision: backfill
+    observed: '2026-12-04'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 4.0
+      output: 12.0
+    backfilled_from: '2024-06-01'

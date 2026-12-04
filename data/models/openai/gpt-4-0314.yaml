@@ -1,0 +1,27 @@
+provider: openai
+model: gpt-4-0314
+name: gpt-4-0314
+vendor: openai
+family: gpt-4
+status: retired
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-07-29'
+    to: '2026-07-31'
+    precision: first_seen
+    source: https://web.archive.org/web/20260729122800/https://developers.openai.com/api/docs/pricing.md
+    prices:
+      input: 30.0
+      output: 60.0
+- tier: batch
+  context: all
+  history:
+  - from: '2026-07-29'
+    to: '2026-07-31'
+    precision: first_seen
+    source: https://web.archive.org/web/20260729122800/https://developers.openai.com/api/docs/pricing.md
+    prices:
+      input: 15.0
+      output: 30.0

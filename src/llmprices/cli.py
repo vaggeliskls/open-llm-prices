@@ -120,6 +120,17 @@ def cmd_validate(args) -> int:
     return 0
 
 
+def cmd_backfill(args) -> int:
+    from . import backfill
+
+    config = load_config()
+    providers = args.provider or list(backfill.SERIES)
+    for provider in providers:
+        regions = config["providers"].get(provider, {}).get("regions")
+        backfill.run(provider, regions=regions)
+    return cmd_validate(args)
+
+
 def cmd_build(args) -> int:
     from .build import build
 
@@ -136,6 +147,10 @@ def main(argv=None) -> int:
     p.add_argument("--report", help="write a markdown change report to this file")
     p.add_argument("--allow-mass-removal", action="store_true", help="bypass the removal safety guard")
     p.set_defaults(func=cmd_collect)
+
+    p = sub.add_parser("backfill", help="reconstruct past prices from archived copies of the sources")
+    p.add_argument("provider", nargs="*", help="anthropic, openai, bedrock (default: all)")
+    p.set_defaults(func=cmd_backfill)
 
     p = sub.add_parser("validate", help="check the data files")
     p.set_defaults(func=cmd_validate)

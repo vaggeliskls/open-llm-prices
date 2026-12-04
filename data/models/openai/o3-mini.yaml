@@ -1,0 +1,28 @@
+provider: openai
+model: o3-mini
+name: o3-mini
+vendor: openai
+family: o3-mini
+status: retired
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-07-29'
+    to: '2026-11-03'
+    precision: first_seen
+    source: https://web.archive.org/web/20260729122800/https://developers.openai.com/api/docs/pricing.md
+    prices:
+      input: 1.1
+      output: 4.4
+      cache_read: 0.55
+- tier: batch
+  context: all
+  history:
+  - from: '2026-07-29'
+    to: '2026-11-03'
+    precision: first_seen
+    source: https://web.archive.org/web/20260729122800/https://developers.openai.com/api/docs/pricing.md
+    prices:
+      input: 0.55
+      output: 2.2

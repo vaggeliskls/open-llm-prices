@@ -10,7 +10,7 @@ offers:
   region: eu-central-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -18,16 +18,4 @@ offers:
     prices:
       input: 8.0
       output: 24.0
-- tier: standard
-  endpoint: regional
-  region: us-east-1
-  context: all
-  history:
-  - from: '2026-12-04'
-    to: null
-    precision: first_seen
-    observed: '2026-12-04'
-    source: https://aws.amazon.com/bedrock/pricing/
-    prices:
-      input: 8.0
-      output: 65.36
+    backfilled_from: '2026-07-01'

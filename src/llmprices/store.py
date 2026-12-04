@@ -25,6 +25,7 @@ An offer whose last period is closed is no longer sold (removed by the provider)
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -201,7 +202,11 @@ def apply_observations(
             }
         dirty = False
         if doc.get("status") != first.status:
+            report.changed.append(f"{model_id}: status {doc.get('status')} -> {first.status}")
             doc["status"] = first.status
+            dirty = True
+        if doc.get("name") != first.name:
+            doc["name"] = first.name  # display name only; not a price change
             dirty = True
         index = {OfferKey.from_dict(o): o for o in doc["offers"]}
 
@@ -214,14 +219,24 @@ def apply_observations(
                     offer["context_threshold"] = obs.context_threshold
                 doc["offers"].append(offer)
                 index[key] = offer
+            if obs.context_threshold and offer.get("context_threshold") != obs.context_threshold:
+                if "context_threshold" in offer:
+                    report.changed.append(
+                        f"{label}: context threshold {offer['context_threshold']} -> {obs.context_threshold}")
+                offer["context_threshold"] = obs.context_threshold
+                dirty = True
             history = offer["history"]
             last = history[-1] if history else None
 
             if last is not None and last["to"] is None and prices_equal(last["prices"], obs.prices):
                 continue  # unchanged
 
-            if obs.effective_from:
+            if obs.effective_from and obs.effective_from <= today:
                 start, precision = obs.effective_from.isoformat(), "official"
+            elif obs.effective_from:
+                # A price listed ahead of its effective date: record it from the day we saw it,
+                # so a period never starts in the future.
+                start, precision = today.isoformat(), "observed"
             elif initial:
                 start, precision = today.isoformat(), "first_seen"
             else:
@@ -262,7 +277,7 @@ def apply_observations(
         path, doc = touched.get(model_id) or existing[model_id]
         for o in doc["offers"]:
             if OfferKey.from_dict(o) == key and o["history"][-1]["to"] is None:
-                o["history"][-1]["to"] = today.isoformat()
+                o["history"][-1]["to"] = max(today.isoformat(), o["history"][-1]["from"])
                 report.removed.append(f"{model_id} [{key.label()}]")
         touched[model_id] = (path, doc)
 
@@ -326,15 +341,20 @@ def validate_doc(doc: dict, where: str) -> list[str]:
                 continue
             if p.get("precision") not in PRECISIONS:
                 err(f"{ptag}: bad precision {p.get('precision')!r}")
-            if not p.get("source"):
-                err(f"{ptag}: every price needs a source")
+            if not str(p.get("source") or "").startswith(("https://", "http://")):
+                err(f"{ptag}: every price needs an http(s) source URL")
+            if p.get("observed"):
+                try:
+                    date.fromisoformat(p["observed"])
+                except ValueError:
+                    err(f"{ptag}: 'observed' must be YYYY-MM-DD")
             prices = p.get("prices") or {}
             if not prices:
                 err(f"{ptag}: no prices")
             for k, v in prices.items():
                 if k not in PRICE_FIELDS:
                     err(f"{ptag}: unknown price field {k!r}")
-                elif not isinstance(v, (int, float)) or v < 0:
+                elif isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v < 0:
                     err(f"{ptag}: {k} must be a number >= 0")
             if p.get("to") and p["to"] < p["from"]:
                 err(f"{ptag}: 'to' before 'from'")

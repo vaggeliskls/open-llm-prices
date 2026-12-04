@@ -1,0 +1,18 @@
+provider: openai
+model: gpt-rosalind-research
+name: gpt-rosalind-research
+vendor: openai
+family: gpt-rosalind-research
+status: retired
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-10-31'
+    to: '2026-11-13'
+    precision: backfill
+    source: https://web.archive.org/web/20261031103542/https://developers.openai.com/api/docs/pricing.md
+    prices:
+      input: 5.0
+      output: 25.0
+      cache_read: 0.5

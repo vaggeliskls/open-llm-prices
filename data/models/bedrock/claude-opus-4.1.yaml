@@ -10,7 +10,7 @@ offers:
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -20,3 +20,4 @@ offers:
       output: 75.0
       cache_read: 1.5
       cache_write: 18.75
+    backfilled_from: '2026-07-01'

@@ -8,7 +8,7 @@ offers:
 - tier: standard
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-29'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -17,10 +17,11 @@ offers:
       input: 0.05
       output: 0.4
       cache_read: 0.005
+    backfilled_from: '2026-07-29'
 - tier: batch
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-29'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -29,10 +30,11 @@ offers:
       input: 0.025
       output: 0.2
       cache_read: 0.0025
+    backfilled_from: '2026-07-29'
 - tier: flex
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-29'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -41,3 +43,4 @@ offers:
       input: 0.025
       output: 0.2
       cache_read: 0.0025
+    backfilled_from: '2026-07-29'

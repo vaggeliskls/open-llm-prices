@@ -75,16 +75,23 @@ def derive_events(docs: list[dict], tracking_start: dict[str, str]) -> list[dict
             hist = offer["history"]
             for i, p in enumerate(hist):
                 prev = hist[i - 1] if i else None
+                nxt = hist[i + 1] if i + 1 < len(hist) else None
                 if prev is not None and prev["to"] == p["from"]:
-                    events.append({**base, "type": "change", "date": p["from"], "offer": key,
-                                   "old": prev["prices"], "new": p["prices"], "precision": p["precision"],
-                                   "source": p["source"]})
-                elif prev is not None or p.get("observed", p["from"]) > tracking_start[doc["provider"]]:
-                    events.append({**base, "type": "added", "date": p["from"], "offer": key,
+                    if prev["prices"] != p["prices"]:  # same-day removal and return is not a change
+                        events.append({**base, "type": "change", "date": p["from"], "offer": key,
+                                       "old": prev["prices"], "new": p["prices"], "precision": p["precision"],
+                                       "source": p["source"]})
+                elif (
+                    prev is not None  # returned after a gap
+                    or p["precision"] == "backfill"  # first appeared between two archive snapshots
+                    or (p["precision"] != "first_seen" and p.get("observed", "") > tracking_start.get(doc["provider"], "9"))
+                ):
+                    # A newly listed offer can carry an old official price date: it was added when we saw it.
+                    when = max(p["from"], p.get("observed", p["from"])) if p["precision"] == "official" else p["from"]
+                    events.append({**base, "type": "added", "date": when, "offer": key,
                                    "new": p["prices"], "precision": p["precision"], "source": p["source"]})
-            last = hist[-1] if hist else None
-            if last and last["to"] is not None:
-                events.append({**base, "type": "removed", "date": last["to"], "offer": key, "old": last["prices"]})
+                if p["to"] is not None and (nxt is None or nxt["from"] != p["to"]):
+                    events.append({**base, "type": "removed", "date": p["to"], "offer": key, "old": p["prices"]})
     events.sort(key=lambda e: (e["date"], e["provider"], e["model"]), reverse=True)
     return events
 
@@ -242,6 +249,7 @@ def _atom(events: list[dict], config: dict, providers: dict, generated: str) -> 
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for e in events:
         groups[(e["date"], e["provider"], e["model"], e["type"])].append(e)
+    host, _, path = url.split("//")[-1].partition("/")
     verbs = {"change": "Price change", "added": "New", "removed": "Removed"}
     entries = []
     for (day, prov, model, typ), evs in list(groups.items())[:200]:
@@ -261,7 +269,7 @@ def _atom(events: list[dict], config: dict, providers: dict, generated: str) -> 
         link = f"{url}/#/model/{prov}/{model}"
         entries.append(
             f"""  <entry>
-    <id>tag:{escape(url.split('//')[-1])},{day}:{prov}/{model}/{typ}</id>
+    <id>tag:{escape(host)},{day}:{escape(path)}/{prov}/{model}/{typ}</id>
     <title>{escape(title)}</title>
     <updated>{day}T00:00:00Z</updated>
     <link href="{escape(link)}"/>
@@ -276,6 +284,7 @@ def _atom(events: list[dict], config: dict, providers: dict, generated: str) -> 
   <link rel="self" href="{escape(url)}/feed.xml"/>
   <link href="{escape(url)}/#/changes"/>
   <updated>{generated}</updated>
+  <author><name>{escape(site['title'])}</name><uri>{escape(site['repo'])}</uri></author>
 {chr(10).join(entries)}
 </feed>
 """
@@ -283,6 +292,9 @@ def _atom(events: list[dict], config: dict, providers: dict, generated: str) -> 
 
 def build(out: Path, config: dict, models_dir: Path = MODELS_DIR) -> None:
     generated = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    out = out.resolve()
+    if out == ROOT or out in ROOT.parents or any((out / marker).exists() for marker in (".git", "pyproject.toml")):
+        raise SystemExit(f"refusing to build into {out}: it is not a dedicated output folder")
     if out.exists():
         shutil.rmtree(out)
     api = out / "api" / "v1"
@@ -298,9 +310,19 @@ def build(out: Path, config: dict, models_dir: Path = MODELS_DIR) -> None:
     for d in docs:
         for o in d["offers"]:
             for p in o["history"]:
-                obs = p.get("observed", p["from"])
+                obs = p.get("observed")
+                if not obs:
+                    continue  # reconstructed from archives, not seen live
                 cur = tracking_start.get(d["provider"])
                 tracking_start[d["provider"]] = obs if cur is None or obs < cur else cur
+                
+
+    history_start: dict[str, str] = {}
+    for d in docs:
+        for o in d["offers"]:
+            first = o["history"][0]["from"]
+            if first < history_start.get(d["provider"], "9"):
+                history_start[d["provider"]] = first
 
     events = derive_events(docs, tracking_start)
     last_change: dict[tuple, str] = {}
@@ -352,6 +374,7 @@ def build(out: Path, config: dict, models_dir: Path = MODELS_DIR) -> None:
                 "regions": p.get("regions"),
                 **provider_stats.get(pid, {"models": 0, "offers": 0}),
                 "tracking_since": tracking_start.get(pid),
+                "history_since": history_start.get(pid),
             }
         )
 

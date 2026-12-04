@@ -19,8 +19,8 @@
   const PRECISION_TEXT = {
     official: "date stated by the provider",
     observed: "first seen by our collector (change happened since the previous check)",
-    first_seen: "price already in effect when tracking began; true start date unknown",
-    backfill: "reconstructed from archived sources",
+    first_seen: "price already in effect at our earliest record; true start date unknown",
+    backfill: "reconstructed from an archived price list; the change happened on or shortly before this date",
   };
 
   const state = {
@@ -34,10 +34,11 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const money = (v) => {
     if (v == null || Number.isNaN(v)) return '<span class="dash">-</span>';
-    return "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: v < 1 ? 5 : 3 });
+    return "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6 });
   };
-  const moneyText = (v) => (v == null ? "-" : "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: v < 1 ? 5 : 3 }));
+  const moneyText = (v) => (v == null ? "-" : "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6 }));
   const fmtDate = (iso) => (iso ? new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }) : "");
+  const safeUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? u : "#");
   const today = () => new Date().toISOString().slice(0, 10);
   const providerName = (id) => state.providers.find((p) => p.id === id)?.name || id;
   const provBadge = (id) => `<span class="prov" data-p="${esc(id)}">${esc(providerName(id))}</span>`;
@@ -66,8 +67,10 @@
   });
 
   // ------------------------------------------------------------------ router
+  let routeSeq = 0;
   async function route() {
     hideTip();
+    routeSeq++;
     const hash = location.hash.replace(/^#\/?/, "");
     const [view, ...rest] = hash.split("/");
     document.querySelectorAll("[data-nav]").forEach((a) =>
@@ -155,11 +158,13 @@
       if (k === "name") return r.name.toLowerCase();
       if (k === "provider") return `${String(order[r.provider] ?? 99).padStart(2, "0")} ${r.name.toLowerCase()}`;
       if (k === "since") return r.headline?.since || "";
-      if (k === "cost") return estimate(r.headline?.prices) ?? Infinity;
-      return r.headline?.prices?.[k] ?? Infinity;
+      if (k === "cost") return estimate(r.headline?.prices);
+      return r.headline?.prices?.[k];
     };
     rows.sort((a, b) => {
       const x = val(a, f.sort), y = val(b, f.sort);
+      const mx = x == null || x === "", my = y == null || y === "";
+      if (mx || my) return mx === my ? 0 : mx ? 1 : -1; // missing values last, whatever the direction
       return (x < y ? -1 : x > y ? 1 : 0) * f.dir;
     });
 
@@ -171,7 +176,7 @@
       ...(showCost ? [{ k: "cost", label: "Est. cost", num: true }] : []),
     ];
     const table = document.getElementById("price-table");
-    const head = `<thead><tr>${cols.map((c) => `<th class="${c.num ? "num " : ""}${c.nosort ? "" : "sortable"} ${f.sort === c.k ? "sorted" : ""}" data-sort="${c.nosort ? "" : c.k}" ${c.nosort ? "" : `aria-sort="${f.sort === c.k ? (f.dir > 0 ? "ascending" : "descending") : "none"}"`}>${esc(c.label)}${c.nosort ? "" : `<span class="arrow">${f.sort === c.k && f.dir < 0 ? "↓" : "↑"}</span>`}</th>`).join("")}</tr></thead>`;
+    const head = `<thead><tr>${cols.map((c) => `<th class="${c.num ? "num " : ""}${c.nosort ? "" : "sortable"} ${f.sort === c.k ? "sorted" : ""}" data-sort="${c.nosort ? "" : c.k}" ${c.nosort ? "" : 'tabindex="0" '}${c.nosort ? "" : `aria-sort="${f.sort === c.k ? (f.dir > 0 ? "ascending" : "descending") : "none"}"`}>${esc(c.label)}${c.nosort ? "" : `<span class="arrow">${f.sort === c.k && f.dir < 0 ? "↓" : "↑"}</span>`}</th>`).join("")}</tr></thead>`;
     const body = rows.length ? rows.map((r) => {
       const h = r.headline, p = h?.prices || {};
       const cost = estimate(p);
@@ -181,16 +186,22 @@
         <td class="num">${money(p.input)}</td><td class="num">${money(p.output)}</td>
         <td class="num">${money(p.cache_read)}</td><td class="num">${money(p.cache_write)}</td>
         <td>${h ? `<span class="badge">${esc(offerLabel(h))}</span>` : '<span class="dash">no longer sold</span>'}${r.offers > 1 ? ` <span class="dash">+${r.offers - 1}</span>` : ""}</td>
-        <td>${h ? `<div class="model-cell"><span>${esc(fmtDate(h.since))}</span>${h.precision === "first_seen" ? '<span class="id" title="Price was already in effect when tracking began">tracking start</span>' : h.precision === "official" ? '<span class="id" title="Date stated by the provider">provider date</span>' : ""}</div>` : ""}</td>
+        <td>${h ? `<div class="model-cell"><span>${esc(fmtDate(h.since))}</span>${h.precision === "first_seen" ? '<span class="id" title="Already in effect at our earliest record; the true start is earlier">or earlier</span>' : h.precision === "official" ? '<span class="id" title="Date stated by the provider">provider date</span>' : ""}</div>` : ""}</td>
         ${showCost ? `<td class="num cost">${cost == null ? '<span class="dash">-</span>' : moneyText(Math.round(cost * 100) / 100)}</td>` : ""}
       </tr>`;
     }).join("") : `<tr><td colspan="${cols.length}" class="empty">No models match these filters.</td></tr>`;
     table.innerHTML = head + `<tbody>${body}</tbody>`;
-    table.querySelectorAll("th[data-sort]").forEach((th) => th.dataset.sort && th.addEventListener("click", () => {
-      const k = th.dataset.sort;
-      if (f.sort === k) f.dir = -f.dir; else { f.sort = k; f.dir = 1; }
-      drawTable();
-    }));
+    table.querySelectorAll("th[data-sort]").forEach((th) => {
+      if (!th.dataset.sort) return;
+      const sortBy = () => {
+        const k = th.dataset.sort;
+        if (f.sort === k) f.dir = -f.dir; else { f.sort = k; f.dir = 1; }
+        drawTable();
+        document.querySelector(`#price-table th[data-sort="${k}"]`)?.focus();
+      };
+      th.addEventListener("click", sortBy);
+      th.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sortBy(); } });
+    });
     table.querySelectorAll("tr[data-href]").forEach((tr) => {
       tr.addEventListener("click", () => (location.hash = tr.dataset.href));
       tr.addEventListener("keydown", (e) => { if (e.key === "Enter") location.hash = tr.dataset.href; });
@@ -199,10 +210,12 @@
 
   // ------------------------------------------------------------------ model view
   async function renderModel(provider, model) {
+    const seq = routeSeq;
     const cacheKey = `${provider}/${model}`;
     if (!state.cache.has(cacheKey)) {
       app.innerHTML = '<p class="loading">Loading…</p>';
       state.cache.set(cacheKey, await fetchJSON(`models/${provider}/${encodeURIComponent(model)}.json`));
+      if (seq !== routeSeq) return; // the user navigated away while this loaded
     }
     const doc = state.cache.get(cacheKey);
     const row = state.models.find((r) => r.provider === provider && r.model === model);
@@ -211,7 +224,8 @@
     const offers = doc.offers.map((o) => ({ ...o, open: o.history[o.history.length - 1].to === null }));
     const live = offers.filter((o) => o.open);
     const head = row?.headline ? offers.find((o) => keyOf(o) === keyOf(row.headline)) : null;
-    let selected = head || live[0] || offers[0];
+    state.sel = state.sel || new Map();
+    let selected = offers.find((o) => keyOf(o) === state.sel.get(cacheKey)) || head || live[0] || offers[0];
 
     const also = (doc.also_on || []).map((a) => state.models.find((r) => r.provider === a.provider && r.model === a.model)).filter(Boolean);
 
@@ -266,6 +280,7 @@
     };
 
     const drawSelected = () => {
+      state.sel.set(cacheKey, keyOf(selected));
       drawPickers();
       const cur = selected.history[selected.history.length - 1];
       document.getElementById("variant-label").textContent = offerLabel(selected) + ctxNote(selected);
@@ -288,7 +303,7 @@
             return `<td class="num">${money(v)}${d}</td>`;
           }).join("")}
           <td title="${esc(PRECISION_TEXT[p.precision] || "")}"><span class="badge">${esc(p.precision.replace("_", " "))}</span></td>
-          <td><a href="${esc(p.source)}" target="_blank" rel="noopener">source ↗</a></td></tr>`;
+          <td><a href="${esc(safeUrl(p.source))}" target="_blank" rel="noopener">source ↗</a></td></tr>`;
         }).join("")}</tbody>`;
 
       drawChart(selected);
@@ -428,7 +443,7 @@
     const changes = hist.length - 1;
     const first = hist[0];
     note.textContent = first.precision === "first_seen"
-      ? `Tracking began ${fmtDate(first.from)}; the price may have been in effect before that. ${changes ? `${changes} change${changes > 1 ? "s" : ""} recorded since.` : "No changes since then; history builds up as the provider changes prices."}`
+      ? `Our records start ${fmtDate(first.from)}; the price may have been in effect before that. ${changes ? `${changes} change${changes > 1 ? "s" : ""} recorded since.` : "No changes since then; history builds up as the provider changes prices."}`
       : `${changes ? `${changes} change${changes > 1 ? "s" : ""} recorded.` : "No changes recorded for this variant."} Start date: ${PRECISION_TEXT[first.precision] || first.precision}.`;
   }
 
@@ -458,9 +473,11 @@
   }
 
   async function renderCompare() {
+    const seq = routeSeq;
     document.title = "Compare providers: Open LLM Prices";
     app.innerHTML = '<p class="loading">Loading…</p>';
     await loadCompare();
+    if (seq !== routeSeq) return;
     const diffs = state.differences;
     const mf = state.matrixFilter || (state.matrixFilter = { q: "", mode: "global", tier: "standard" });
     // one line per model + provider; list the tiers/contexts it applies to
@@ -484,7 +501,7 @@
           return `<a class="diff-row" href="#/compare/${encodeURIComponent(g.family)}">
             <div><b>${esc(g.model)}</b> on ${provBadge(g.provider)} <span class="dash">vs</span> ${provBadge(g.maker)}</div>
             <div class="detail">${lines}</div>
-            <div class="dash">${g.variants.map((x) => esc(offerLabel(x))).join(", ")}${v.regions.length ? ` · ${esc(v.regions.join(", "))}` : ""}</div></a>`;
+            <div class="dash">${esc(offerLabel(v))}${v.regions.length ? ` · ${esc(v.regions.join(", "))}` : ""}${g.variants.length > 1 ? ` · also differs on ${g.variants.length - 1} other variant${g.variants.length > 2 ? "s" : ""}` : ""}</div></a>`;
         }).join("") : '<p class="note">No differences right now: every model shared across providers costs the same on global endpoints as on the maker\'s own API.</p>'}
         <p class="note">Regional and data-zone endpoints usually add about 10% and are not listed here. They are shown on each model's compare page.</p>
       </section>
@@ -553,19 +570,23 @@
   }
 
   async function renderCompareModel(family) {
+    const seq = routeSeq;
     const key = `compare:${family}`;
     if (!state.cache.has(key)) {
       app.innerHTML = '<p class="loading">Loading…</p>';
       state.cache.set(key, await fetchJSON(`compare/${encodeURIComponent(family)}.json`));
+      if (seq !== routeSeq) return;
     }
     const d = state.cache.get(key);
     document.title = `${d.name}: compare providers · Open LLM Prices`;
     const tiers = [...new Set(d.rows.map((r) => r.tier))];
-    const contexts = [...new Set(d.rows.map((r) => r.context))];
+    // "all" (no context split) and "short" are the same base price; group them so no provider is hidden
+    const ctxGroup = (c) => (c === "long" ? "long" : "base");
+    const contexts = [...new Set(d.rows.map((r) => ctxGroup(r.context)))];
     const f = state.compareFilter && state.compareFilter.family === family ? state.compareFilter
-      : (state.compareFilter = { family, tier: tiers.includes("standard") ? "standard" : tiers[0], context: contexts.includes("all") ? "all" : contexts.includes("short") ? "short" : contexts[0] });
+      : (state.compareFilter = { family, tier: tiers.includes("standard") ? "standard" : tiers[0], context: contexts.includes("base") ? "base" : contexts[0] });
 
-    const rows = d.rows.filter((r) => r.tier === f.tier && r.context === f.context);
+    const rows = d.rows.filter((r) => r.tier === f.tier && ctxGroup(r.context) === f.context);
     const shown = FIELDS.filter((x) => rows.some((r) => r.prices[x.key] != null));
     const lowest = Object.fromEntries(shown.map((x) => [x.key, Math.min(...rows.map((r) => r.prices[x.key] ?? Infinity))]));
     const order = Object.fromEntries(state.providers.map((p, i) => [p.id, i]));
@@ -579,7 +600,7 @@
           <div class="sub">${d.providers.map(provBadge).join("<span>·</span>")}${d.maker ? `<span>·</span><span>reference: ${esc(providerName(d.maker))} (model maker)</span>` : ""}</div></div>
         <div class="filters-inline">
           ${tiers.length > 1 ? `<select id="ct" aria-label="Tier">${tiers.map((t) => `<option ${t === f.tier ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>` : ""}
-          ${contexts.length > 1 ? `<select id="cc" aria-label="Context">${contexts.map((c) => `<option value="${esc(c)}" ${c === f.context ? "selected" : ""}>${esc(c)} context</option>`).join("")}</select>` : ""}
+          ${contexts.length > 1 ? `<select id="cc" aria-label="Context">${contexts.map((c) => `<option value="${esc(c)}" ${c === f.context ? "selected" : ""}>${c === "long" ? "long context" : "standard context"}</option>`).join("")}</select>` : ""}
         </div>
       </section>
       <div class="card"><div class="table-wrap"><table>
@@ -603,10 +624,12 @@
 
   // ------------------------------------------------------------------ changes view
   async function renderChanges() {
+    const seq = routeSeq;
     document.title = "Price changes: Open LLM Prices";
     if (!state.changes) {
       app.innerHTML = '<p class="loading">Loading changes…</p>';
       state.changes = await fetchJSON("changes.json");
+      if (seq !== routeSeq) return;
     }
     const f = state.changesFilter || (state.changesFilter = { provider: "all", type: "all" });
     const evs = state.changes.filter((e) => (f.provider === "all" || e.provider === f.provider) && (f.type === "all" || e.type === f.type));
@@ -629,7 +652,7 @@
       const p = e.new || e.old || {};
       return `input ${moneyText(p.input)}, output ${moneyText(p.output)}`;
     };
-    const trackingNote = state.providers.filter((p) => p.tracking_since).map((p) => `${esc(p.name)} since ${esc(fmtDate(p.tracking_since))}`).join(" · ");
+    const trackingNote = state.providers.filter((p) => p.tracking_since).map((p) => `${esc(p.name)} since ${esc(fmtDate(p.history_since && p.history_since < p.tracking_since ? p.history_since : p.tracking_since))}`).join(" · ");
     app.innerHTML = `
       <section class="hero"><div><h1>Price changes</h1>
       <p>Every price change, new model and removal we detect, newest first. Subscribe with the <a href="feed.xml">Atom feed</a> or watch the GitHub repository's releases.</p></div></section>
@@ -637,7 +660,7 @@
         <div class="chips" role="group" aria-label="Provider">${[{ id: "all", name: "All providers" }, ...state.providers].map((p) => `<button class="chip" data-cp="${esc(p.id)}" aria-pressed="${f.provider === p.id}">${esc(p.name)}</button>`).join("")}</div>
         <div class="chips" role="group" aria-label="Type">${[["all", "All events"], ["change", "Price changes"], ["added", "New"], ["removed", "Removed"]].map(([id, n]) => `<button class="chip" data-ct="${id}" aria-pressed="${f.type === id}">${n}</button>`).join("")}</div>
       </section>
-      <p class="hint">Tracking: ${trackingNote}. Prices that already existed when tracking began are not listed as changes.</p>
+      <p class="hint">History: ${trackingNote}. Changes before live tracking began are reconstructed from archived price lists, so their dates are approximate (the first archive copy that shows the new price).</p>
       ${days.size ? [...days.entries()].slice(0, 90).map(([day, groups]) => `
         <div class="day"><h3>${esc(fmtDate(day))}</h3><div class="card">
         ${[...groups.values()].map((g) => {
@@ -688,7 +711,7 @@ prices = httpx.get("${esc(base)}api/v1/prices.json").json()
 p = next(x for x in prices if x["provider"] == "anthropic" and x["model"] == "claude-sonnet-4.6" and x["tier"] == "standard")
 print(2_000_000 * p["prices"]["input"] / 1e6 + 500_000 * p["prices"]["output"] / 1e6)</pre>
         <h2>Data model</h2>
-        <p>A <b>model</b> at a <b>provider</b> has <b>variants</b> (tier × endpoint × region × context). Each variant has a <b>history</b> of half-open periods <code>[from, to)</code>; <code>to: null</code> is the current price. <code>precision</code> says how the start date is known: <code>official</code> (stated by the provider), <code>observed</code> (seen by our collector since the previous check), or <code>first_seen</code> (already in effect when tracking began).</p>
+        <p>A <b>model</b> at a <b>provider</b> has <b>variants</b> (tier × endpoint × region × context). Each variant has a <b>history</b> of half-open periods <code>[from, to)</code>; <code>to: null</code> is the current price. <code>precision</code> says how the start date is known: <code>official</code> (stated by the provider), <code>observed</code> (seen by our collector since the previous check), <code>first_seen</code> (already in effect when tracking began; the true start is earlier), or <code>backfill</code> (reconstructed from an archived copy of the price list; the date is the first archive copy showing that price).</p>
         <p>Price fields: <code>input</code>, <code>output</code>, <code>cache_read</code>, <code>cache_write</code> (short TTL: 5m Anthropic / 30m OpenAI), <code>cache_write_long</code> (long TTL: 1h / 12h).</p>
       </div>`;
   }

@@ -1,0 +1,17 @@
+provider: openai
+model: gpt-3.5-turbo-instruct
+name: gpt-3.5-turbo-instruct
+vendor: openai
+family: gpt-3.5-turbo-instruct
+status: retired
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-07-29'
+    to: '2026-10-21'
+    precision: first_seen
+    source: https://web.archive.org/web/20260729122800/https://developers.openai.com/api/docs/pricing.md
+    prices:
+      input: 1.5
+      output: 2.0

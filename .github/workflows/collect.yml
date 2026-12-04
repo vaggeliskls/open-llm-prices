@@ -27,10 +27,23 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
+
+      # A change detected on Monday must keep Monday's date even if the PR is merged on Friday.
+      # Start from the pending update's data, unless main's data moved on since it was opened.
+      - name: Keep dates of a pending update
+        run: |
+          if git fetch -q origin bot/price-update 2>/dev/null; then
+            base=$(git merge-base HEAD FETCH_HEAD)
+            if [ -z "$(git diff --name-only "$base" HEAD -- data snapshots)" ]; then
+              git checkout FETCH_HEAD -- data snapshots
+            fi
+          fi
 
       - name: Collect
         id: collect
@@ -40,8 +53,12 @@ jobs:
         # $PROVIDERS is intentionally unquoted: space-separated provider names
         run: uv run llmprices collect $PROVIDERS --report collect-report.md
 
-      - name: Validate data
-        run: uv run llmprices validate
+      # Pull requests opened by the workflow token do not trigger CI, so check here.
+      - name: Validate data, run tests, build
+        run: |
+          uv run llmprices validate
+          uv run pytest -q
+          uv run llmprices build --out dist
 
       - name: Open pull request
         uses: peter-evans/create-pull-request@v7

@@ -10,9 +10,9 @@ offers:
   region: eu-central-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-09-01'
     to: null
-    precision: first_seen
+    precision: backfill
     observed: '2026-12-04'
     source: https://aws.amazon.com/bedrock/pricing/
     prices:
@@ -20,14 +20,15 @@ offers:
       output: 15.0
       cache_read: 0.3
       cache_write: 3.75
+    backfilled_from: '2026-09-01'
 - tier: standard
   endpoint: global
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-09-01'
     to: null
-    precision: first_seen
+    precision: backfill
     observed: '2026-12-04'
     source: https://aws.amazon.com/bedrock/pricing/
     prices:
@@ -35,14 +36,15 @@ offers:
       output: 15.0
       cache_read: 0.3
       cache_write: 3.75
+    backfilled_from: '2026-09-01'
 - tier: standard
   endpoint: regional
   region: eu-central-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-09-01'
     to: null
-    precision: first_seen
+    precision: backfill
     observed: '2026-12-04'
     source: https://aws.amazon.com/bedrock/pricing/
     prices:
@@ -50,14 +52,15 @@ offers:
       output: 16.5
       cache_read: 0.33
       cache_write: 4.125
+    backfilled_from: '2026-09-01'
 - tier: standard
   endpoint: regional
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-09-01'
     to: null
-    precision: first_seen
+    precision: backfill
     observed: '2026-12-04'
     source: https://aws.amazon.com/bedrock/pricing/
     prices:
@@ -65,40 +68,43 @@ offers:
       output: 16.5
       cache_read: 0.33
       cache_write: 4.125
+    backfilled_from: '2026-09-01'
 - tier: batch
   endpoint: regional
   region: eu-central-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-09-01'
     to: null
-    precision: first_seen
+    precision: backfill
     observed: '2026-12-04'
     source: https://aws.amazon.com/bedrock/pricing/
     prices:
       input: 1.65
       output: 8.25
+    backfilled_from: '2026-09-01'
 - tier: batch
   endpoint: regional
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-09-01'
     to: null
-    precision: first_seen
+    precision: backfill
     observed: '2026-12-04'
     source: https://aws.amazon.com/bedrock/pricing/
     prices:
       input: 1.65
       output: 8.25
+    backfilled_from: '2026-09-01'
 - tier: flex
   endpoint: global
   region: eu-central-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-09-01'
     to: null
-    precision: first_seen
+    precision: backfill
     observed: '2026-12-04'
     source: https://aws.amazon.com/bedrock/pricing/
     prices:
@@ -106,14 +112,15 @@ offers:
       output: 7.5
       cache_read: 0.15
       cache_write: 1.875
+    backfilled_from: '2026-09-01'
 - tier: flex
   endpoint: global
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-09-01'
     to: null
-    precision: first_seen
+    precision: backfill
     observed: '2026-12-04'
     source: https://aws.amazon.com/bedrock/pricing/
     prices:
@@ -121,14 +128,15 @@ offers:
       output: 7.5
       cache_read: 0.15
       cache_write: 1.875
+    backfilled_from: '2026-09-01'
 - tier: flex
   endpoint: regional
   region: eu-central-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-09-01'
     to: null
-    precision: first_seen
+    precision: backfill
     observed: '2026-12-04'
     source: https://aws.amazon.com/bedrock/pricing/
     prices:
@@ -136,14 +144,15 @@ offers:
       output: 8.25
       cache_read: 0.165
       cache_write: 2.0625
+    backfilled_from: '2026-09-01'
 - tier: flex
   endpoint: regional
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-09-01'
     to: null
-    precision: first_seen
+    precision: backfill
     observed: '2026-12-04'
     source: https://aws.amazon.com/bedrock/pricing/
     prices:
@@ -151,14 +160,15 @@ offers:
       output: 8.25
       cache_read: 0.165
       cache_write: 2.0625
+    backfilled_from: '2026-09-01'
 - tier: priority
   endpoint: global
   region: eu-central-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-09-01'
     to: null
-    precision: first_seen
+    precision: backfill
     observed: '2026-12-04'
     source: https://aws.amazon.com/bedrock/pricing/
     prices:
@@ -166,14 +176,15 @@ offers:
       output: 26.25
       cache_read: 0.525
       cache_write: 6.5625
+    backfilled_from: '2026-09-01'
 - tier: priority
   endpoint: global
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-09-01'
     to: null
-    precision: first_seen
+    precision: backfill
     observed: '2026-12-04'
     source: https://aws.amazon.com/bedrock/pricing/
     prices:
@@ -181,14 +192,15 @@ offers:
       output: 26.25
       cache_read: 0.525
       cache_write: 6.5625
+    backfilled_from: '2026-09-01'
 - tier: priority
   endpoint: regional
   region: eu-central-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-09-01'
     to: null
-    precision: first_seen
+    precision: backfill
     observed: '2026-12-04'
     source: https://aws.amazon.com/bedrock/pricing/
     prices:
@@ -196,14 +208,15 @@ offers:
       output: 28.875
       cache_read: 0.5775
       cache_write: 7.21875
+    backfilled_from: '2026-09-01'
 - tier: priority
   endpoint: regional
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-09-01'
     to: null
-    precision: first_seen
+    precision: backfill
     observed: '2026-12-04'
     source: https://aws.amazon.com/bedrock/pricing/
     prices:
@@ -211,3 +224,4 @@ offers:
       output: 28.875
       cache_read: 0.5775
       cache_write: 7.21875
+    backfilled_from: '2026-09-01'

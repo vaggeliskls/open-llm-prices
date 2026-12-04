@@ -10,7 +10,7 @@ offers:
   region: eu-central-1
   context: short
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -20,12 +20,13 @@ offers:
       output: 50.0
       cache_read: 1.0
       cache_write: 12.5
+    backfilled_from: '2026-07-01'
 - tier: standard
   endpoint: global
   region: eu-central-1
   context: long
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -35,12 +36,13 @@ offers:
       output: 75.0
       cache_read: 2.0
       cache_write: 25.0
+    backfilled_from: '2026-07-01'
 - tier: standard
   endpoint: global
   region: us-east-1
   context: short
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -50,12 +52,13 @@ offers:
       output: 50.0
       cache_read: 1.0
       cache_write: 12.5
+    backfilled_from: '2026-07-01'
 - tier: standard
   endpoint: global
   region: us-east-1
   context: long
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -65,12 +68,13 @@ offers:
       output: 75.0
       cache_read: 2.0
       cache_write: 25.0
+    backfilled_from: '2026-07-01'
 - tier: standard
   endpoint: regional
   region: us-east-1
   context: short
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -80,12 +84,13 @@ offers:
       output: 55.0
       cache_read: 1.1
       cache_write: 13.75
+    backfilled_from: '2026-07-01'
 - tier: standard
   endpoint: regional
   region: us-east-1
   context: long
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -95,12 +100,13 @@ offers:
       output: 82.5
       cache_read: 2.2
       cache_write: 27.5
+    backfilled_from: '2026-07-01'
 - tier: ultrafast
   endpoint: global
   region: eu-central-1
   context: short
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -110,12 +116,13 @@ offers:
       output: 300.0
       cache_read: 6.0
       cache_write: 75.0
+    backfilled_from: '2026-07-01'
 - tier: ultrafast
   endpoint: global
   region: eu-central-1
   context: long
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -125,12 +132,13 @@ offers:
       output: 450.0
       cache_read: 12.0
       cache_write: 150.0
+    backfilled_from: '2026-07-01'
 - tier: ultrafast
   endpoint: global
   region: us-east-1
   context: short
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -140,12 +148,13 @@ offers:
       output: 300.0
       cache_read: 6.0
       cache_write: 75.0
+    backfilled_from: '2026-07-01'
 - tier: ultrafast
   endpoint: global
   region: us-east-1
   context: long
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -155,12 +164,13 @@ offers:
       output: 450.0
       cache_read: 12.0
       cache_write: 150.0
+    backfilled_from: '2026-07-01'
 - tier: ultrafast
   endpoint: regional
   region: us-east-1
   context: short
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -170,12 +180,13 @@ offers:
       output: 330.0
       cache_read: 6.6
       cache_write: 82.5
+    backfilled_from: '2026-07-01'
 - tier: ultrafast
   endpoint: regional
   region: us-east-1
   context: long
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -185,3 +196,4 @@ offers:
       output: 495.0
       cache_read: 13.2
       cache_write: 165.0
+    backfilled_from: '2026-07-01'

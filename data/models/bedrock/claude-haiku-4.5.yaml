@@ -10,7 +10,7 @@ offers:
   region: eu-central-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -21,12 +21,13 @@ offers:
       cache_read: 0.1
       cache_write: 1.25
       cache_write_long: 2.0
+    backfilled_from: '2026-07-01'
 - tier: standard
   endpoint: global
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -37,12 +38,13 @@ offers:
       cache_read: 0.1
       cache_write: 1.25
       cache_write_long: 2.0
+    backfilled_from: '2026-07-01'
 - tier: standard
   endpoint: regional
   region: eu-central-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -53,12 +55,13 @@ offers:
       cache_read: 0.11
       cache_write: 1.375
       cache_write_long: 2.2
+    backfilled_from: '2026-07-01'
 - tier: standard
   endpoint: regional
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -69,12 +72,13 @@ offers:
       cache_read: 0.11
       cache_write: 1.375
       cache_write_long: 2.2
+    backfilled_from: '2026-07-01'
 - tier: batch
   endpoint: global
   region: eu-central-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -82,12 +86,13 @@ offers:
     prices:
       input: 0.5
       output: 2.5
+    backfilled_from: '2026-07-01'
 - tier: batch
   endpoint: global
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -95,12 +100,13 @@ offers:
     prices:
       input: 0.5
       output: 2.5
+    backfilled_from: '2026-07-01'
 - tier: batch
   endpoint: regional
   region: eu-central-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -108,12 +114,13 @@ offers:
     prices:
       input: 0.55
       output: 2.75
+    backfilled_from: '2026-07-01'
 - tier: batch
   endpoint: regional
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2026-07-01'
     to: null
     precision: first_seen
     observed: '2026-12-04'
@@ -121,3 +128,4 @@ offers:
     prices:
       input: 0.55
       output: 2.75
+    backfilled_from: '2026-07-01'

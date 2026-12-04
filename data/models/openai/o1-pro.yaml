@@ -1,0 +1,27 @@
+provider: openai
+model: o1-pro
+name: o1-pro
+vendor: openai
+family: o1-pro
+status: retired
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-07-29'
+    to: '2026-11-03'
+    precision: first_seen
+    source: https://web.archive.org/web/20260729122800/https://developers.openai.com/api/docs/pricing.md
+    prices:
+      input: 150.0
+      output: 600.0
+- tier: batch
+  context: all
+  history:
+  - from: '2026-07-29'
+    to: '2026-11-03'
+    precision: first_seen
+    source: https://web.archive.org/web/20260729122800/https://developers.openai.com/api/docs/pricing.md
+    prices:
+      input: 75.0
+      output: 300.0

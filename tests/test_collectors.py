@@ -160,14 +160,80 @@ def test_bedrock_parse():
         ({"model": "Llama 3 8B", "provider": "Meta", "usagetype": "USE1-Llama3-8B-input-tokens", "inferenceType": "Input tokens"}, "1K tokens", "0.0003"),
         ({"model": "OpenAI GPT 5.4", "provider": "OpenAI", "usagetype": "USE1-gpt-5.4-input_tokens_long_ctx_global_standard", "inferenceType": "Input tokens"}, "1M tokens", "5"),
         ({"model": "OpenAI GPT 5.4", "provider": "OpenAI", "usagetype": "USE1-gpt-5.4-input_tokens_global_standard", "inferenceType": "Input tokens"}, "1M tokens", "2.5"),
+        ({**m, "usagetype": "USE1-MP:USE1_OutputTokenCount-Units", "inferenceType": "Output tokens"}, "1M tokens", "27.5"),
+        ({"model": "Llama 3 8B", "provider": "Meta", "usagetype": "USE1-Llama3-8B-output-tokens", "inferenceType": "Output tokens"}, "1K tokens", "0.0006"),
+        ({"model": "OpenAI GPT 5.4", "provider": "OpenAI", "usagetype": "USE1-gpt-5.4-output_tokens_long_ctx_global_standard", "inferenceType": "Output tokens"}, "1M tokens", "22.5"),
+        ({"model": "OpenAI GPT 5.4", "provider": "OpenAI", "usagetype": "USE1-gpt-5.4-output_tokens_global_standard", "inferenceType": "Output tokens"}, "1M tokens", "15"),
+        ({"model": "Old One", "provider": "Meta", "usagetype": "USE1-MP:USE1_InputTokenCount-Units", "inferenceType": "Input tokens"}, "1M tokens", "1"),
+        ({"model": "Old One", "provider": "Meta", "usagetype": "USE1-MP:USE1_OutputTokenCount-Units", "inferenceType": "Output tokens"}, "1M tokens", "2"),
+        ({"model": "Old One", "provider": "Meta", "usagetype": "USE1-MP:USE1_OutputTokenCount-Units", "inferenceType": "Output tokens"}, "1M tokens", "9"),
     ])
-    obs, _, _ = bedrock.parse([("AmazonBedrockFoundationModels", "us-east-1", doc)])
+    obs, warnings, _ = bedrock.parse([("AmazonBedrockFoundationModels", "us-east-1", doc)])
     by = {(o.model, o.key.tier, o.key.endpoint, o.key.context): o for o in obs}
     assert by[("claude-opus-4.5", "standard", "global", "all")].prices == {
         "input": 5, "output": 25, "cache_write": 6.25, "cache_write_long": 10}
-    assert by[("claude-opus-4.5", "standard", "regional", "all")].prices == {"input": 5.5}
-    assert by[("claude-opus-4.5", "batch", "regional", "all")].prices == {"input": 2.75}
-    assert by[("llama-3-8b", "standard", "regional", "all")].prices == {"input": 0.3}
-    assert by[("gpt-5.4", "standard", "global", "short")].prices == {"input": 2.5}  # vendor prefix stripped
-    assert by[("gpt-5.4", "standard", "global", "long")].prices == {"input": 5}
+    assert by[("claude-opus-4.5", "standard", "regional", "all")].prices == {"input": 5.5, "output": 27.5}
+    assert ("claude-opus-4.5", "batch", "regional", "all") not in by  # input only: incomplete, skipped
+    assert by[("llama-3-8b", "standard", "regional", "all")].prices == {"input": 0.3, "output": 0.6}
+    assert by[("gpt-5.4", "standard", "global", "short")].prices == {"input": 2.5, "output": 15}  # vendor prefix stripped
+    assert by[("gpt-5.4", "standard", "global", "long")].prices == {"input": 5, "output": 22.5}
+    assert not any(k[0] == "old-one" for k in by) and any("conflicting" in w for w in warnings)  # never pick one
     assert all(o.key.tier != "provisioned" for o in obs)
+
+
+def test_anthropic_old_layouts_and_names():
+    md = """
+| Model | Base Input Tokens | Cache Writes | Cache Hits | Output Tokens |
+| --- | --- | --- | --- | --- |
+| Claude 3.5 Sonnet | \\\\$3 / MTok | \\\\$3.75 / MTok | \\\\$0.30 / MTok | \\\\$15 / MTok |
+
+| Model | Base Input Tokens | Cache Writes | Cache Hits | Output Tokens |
+| --- | --- | --- | --- | --- |
+| Claude 3.5 Sonnet | $3 / MTok | $3.75 / MTok | $0.30 / MTok | $15 / MTok |
+| Claude 3 Opus | $15 / MTok | $18.75 / MTok | $1.50 / MTok | $75 / MTok |
+"""
+    obs, _ = anthropic.parse(md)
+    by = {o.model: o for o in obs}
+    assert set(by) == {"claude-sonnet-3.5", "claude-opus-3"}  # largest table wins; tier-first ids
+    assert by["claude-sonnet-3.5"].prices == {"input": 3, "cache_write": 3.75, "cache_read": 0.3, "output": 15}
+
+
+def test_html_tables_are_readable():
+    from llmprices.collectors.base import html_tables_to_markdown
+    html = "<table><tr><th>Model</th><th>Batch input</th><th>Batch output</th></tr><tr><td>Claude 3.7 Sonnet</td><td>$1.50 / MTok</td><td>$7.50 / MTok</td></tr></table>"
+    md = "| Model | Base input | Output |\n| --- | --- | --- |\n| Claude 3.7 Sonnet | $3 | $15 |\n\n" + html_tables_to_markdown(html)
+    obs, _ = anthropic.parse(md)
+    assert {(o.model, o.key.tier) for o in obs} == {("claude-sonnet-3.7", "standard"), ("claude-sonnet-3.7", "batch")}
+
+
+def test_bedrock_ids_stay_meaningful():
+    assert bedrock._model_slug("R1", "deepseek") == "deepseek-r1"
+    assert bedrock._model_slug("Mistral 7B", "mistral") == "mistral-7b"
+    assert bedrock._model_slug("OpenAI GPT 5.4", "openai") == "gpt-5.4"
+    assert bedrock._model_slug("Nova Pro", "amazon") == "nova-pro"
+
+
+def test_azure_0125_alias():
+    assert azure.decode_meter("gpt-35-trb16K-Batch-125-Outp-glbl Tokens").model == azure.decode_meter(
+        "gpt-35-turbo-16k-0125-Outp-regnl Tokens").model
+
+
+def test_anthropic_scheduled_price_rows():
+    from llmprices.collectors.anthropic import parse
+    md = ("| Model | Base Input Tokens | Output Tokens |\n| --- | --- | --- |\n"
+          "| Claude Sonnet 5 through August 31, 2026 | $2 / MTok | $10 / MTok |\n"
+          "| Claude Sonnet 5 starting September 1, 2026 | $3 / MTok | $15 / MTok |\n")
+    obs = parse(md)[0] if isinstance(parse(md), tuple) else parse(md)
+    assert [(o.model, o.prices["input"]) for o in obs] == [("claude-sonnet-5", 2.0)]
+
+
+def test_openai_older_layouts():
+    from llmprices.collectors.openai import parse
+    md = ("### Standard pricing data\n\n| Model | Short context input | Short context output | Long context input | Long context output |\n"
+          "| --- | --- | --- | --- | --- |\n| gpt-a | $1 | $2 | $2 | $3 |\n| gpt-b | $1 | $2 | - | - |\n\n"
+          "### Priority pricing data\n\n| Model | Input | Output |\n| --- | --- | --- |\n| gpt-a | $2 | $4 |\n\n"
+          "### Batch pricing data\n\n#### Batch\n\n| Model | Input | Output |\n| --- | --- | --- |\n| gpt-a | $0.5 | $1 |\n\n"
+          "#### Flex\n\n| Model | Input | Output |\n| --- | --- | --- |\n| gpt-a | $0.6 | $1.2 |\n")
+    got = {(o.model, o.key.tier, o.key.context): o.prices["input"] for o in parse(md)[0]}
+    assert got == {("gpt-a", "standard", "short"): 1, ("gpt-a", "standard", "long"): 2, ("gpt-b", "standard", "all"): 1,
+                   ("gpt-a", "fast", "all"): 2, ("gpt-a", "batch", "all"): 0.5, ("gpt-a", "flex", "all"): 0.6}

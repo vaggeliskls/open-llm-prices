@@ -82,8 +82,12 @@ def _vendor(attrs: dict) -> str:
 def _model_slug(name: str, vendor: str) -> str:
     name = re.sub(r"^(xai|google|openai|amazon|meta|mistral)\.", "", name.strip(), flags=re.I)
     slug = slugify(name)
-    if slug.startswith(vendor + "-"):  # "OpenAI GPT 5.4" -> gpt-5.4
-        slug = slug[len(vendor) + 1 :]
+    if vendor == "openai" and slug.startswith("openai-"):  # "OpenAI GPT 5.4" -> gpt-5.4
+        slug = slug[len("openai-") :]
+    # AWS lists some models by a bare name ("R1", "Command"); keep ids meaningful and unique.
+    prefix = vendor.split("-")[0]  # "mistral-ai" -> "mistral"
+    if "-" not in slug and vendor not in ("unknown", "amazon") and not slug.startswith(prefix):
+        slug = f"{prefix}-{slug}"
     return slug
 
 
@@ -91,6 +95,7 @@ def parse(offer_docs: list[tuple[str, str, dict]]) -> tuple[list[Observation], l
     """offer_docs: [(offer_code, region, price_list_json)]"""
     warnings: list[str] = []
     grouped: dict[tuple, dict] = {}
+    conflicted: set[tuple] = set()
     relevant: list[dict] = []
     for offer, region, doc in offer_docs:
         terms = doc.get("terms", {}).get("OnDemand", {})
@@ -117,7 +122,10 @@ def parse(offer_docs: list[tuple[str, str, dict]]) -> tuple[list[Observation], l
             gk = (model, tier, endpoint, region, context)
             entry = grouped.setdefault(gk, {"name": attrs["model"], "vendor": _vendor(attrs), "prices": {}})
             if field in entry["prices"] and entry["prices"][field] != price:
-                warnings.append(f"bedrock: conflicting {field} for {model} [{tier}/{endpoint}/{region}]")
+                # Two different prices for the same thing: never pick one, drop the offer.
+                if gk not in conflicted:
+                    warnings.append(f"bedrock: conflicting {field} price for {model} [{tier}/{endpoint}/{region}], offer skipped")
+                conflicted.add(gk)
                 continue
             entry["prices"][field] = price
             relevant.append({"offer": offer, "region": region, "sku": sku, "usagetype": attrs.get("usagetype"),
@@ -128,8 +136,10 @@ def parse(offer_docs: list[tuple[str, str, dict]]) -> tuple[list[Observation], l
     observations = []
     for (model, tier, endpoint, region, context), entry in grouped.items():
         prices = entry["prices"]
-        if "input" not in prices and "output" not in prices:
+        if (model, tier, endpoint, region, context) in conflicted:
             continue
+        if "input" not in prices or "output" not in prices:
+            continue  # a text model has both; half-listed rows are other products or incomplete listings
         if context == "all" and (model, tier, endpoint, region) in has_long:
             context = "short"
         observations.append(

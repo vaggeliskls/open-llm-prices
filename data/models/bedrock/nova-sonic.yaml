@@ -10,11 +10,19 @@ offers:
   region: us-east-1
   context: all
   history:
-  - from: '2026-12-04'
+  - from: '2025-04-01'
+    to: '2025-05-01'
+    precision: backfill
+    source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20250502183321/index.json
+    prices:
+      input: 3.4
+      output: 13.6
+  - from: '2025-06-01'
     to: null
-    precision: first_seen
+    precision: backfill
     observed: '2026-12-04'
     source: https://aws.amazon.com/bedrock/pricing/
     prices:
       input: 0.06
       output: 0.24
+    backfilled_from: '2025-06-01'

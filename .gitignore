@@ -5,3 +5,4 @@ __pycache__/
 .pytest_cache/
 collect-report.md
 .DS_Store
+.cache/

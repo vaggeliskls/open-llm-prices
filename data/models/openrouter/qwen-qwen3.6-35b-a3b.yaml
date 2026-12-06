@@ -9,9 +9,36 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-05'
     precision: first_seen
     observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen3.6-35b-a3b
+    prices:
+      input: 0.12
+      output: 0.9
+      cache_read: 0.108
+  - from: '2026-12-05'
+    to: '2026-12-06'
+    precision: observed
+    observed: '2026-12-05'
+    source: https://openrouter.ai/qwen/qwen3.6-35b-a3b
+    prices:
+      input: 0.102
+      output: 0.765
+      cache_read: 0.092
+  - from: '2026-12-06'
+    to: '2026-12-06'
+    precision: observed
+    observed: '2026-12-06'
+    source: https://openrouter.ai/qwen/qwen3.6-35b-a3b
+    prices:
+      input: 0.107
+      output: 0.805
+      cache_read: 0.097
+  - from: '2026-12-06'
+    to: null
+    precision: observed
+    observed: '2026-12-06'
     source: https://openrouter.ai/qwen/qwen3.6-35b-a3b
     prices:
       input: 0.12

@@ -9,11 +9,29 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-05'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/deepseek/deepseek-v4-pro
     prices:
       input: 0.77754
       output: 1.571
+      cache_read: 0.2
+  - from: '2026-12-05'
+    to: '2026-12-05'
+    precision: observed
+    observed: '2026-12-05'
+    source: https://openrouter.ai/deepseek/deepseek-v4-pro
+    prices:
+      input: 0.58488
+      output: 1.5216
+      cache_read: 0.22
+  - from: '2026-12-05'
+    to: null
+    precision: observed
+    observed: '2026-12-05'
+    source: https://openrouter.ai/deepseek/deepseek-v4-pro
+    prices:
+      input: 0.89
+      output: 1.5069
       cache_read: 0.2

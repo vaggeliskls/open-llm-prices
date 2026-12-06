@@ -9,7 +9,7 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-05'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/tencent/hy4-preview
@@ -17,3 +17,12 @@ offers:
       input: 0.7506
       output: 2.2509
       cache_read: 0.0378
+  - from: '2026-12-05'
+    to: null
+    precision: observed
+    observed: '2026-12-05'
+    source: https://openrouter.ai/tencent/hy4-preview
+    prices:
+      input: 0.834
+      output: 2.501
+      cache_read: 0.042

@@ -9,10 +9,18 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-06'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/deepseek/deepseek-chat
     prices:
       input: 0.2574
       output: 1.0287
+  - from: '2026-12-06'
+    to: null
+    precision: observed
+    observed: '2026-12-06'
+    source: https://openrouter.ai/deepseek/deepseek-chat
+    prices:
+      input: 0.32
+      output: 0.89

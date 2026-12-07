@@ -9,7 +9,7 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-05'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/deepseek/deepseek-v3.2
@@ -17,3 +17,21 @@ offers:
       input: 0.26
       output: 0.38
       cache_read: 0.13
+  - from: '2026-12-05'
+    to: '2026-12-05'
+    precision: observed
+    observed: '2026-12-05'
+    source: https://openrouter.ai/deepseek/deepseek-v3.2
+    prices:
+      input: 0.259
+      output: 0.8
+      cache_read: 0.14
+  - from: '2026-12-05'
+    to: null
+    precision: observed
+    observed: '2026-12-05'
+    source: https://openrouter.ai/deepseek/deepseek-v3.2
+    prices:
+      input: 0.28
+      output: 0.42
+      cache_read: 0.028

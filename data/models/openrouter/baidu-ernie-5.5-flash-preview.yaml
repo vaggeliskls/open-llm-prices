@@ -1,0 +1,19 @@
+provider: openrouter
+model: baidu-ernie-5.5-flash-preview
+name: ERNIE-5.5-Flash-Preview
+vendor: baidu
+family: ernie-5.5-flash-preview
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-07'
+    to: null
+    precision: observed
+    observed: '2026-12-07'
+    source: https://openrouter.ai/baidu/ernie-5.5-flash-preview
+    prices:
+      input: 0.28
+      output: 1.13
+      cache_read: 0.028

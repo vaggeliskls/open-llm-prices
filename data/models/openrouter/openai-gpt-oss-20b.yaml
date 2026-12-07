@@ -9,7 +9,7 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-06'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/openai/gpt-oss-20b
@@ -17,3 +17,12 @@ offers:
       input: 0.17
       output: 0.36
       cache_read: 0.09
+  - from: '2026-12-06'
+    to: null
+    precision: observed
+    observed: '2026-12-06'
+    source: https://openrouter.ai/openai/gpt-oss-20b
+    prices:
+      input: 0.03
+      output: 0.13
+      cache_read: 0.03

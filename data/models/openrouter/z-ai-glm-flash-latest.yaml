@@ -9,11 +9,20 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-08'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/~z-ai/glm-flash-latest
     prices:
       input: 0.0356
       output: 0.0815
+      cache_read: 0.03
+  - from: '2026-12-08'
+    to: null
+    precision: observed
+    observed: '2026-12-08'
+    source: https://openrouter.ai/~z-ai/glm-flash-latest
+    prices:
+      input: 0.0399
+      output: 0.0784
       cache_read: 0.03

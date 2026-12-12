@@ -1,0 +1,97 @@
+provider: bedrock
+model: gpt-6.3-astra
+name: OpenAI GPT-6.3 Astra
+vendor: openai
+family: gpt-6.3-astra
+status: active
+offers:
+- tier: standard
+  endpoint: global
+  region: eu-central-1
+  context: short
+  history:
+  - from: '2026-12-12'
+    to: null
+    precision: observed
+    observed: '2026-12-12'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 8.0
+      output: 40.0
+      cache_read: 0.4
+      cache_write: 10.0
+- tier: standard
+  endpoint: global
+  region: eu-central-1
+  context: long
+  history:
+  - from: '2026-12-12'
+    to: null
+    precision: observed
+    observed: '2026-12-12'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 16.0
+      output: 60.0
+      cache_read: 0.8
+      cache_write: 20.0
+- tier: standard
+  endpoint: global
+  region: us-east-1
+  context: short
+  history:
+  - from: '2026-12-12'
+    to: null
+    precision: observed
+    observed: '2026-12-12'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 8.0
+      output: 40.0
+      cache_read: 0.4
+      cache_write: 10.0
+- tier: standard
+  endpoint: global
+  region: us-east-1
+  context: long
+  history:
+  - from: '2026-12-12'
+    to: null
+    precision: observed
+    observed: '2026-12-12'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 16.0
+      output: 60.0
+      cache_read: 0.8
+      cache_write: 20.0
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: short
+  history:
+  - from: '2026-12-12'
+    to: null
+    precision: observed
+    observed: '2026-12-12'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 8.8
+      output: 44.0
+      cache_read: 0.44
+      cache_write: 11.0
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: long
+  history:
+  - from: '2026-12-12'
+    to: null
+    precision: observed
+    observed: '2026-12-12'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 17.6
+      output: 66.0
+      cache_read: 0.88
+      cache_write: 22.0

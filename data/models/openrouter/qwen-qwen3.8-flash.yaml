@@ -9,7 +9,7 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-08'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/qwen/qwen3.8-flash
@@ -17,3 +17,23 @@ offers:
       input: 0.15
       output: 0.47
       cache_read: 0.016
+  - from: '2026-12-08'
+    to: '2026-12-12'
+    precision: observed
+    observed: '2026-12-08'
+    source: https://openrouter.ai/qwen/qwen3.8-flash
+    prices:
+      input: 0.113
+      output: 0.382
+      cache_read: 0.014
+      cache_write: 0.177
+  - from: '2026-12-12'
+    to: null
+    precision: observed
+    observed: '2026-12-12'
+    source: https://openrouter.ai/qwen/qwen3.8-flash
+    prices:
+      input: 0.15
+      output: 0.47
+      cache_read: 0.016
+      cache_write: 0.2

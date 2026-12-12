@@ -9,9 +9,27 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-11'
     precision: first_seen
     observed: '2026-12-04'
+    source: https://openrouter.ai/qwen/qwen3.8-27b
+    prices:
+      input: 0.06
+      output: 1.96
+      cache_read: 0.059
+  - from: '2026-12-11'
+    to: '2026-12-12'
+    precision: observed
+    observed: '2026-12-11'
+    source: https://openrouter.ai/qwen/qwen3.8-27b
+    prices:
+      input: 0.04
+      output: 1.35
+      cache_read: 0.018
+  - from: '2026-12-12'
+    to: null
+    precision: observed
+    observed: '2026-12-12'
     source: https://openrouter.ai/qwen/qwen3.8-27b
     prices:
       input: 0.06

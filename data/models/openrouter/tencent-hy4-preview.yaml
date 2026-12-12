@@ -36,7 +36,7 @@ offers:
       output: 2.2509
       cache_read: 0.0378
   - from: '2026-12-07'
-    to: null
+    to: '2026-12-09'
     precision: observed
     observed: '2026-12-07'
     source: https://openrouter.ai/tencent/hy4-preview

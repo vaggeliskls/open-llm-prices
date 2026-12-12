@@ -18,7 +18,7 @@ offers:
       output: 2.15
       cache_read: 0.1
   - from: '2026-12-08'
-    to: null
+    to: '2026-12-09'
     precision: observed
     observed: '2026-12-08'
     source: https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b
@@ -26,3 +26,21 @@ offers:
       input: 0.25
       output: 2.0
       cache_read: 0.1
+  - from: '2026-12-09'
+    to: '2026-12-10'
+    precision: observed
+    observed: '2026-12-09'
+    source: https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b
+    prices:
+      input: 0.6
+      output: 2.4
+      cache_read: 0.12
+  - from: '2026-12-10'
+    to: null
+    precision: observed
+    observed: '2026-12-10'
+    source: https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b
+    prices:
+      input: 0.3
+      output: 1.2
+      cache_read: 0.06

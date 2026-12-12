@@ -9,7 +9,7 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-10'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/thinkingmachines/inkling
@@ -17,3 +17,21 @@ offers:
       input: 1.0
       output: 4.05
       cache_read: 0.17
+  - from: '2026-12-10'
+    to: '2026-12-12'
+    precision: observed
+    observed: '2026-12-10'
+    source: https://openrouter.ai/thinkingmachines/inkling
+    prices:
+      input: 1.25
+      output: 5.0625
+      cache_read: 0.2125
+  - from: '2026-12-12'
+    to: null
+    precision: observed
+    observed: '2026-12-12'
+    source: https://openrouter.ai/thinkingmachines/inkling
+    prices:
+      input: 1.2
+      output: 5.0
+      cache_read: 0.27

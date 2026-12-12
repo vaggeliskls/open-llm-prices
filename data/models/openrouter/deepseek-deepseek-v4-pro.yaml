@@ -27,9 +27,63 @@ offers:
       output: 1.5216
       cache_read: 0.22
   - from: '2026-12-05'
-    to: null
+    to: '2026-12-08'
     precision: observed
     observed: '2026-12-05'
+    source: https://openrouter.ai/deepseek/deepseek-v4-pro
+    prices:
+      input: 0.89
+      output: 1.5069
+      cache_read: 0.2
+  - from: '2026-12-08'
+    to: '2026-12-09'
+    precision: observed
+    observed: '2026-12-08'
+    source: https://openrouter.ai/deepseek/deepseek-v4-pro
+    prices:
+      input: 0.73698
+      output: 1.5087
+      cache_read: 0.21
+  - from: '2026-12-09'
+    to: '2026-12-10'
+    precision: observed
+    observed: '2026-12-09'
+    source: https://openrouter.ai/deepseek/deepseek-v4-pro
+    prices:
+      input: 0.89
+      output: 1.5069
+      cache_read: 0.2
+  - from: '2026-12-10'
+    to: '2026-12-10'
+    precision: observed
+    observed: '2026-12-10'
+    source: https://openrouter.ai/deepseek/deepseek-v4-pro
+    prices:
+      input: 0.53418
+      output: 1.5639
+      cache_read: 0.22
+  - from: '2026-12-10'
+    to: '2026-12-11'
+    precision: observed
+    observed: '2026-12-10'
+    source: https://openrouter.ai/deepseek/deepseek-v4-pro
+    prices:
+      input: 0.60347
+      output: 1.5157
+      cache_read: 0.22
+  - from: '2026-12-11'
+    to: '2026-12-12'
+    precision: observed
+    observed: '2026-12-11'
+    source: https://openrouter.ai/deepseek/deepseek-v4-pro
+    prices:
+      input: 0.70487
+      output: 1.531
+      cache_read: 0.21
+  - from: '2026-12-12'
+    to: null
+    precision: observed
+    observed: '2026-12-12'
     source: https://openrouter.ai/deepseek/deepseek-v4-pro
     prices:
       input: 0.89

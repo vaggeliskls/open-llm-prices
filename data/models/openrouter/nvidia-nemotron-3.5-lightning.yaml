@@ -9,7 +9,7 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-10'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/nvidia/nemotron-3.5-lightning
@@ -17,3 +17,21 @@ offers:
       input: 0.06
       output: 0.16
       cache_read: 0.03
+  - from: '2026-12-10'
+    to: '2026-12-12'
+    precision: observed
+    observed: '2026-12-10'
+    source: https://openrouter.ai/nvidia/nemotron-3.5-lightning
+    prices:
+      input: 0.025
+      output: 0.1
+      cache_read: 0.005
+  - from: '2026-12-12'
+    to: null
+    precision: observed
+    observed: '2026-12-12'
+    source: https://openrouter.ai/nvidia/nemotron-3.5-lightning
+    prices:
+      input: 0.05
+      output: 0.16
+      cache_read: 0.01

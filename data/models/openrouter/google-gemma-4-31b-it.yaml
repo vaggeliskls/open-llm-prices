@@ -9,9 +9,26 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-10'
     precision: first_seen
     observed: '2026-12-04'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.2
+      output: 0.4
+  - from: '2026-12-10'
+    to: '2026-12-10'
+    precision: observed
+    observed: '2026-12-10'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.1
+      output: 0.34
+      cache_read: 0.1
+  - from: '2026-12-10'
+    to: null
+    precision: observed
+    observed: '2026-12-10'
     source: https://openrouter.ai/google/gemma-4-31b-it
     prices:
       input: 0.2

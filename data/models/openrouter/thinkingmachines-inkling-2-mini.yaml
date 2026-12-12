@@ -18,7 +18,7 @@ offers:
       output: 0.24
       cache_read: 0.012
   - from: '2026-12-08'
-    to: null
+    to: '2026-12-08'
     precision: observed
     observed: '2026-12-08'
     source: https://openrouter.ai/thinkingmachines/inkling-2-mini
@@ -26,3 +26,12 @@ offers:
       input: 0.02475
       output: 0.099
       cache_read: 0.01176
+  - from: '2026-12-08'
+    to: null
+    precision: observed
+    observed: '2026-12-08'
+    source: https://openrouter.ai/thinkingmachines/inkling-2-mini
+    prices:
+      input: 0.06
+      output: 0.24
+      cache_read: 0.012

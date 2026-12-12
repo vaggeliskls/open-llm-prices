@@ -1,0 +1,18 @@
+provider: openrouter
+model: google-gemini-nano-banana-3
+name: Nano Banana 3
+vendor: google
+family: gemini-nano-banana-3
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-08'
+    to: null
+    precision: observed
+    observed: '2026-12-08'
+    source: https://openrouter.ai/google/gemini-nano-banana-3
+    prices:
+      input: 1.5
+      output: 7.5

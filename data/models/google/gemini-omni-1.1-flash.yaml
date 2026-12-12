@@ -9,7 +9,7 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-10'
     precision: first_seen
     observed: '2026-12-04'
     source: https://ai.google.dev/gemini-api/docs/pricing#gemini-omni-1.1-flash

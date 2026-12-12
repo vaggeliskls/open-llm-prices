@@ -18,7 +18,7 @@ offers:
       output: 1.2505
       cache_read: 0.021
   - from: '2026-12-05'
-    to: null
+    to: '2026-12-11'
     precision: observed
     observed: '2026-12-05'
     source: https://openrouter.ai/tencent/hy4
@@ -26,3 +26,12 @@ offers:
       input: 0.834
       output: 2.501
       cache_read: 0.042
+  - from: '2026-12-11'
+    to: null
+    precision: observed
+    observed: '2026-12-11'
+    source: https://openrouter.ai/tencent/hy4
+    prices:
+      input: 0.417
+      output: 1.2505
+      cache_read: 0.021

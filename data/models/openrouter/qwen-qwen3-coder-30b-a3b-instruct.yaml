@@ -9,10 +9,18 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-09'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/qwen/qwen3-coder-30b-a3b-instruct
     prices:
       input: 0.07
       output: 0.28
+  - from: '2026-12-09'
+    to: null
+    precision: observed
+    observed: '2026-12-09'
+    source: https://openrouter.ai/qwen/qwen3-coder-30b-a3b-instruct
+    prices:
+      input: 0.15
+      output: 0.6

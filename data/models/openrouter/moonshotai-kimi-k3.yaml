@@ -18,9 +18,27 @@ offers:
       output: 16.0
       cache_read: 0.182
   - from: '2026-12-05'
-    to: null
+    to: '2026-12-13'
     precision: observed
     observed: '2026-12-05'
+    source: https://openrouter.ai/moonshotai/kimi-k3
+    prices:
+      input: 0.192
+      output: 15.9
+      cache_read: 0.182
+  - from: '2026-12-13'
+    to: '2026-12-15'
+    precision: observed
+    observed: '2026-12-13'
+    source: https://openrouter.ai/moonshotai/kimi-k3
+    prices:
+      input: 1.5
+      output: 7.5
+      cache_read: 0.15
+  - from: '2026-12-15'
+    to: null
+    precision: observed
+    observed: '2026-12-15'
     source: https://openrouter.ai/moonshotai/kimi-k3
     prices:
       input: 0.192

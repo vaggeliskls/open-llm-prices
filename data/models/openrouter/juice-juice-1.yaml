@@ -1,0 +1,18 @@
+provider: openrouter
+model: juice-juice-1
+name: Juice 1
+vendor: juice
+family: juice-1
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-16'
+    to: null
+    precision: observed
+    observed: '2026-12-16'
+    source: https://openrouter.ai/juice/juice-1
+    prices:
+      input: 4.0
+      output: 22.0

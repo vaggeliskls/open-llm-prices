@@ -9,7 +9,7 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-16'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/upstage/solar-mini-4-5
@@ -17,3 +17,12 @@ offers:
       input: 0.01
       output: 0.04
       cache_read: 0.001
+  - from: '2026-12-16'
+    to: null
+    precision: observed
+    observed: '2026-12-16'
+    source: https://openrouter.ai/upstage/solar-mini-4-5
+    prices:
+      input: 0.03
+      output: 0.12
+      cache_read: 0.003

@@ -1,0 +1,19 @@
+provider: openrouter
+model: qwen-qwen3.8-flash-next
+name: Qwen3.8 Flash Next
+vendor: qwen
+family: qwen3.8-flash-next
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-16'
+    to: null
+    precision: observed
+    observed: '2026-12-16'
+    source: https://openrouter.ai/qwen/qwen3.8-flash-next
+    prices:
+      input: 0.15
+      output: 0.5
+      cache_read: 0.03

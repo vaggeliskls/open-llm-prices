@@ -19,7 +19,7 @@ offers:
       cache_read: 0.5
       cache_write: 6.25
   - from: '2026-12-07'
-    to: null
+    to: '2026-12-14'
     precision: observed
     observed: '2026-12-07'
     source: https://openrouter.ai/openai/gpt-5.6-sol
@@ -28,3 +28,13 @@ offers:
       output: 33.0
       cache_read: 0.55
       cache_write: 6.875
+  - from: '2026-12-14'
+    to: null
+    precision: observed
+    observed: '2026-12-14'
+    source: https://openrouter.ai/openai/gpt-5.6-sol
+    prices:
+      input: 5.0
+      output: 30.0
+      cache_read: 0.5
+      cache_write: 6.25

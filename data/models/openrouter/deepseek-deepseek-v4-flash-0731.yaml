@@ -18,9 +18,27 @@ offers:
       output: 0.27
       cache_read: 0.035
   - from: '2026-12-06'
-    to: null
+    to: '2026-12-08'
     precision: observed
     observed: '2026-12-06'
+    source: https://openrouter.ai/deepseek/deepseek-v4-flash-0731
+    prices:
+      input: 0.06
+      output: 0.18
+      cache_read: 0.015
+  - from: '2026-12-08'
+    to: '2026-12-10'
+    precision: observed
+    observed: '2026-12-08'
+    source: https://openrouter.ai/deepseek/deepseek-v4-flash-0731
+    prices:
+      input: 0.0458
+      output: 0.27
+      cache_read: 0.035
+  - from: '2026-12-10'
+    to: null
+    precision: observed
+    observed: '2026-12-10'
     source: https://openrouter.ai/deepseek/deepseek-v4-flash-0731
     prices:
       input: 0.06

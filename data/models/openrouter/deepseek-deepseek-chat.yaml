@@ -33,10 +33,18 @@ offers:
       input: 0.2574
       output: 1.0287
   - from: '2026-12-07'
-    to: null
+    to: '2026-12-16'
     precision: observed
     observed: '2026-12-07'
     source: https://openrouter.ai/deepseek/deepseek-chat
     prices:
       input: 0.32
       output: 0.89
+  - from: '2026-12-16'
+    to: null
+    precision: observed
+    observed: '2026-12-16'
+    source: https://openrouter.ai/deepseek/deepseek-chat
+    prices:
+      input: 0.2574
+      output: 1.0287

@@ -1,0 +1,28 @@
+provider: openrouter
+model: deepseek-deepseek-v4.1-flash-1214
+name: DeepSeek V4.1 Flash 1214
+vendor: deepseek
+family: deepseek-v4.1-flash-1214
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-14'
+    to: '2026-12-16'
+    precision: observed
+    observed: '2026-12-14'
+    source: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214
+    prices:
+      input: 0.15
+      output: 0.6
+      cache_read: 0.003
+  - from: '2026-12-16'
+    to: null
+    precision: observed
+    observed: '2026-12-16'
+    source: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214
+    prices:
+      input: 0.3
+      output: 1.2
+      cache_read: 0.006

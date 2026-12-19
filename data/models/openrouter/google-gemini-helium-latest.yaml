@@ -1,0 +1,19 @@
+provider: openrouter
+model: google-gemini-helium-latest
+name: Gemini Helium Latest
+vendor: ~google
+family: gemini-helium-latest
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-18'
+    to: null
+    precision: observed
+    observed: '2026-12-18'
+    source: https://openrouter.ai/~google/gemini-helium-latest
+    prices:
+      input: 1.5
+      output: 7.5
+      cache_read: 0.075

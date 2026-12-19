@@ -1,0 +1,19 @@
+provider: openrouter
+model: nex-agi-nex-ic
+name: Nex-IC
+vendor: nex-agi
+family: nex-ic
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-18'
+    to: null
+    precision: observed
+    observed: '2026-12-18'
+    source: https://openrouter.ai/nex-agi/nex-ic
+    prices:
+      input: 0.6
+      output: 2.4
+      cache_read: 0.012

@@ -1,0 +1,28 @@
+provider: openrouter
+model: mistralai-mistral-5-nano
+name: Mistral 5 Nano
+vendor: mistral
+family: mistral-5-nano
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-17'
+    to: '2026-12-18'
+    precision: observed
+    observed: '2026-12-17'
+    source: https://openrouter.ai/mistralai/mistral-5-nano
+    prices:
+      input: 0.0525
+      output: 0.15
+      cache_read: 0.00625
+  - from: '2026-12-18'
+    to: null
+    precision: observed
+    observed: '2026-12-18'
+    source: https://openrouter.ai/mistralai/mistral-5-nano
+    prices:
+      input: 0.042
+      output: 0.12
+      cache_read: 0.005

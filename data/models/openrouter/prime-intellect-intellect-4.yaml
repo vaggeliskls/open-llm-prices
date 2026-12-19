@@ -1,0 +1,19 @@
+provider: openrouter
+model: prime-intellect-intellect-4
+name: INTELLECT-4
+vendor: prime-intellect
+family: intellect-4
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-19'
+    to: null
+    precision: observed
+    observed: '2026-12-19'
+    source: https://openrouter.ai/prime-intellect/intellect-4
+    prices:
+      input: 0.1
+      output: 0.4
+      cache_read: 0.01

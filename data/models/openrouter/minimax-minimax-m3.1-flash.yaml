@@ -90,9 +90,63 @@ offers:
       output: 0.3
       cache_read: 0.0075
   - from: '2026-12-14'
-    to: null
+    to: '2026-12-16'
     precision: observed
     observed: '2026-12-14'
+    source: https://openrouter.ai/minimax/minimax-m3.1-flash
+    prices:
+      input: 0.15
+      output: 0.6
+      cache_read: 0.015
+  - from: '2026-12-16'
+    to: '2026-12-17'
+    precision: observed
+    observed: '2026-12-16'
+    source: https://openrouter.ai/minimax/minimax-m3.1-flash
+    prices:
+      input: 0.075
+      output: 0.3
+      cache_read: 0.0075
+  - from: '2026-12-17'
+    to: '2026-12-17'
+    precision: observed
+    observed: '2026-12-17'
+    source: https://openrouter.ai/minimax/minimax-m3.1-flash
+    prices:
+      input: 0.15
+      output: 0.6
+      cache_read: 0.015
+  - from: '2026-12-17'
+    to: '2026-12-18'
+    precision: observed
+    observed: '2026-12-17'
+    source: https://openrouter.ai/minimax/minimax-m3.1-flash
+    prices:
+      input: 0.075
+      output: 0.3
+      cache_read: 0.0075
+  - from: '2026-12-18'
+    to: '2026-12-18'
+    precision: observed
+    observed: '2026-12-18'
+    source: https://openrouter.ai/minimax/minimax-m3.1-flash
+    prices:
+      input: 0.15
+      output: 0.6
+      cache_read: 0.015
+  - from: '2026-12-18'
+    to: '2026-12-19'
+    precision: observed
+    observed: '2026-12-18'
+    source: https://openrouter.ai/minimax/minimax-m3.1-flash
+    prices:
+      input: 0.075
+      output: 0.3
+      cache_read: 0.0075
+  - from: '2026-12-19'
+    to: null
+    precision: observed
+    observed: '2026-12-19'
     source: https://openrouter.ai/minimax/minimax-m3.1-flash
     prices:
       input: 0.15

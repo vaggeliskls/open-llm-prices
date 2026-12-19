@@ -63,7 +63,7 @@ offers:
       output: 2.0
       cache_read: 0.3
   - from: '2026-12-16'
-    to: null
+    to: '2026-12-16'
     precision: observed
     observed: '2026-12-16'
     source: https://openrouter.ai/deepseek/deepseek-v4-pro-0813
@@ -71,3 +71,12 @@ offers:
       input: 1.32
       output: 3.96
       cache_read: 0.044
+  - from: '2026-12-16'
+    to: null
+    precision: observed
+    observed: '2026-12-16'
+    source: https://openrouter.ai/deepseek/deepseek-v4-pro-0813
+    prices:
+      input: 0.66
+      output: 1.98
+      cache_read: 0.022

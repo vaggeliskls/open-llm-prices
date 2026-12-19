@@ -9,7 +9,7 @@ offers:
   context: all
   history:
   - from: '2026-12-16'
-    to: null
+    to: '2026-12-17'
     precision: observed
     observed: '2026-12-16'
     source: https://openrouter.ai/qwen/qwen3.8-flash-next

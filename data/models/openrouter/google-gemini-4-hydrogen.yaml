@@ -9,7 +9,7 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-18'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/google/gemini-4-hydrogen
@@ -18,3 +18,12 @@ offers:
       output: 7.5
       cache_read: 0.075
       cache_write: 0.083333
+  - from: '2026-12-18'
+    to: null
+    precision: observed
+    observed: '2026-12-18'
+    source: https://openrouter.ai/google/gemini-4-hydrogen
+    prices:
+      input: 1.5
+      output: 7.5
+      cache_read: 0.075

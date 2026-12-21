@@ -9,7 +9,7 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-18'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/~google/gemini-pro-latest
@@ -18,3 +18,12 @@ offers:
       output: 20.0
       cache_read: 0.2
       cache_write: 0.375
+  - from: '2026-12-18'
+    to: null
+    precision: observed
+    observed: '2026-12-18'
+    source: https://openrouter.ai/~google/gemini-pro-latest
+    prices:
+      input: 4.0
+      output: 20.0
+      cache_read: 0.2

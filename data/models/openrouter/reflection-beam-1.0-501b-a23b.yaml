@@ -27,7 +27,7 @@ offers:
       output: 1.0
       cache_read: 0.05
   - from: '2026-12-15'
-    to: null
+    to: '2026-12-17'
     precision: observed
     observed: '2026-12-15'
     source: https://openrouter.ai/reflection/beam-1.0-501b-a23b
@@ -35,3 +35,21 @@ offers:
       input: 0.3
       output: 1.0
       cache_read: 0.04
+  - from: '2026-12-17'
+    to: '2026-12-17'
+    precision: observed
+    observed: '2026-12-17'
+    source: https://openrouter.ai/reflection/beam-1.0-501b-a23b
+    prices:
+      input: 0.26
+      output: 1.0
+      cache_read: 0.04
+  - from: '2026-12-17'
+    to: null
+    precision: observed
+    observed: '2026-12-17'
+    source: https://openrouter.ai/reflection/beam-1.0-501b-a23b
+    prices:
+      input: 0.125
+      output: 0.4
+      cache_read: 0.015

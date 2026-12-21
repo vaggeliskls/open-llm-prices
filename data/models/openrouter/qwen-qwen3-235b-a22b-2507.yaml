@@ -18,10 +18,19 @@ offers:
       output: 0.8
       cache_read: 0.05
   - from: '2026-12-09'
-    to: null
+    to: '2026-12-21'
     precision: observed
     observed: '2026-12-09'
     source: https://openrouter.ai/qwen/qwen3-235b-a22b-2507
     prices:
       input: 0.09
       output: 0.55
+  - from: '2026-12-21'
+    to: null
+    precision: observed
+    observed: '2026-12-21'
+    source: https://openrouter.ai/qwen/qwen3-235b-a22b-2507
+    prices:
+      input: 0.14
+      output: 0.8
+      cache_read: 0.05

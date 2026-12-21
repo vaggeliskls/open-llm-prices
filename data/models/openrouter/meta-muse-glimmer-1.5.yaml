@@ -1,0 +1,19 @@
+provider: openrouter
+model: meta-muse-glimmer-1.5
+name: Muse Glimmer 1.5
+vendor: meta
+family: muse-glimmer-1.5
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-19'
+    to: null
+    precision: observed
+    observed: '2026-12-19'
+    source: https://openrouter.ai/meta/muse-glimmer-1.5
+    prices:
+      input: 0.3
+      output: 1.2
+      cache_read: 0.04

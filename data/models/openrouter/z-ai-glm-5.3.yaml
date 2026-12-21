@@ -9,7 +9,7 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-21'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/z-ai/glm-5.3
@@ -17,3 +17,12 @@ offers:
       input: 0.0697
       output: 1.4
       cache_read: 0.0689
+  - from: '2026-12-21'
+    to: null
+    precision: observed
+    observed: '2026-12-21'
+    source: https://openrouter.ai/z-ai/glm-5.3
+    prices:
+      input: 0.0774
+      output: 1.554
+      cache_read: 0.0765

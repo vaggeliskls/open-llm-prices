@@ -26,9 +26,26 @@ offers:
       output: 0.05
       cache_read: 0.02
   - from: '2026-12-09'
-    to: null
+    to: '2026-12-20'
     precision: observed
     observed: '2026-12-09'
+    source: https://openrouter.ai/google/gemma-3-4b-it
+    prices:
+      input: 0.05
+      output: 0.1
+  - from: '2026-12-20'
+    to: '2026-12-21'
+    precision: observed
+    observed: '2026-12-20'
+    source: https://openrouter.ai/google/gemma-3-4b-it
+    prices:
+      input: 0.04
+      output: 0.05
+      cache_read: 0.02
+  - from: '2026-12-21'
+    to: null
+    precision: observed
+    observed: '2026-12-21'
     source: https://openrouter.ai/google/gemma-3-4b-it
     prices:
       input: 0.05

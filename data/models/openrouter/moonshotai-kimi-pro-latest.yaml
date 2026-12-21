@@ -27,7 +27,7 @@ offers:
       output: 8.1
       cache_read: 0.18
   - from: '2026-12-14'
-    to: null
+    to: '2026-12-17'
     precision: observed
     observed: '2026-12-14'
     source: https://openrouter.ai/~moonshotai/kimi-pro-latest
@@ -35,3 +35,21 @@ offers:
       input: 0.21
       output: 8.1
       cache_read: 0.18
+  - from: '2026-12-17'
+    to: '2026-12-21'
+    precision: observed
+    observed: '2026-12-17'
+    source: https://openrouter.ai/~moonshotai/kimi-pro-latest
+    prices:
+      input: 0.207
+      output: 8.1
+      cache_read: 0.155
+  - from: '2026-12-21'
+    to: null
+    precision: observed
+    observed: '2026-12-21'
+    source: https://openrouter.ai/~moonshotai/kimi-pro-latest
+    prices:
+      input: 0.2298
+      output: 8.991
+      cache_read: 0.17205

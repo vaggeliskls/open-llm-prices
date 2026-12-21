@@ -18,10 +18,19 @@ offers:
       output: 0.187
       cache_read: 0.03
   - from: '2026-12-05'
-    to: null
+    to: '2026-12-19'
     precision: observed
     observed: '2026-12-05'
     source: https://openrouter.ai/openai/gpt-oss-120b
     prices:
       input: 0.09
       output: 0.36
+  - from: '2026-12-19'
+    to: null
+    precision: observed
+    observed: '2026-12-19'
+    source: https://openrouter.ai/openai/gpt-oss-120b
+    prices:
+      input: 0.037
+      output: 0.17
+      cache_read: 0.0185

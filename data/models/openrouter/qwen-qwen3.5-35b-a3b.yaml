@@ -18,7 +18,7 @@ offers:
       output: 1.0
       cache_read: 0.05
   - from: '2026-12-16'
-    to: null
+    to: '2026-12-16'
     precision: observed
     observed: '2026-12-16'
     source: https://openrouter.ai/qwen/qwen3.5-35b-a3b
@@ -26,3 +26,30 @@ offers:
       input: 0.15
       output: 1.0
       cache_read: 0.05
+  - from: '2026-12-16'
+    to: '2026-12-20'
+    precision: observed
+    observed: '2026-12-16'
+    source: https://openrouter.ai/qwen/qwen3.5-35b-a3b
+    prices:
+      input: 0.065
+      output: 0.75
+      cache_read: 0.0325
+  - from: '2026-12-20'
+    to: '2026-12-20'
+    precision: observed
+    observed: '2026-12-20'
+    source: https://openrouter.ai/qwen/qwen3.5-35b-a3b
+    prices:
+      input: 0.15
+      output: 1.0
+      cache_read: 0.05
+  - from: '2026-12-20'
+    to: null
+    precision: observed
+    observed: '2026-12-20'
+    source: https://openrouter.ai/qwen/qwen3.5-35b-a3b
+    prices:
+      input: 0.065
+      output: 0.75
+      cache_read: 0.0325

@@ -9,7 +9,7 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-20'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/moonshotai/kimi-k2.5
@@ -17,3 +17,29 @@ offers:
       input: 0.5
       output: 2.5
       cache_read: 0.15
+  - from: '2026-12-20'
+    to: '2026-12-20'
+    precision: observed
+    observed: '2026-12-20'
+    source: https://openrouter.ai/moonshotai/kimi-k2.5
+    prices:
+      input: 0.6
+      output: 3.0
+  - from: '2026-12-20'
+    to: '2026-12-21'
+    precision: observed
+    observed: '2026-12-20'
+    source: https://openrouter.ai/moonshotai/kimi-k2.5
+    prices:
+      input: 0.5
+      output: 2.5
+      cache_read: 0.15
+  - from: '2026-12-21'
+    to: null
+    precision: observed
+    observed: '2026-12-21'
+    source: https://openrouter.ai/moonshotai/kimi-k2.5
+    prices:
+      input: 0.6
+      output: 3.0
+      cache_read: 0.1

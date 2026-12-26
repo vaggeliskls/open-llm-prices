@@ -9,7 +9,7 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-24'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/meta-llama/llama-3.1-8b-instruct
@@ -17,3 +17,11 @@ offers:
       input: 0.05
       output: 0.08
       cache_read: 0.025
+  - from: '2026-12-24'
+    to: null
+    precision: observed
+    observed: '2026-12-24'
+    source: https://openrouter.ai/meta-llama/llama-3.1-8b-instruct
+    prices:
+      input: 0.02
+      output: 0.04

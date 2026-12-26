@@ -81,9 +81,45 @@ offers:
       output: 2.95
       cache_read: 0.17014
   - from: '2026-12-20'
-    to: null
+    to: '2026-12-22'
     precision: observed
     observed: '2026-12-20'
+    source: https://openrouter.ai/z-ai/glm-5.1
+    prices:
+      input: 0.966
+      output: 3.036
+      cache_read: 0.1794
+  - from: '2026-12-22'
+    to: '2026-12-23'
+    precision: observed
+    observed: '2026-12-22'
+    source: https://openrouter.ai/z-ai/glm-5.1
+    prices:
+      input: 1.25
+      output: 4.0
+      cache_read: 0.2
+  - from: '2026-12-23'
+    to: '2026-12-23'
+    precision: observed
+    observed: '2026-12-23'
+    source: https://openrouter.ai/z-ai/glm-5.1
+    prices:
+      input: 0.966
+      output: 3.036
+      cache_read: 0.1794
+  - from: '2026-12-23'
+    to: '2026-12-24'
+    precision: observed
+    observed: '2026-12-23'
+    source: https://openrouter.ai/z-ai/glm-5.1
+    prices:
+      input: 1.25
+      output: 4.0
+      cache_read: 0.2
+  - from: '2026-12-24'
+    to: null
+    precision: observed
+    observed: '2026-12-24'
     source: https://openrouter.ai/z-ai/glm-5.1
     prices:
       input: 0.966

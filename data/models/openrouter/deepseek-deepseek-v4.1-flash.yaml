@@ -63,7 +63,7 @@ offers:
       output: 0.48
       cache_read: 0.018
   - from: '2026-12-21'
-    to: null
+    to: '2026-12-25'
     precision: observed
     observed: '2026-12-21'
     source: https://openrouter.ai/deepseek/deepseek-v4.1-flash
@@ -71,3 +71,30 @@ offers:
       input: 0.13
       output: 0.59
       cache_read: 0.002
+  - from: '2026-12-25'
+    to: '2026-12-26'
+    precision: observed
+    observed: '2026-12-25'
+    source: https://openrouter.ai/deepseek/deepseek-v4.1-flash
+    prices:
+      input: 0.05
+      output: 0.24
+      cache_read: 0.018
+  - from: '2026-12-26'
+    to: '2026-12-26'
+    precision: observed
+    observed: '2026-12-26'
+    source: https://openrouter.ai/deepseek/deepseek-v4.1-flash
+    prices:
+      input: 0.13
+      output: 0.59
+      cache_read: 0.002
+  - from: '2026-12-26'
+    to: null
+    precision: observed
+    observed: '2026-12-26'
+    source: https://openrouter.ai/deepseek/deepseek-v4.1-flash
+    prices:
+      input: 0.05
+      output: 0.24
+      cache_read: 0.018

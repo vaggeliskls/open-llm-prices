@@ -26,7 +26,7 @@ offers:
       input: 0.09
       output: 1.1
   - from: '2026-12-16'
-    to: null
+    to: '2026-12-23'
     precision: observed
     observed: '2026-12-16'
     source: https://openrouter.ai/qwen/qwen3-next-80b-a3b-instruct
@@ -34,3 +34,11 @@ offers:
       input: 0.1
       output: 1.1
       cache_read: 0.07
+  - from: '2026-12-23'
+    to: null
+    precision: observed
+    observed: '2026-12-23'
+    source: https://openrouter.ai/qwen/qwen3-next-80b-a3b-instruct
+    prices:
+      input: 0.09
+      output: 1.1

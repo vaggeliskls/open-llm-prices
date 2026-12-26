@@ -9,7 +9,7 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-24'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/deepseek/deepseek-v4-flash-vision-exp
@@ -17,3 +17,12 @@ offers:
       input: 0.2156
       output: 0.6468
       cache_read: 0.00686
+  - from: '2026-12-24'
+    to: null
+    precision: observed
+    observed: '2026-12-24'
+    source: https://openrouter.ai/deepseek/deepseek-v4-flash-vision-exp
+    prices:
+      input: 0.2156
+      output: 0.6468
+      cache_read: 0.0069

@@ -26,10 +26,143 @@ offers:
       output: 0.34
       cache_read: 0.1
   - from: '2026-12-10'
-    to: null
+    to: '2026-12-25'
     precision: observed
     observed: '2026-12-10'
     source: https://openrouter.ai/google/gemma-4-31b-it
     prices:
       input: 0.2
       output: 0.4
+  - from: '2026-12-25'
+    to: '2026-12-25'
+    precision: observed
+    observed: '2026-12-25'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.069
+      output: 0.115
+      cache_read: 0.034
+  - from: '2026-12-25'
+    to: '2026-12-26'
+    precision: observed
+    observed: '2026-12-25'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.089
+      output: 0.148
+      cache_read: 0.044
+  - from: '2026-12-26'
+    to: '2026-12-27'
+    precision: observed
+    observed: '2026-12-26'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.069
+      output: 0.116
+      cache_read: 0.034
+  - from: '2026-12-27'
+    to: '2026-12-27'
+    precision: observed
+    observed: '2026-12-27'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.2
+      output: 0.4
+  - from: '2026-12-27'
+    to: '2026-12-28'
+    precision: observed
+    observed: '2026-12-27'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.069
+      output: 0.116
+      cache_read: 0.034
+  - from: '2026-12-28'
+    to: '2026-12-29'
+    precision: observed
+    observed: '2026-12-28'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.2
+      output: 0.4
+  - from: '2026-12-29'
+    to: '2026-12-29'
+    precision: observed
+    observed: '2026-12-29'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.063
+      output: 0.106
+      cache_read: 0.032
+  - from: '2026-12-29'
+    to: '2026-12-30'
+    precision: observed
+    observed: '2026-12-29'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.083
+      output: 0.139
+      cache_read: 0.042
+  - from: '2026-12-30'
+    to: '2026-12-30'
+    precision: observed
+    observed: '2026-12-30'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.079
+      output: 0.132
+      cache_read: 0.039
+  - from: '2026-12-30'
+    to: '2026-12-31'
+    precision: observed
+    observed: '2026-12-30'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.087
+      output: 0.146
+      cache_read: 0.044
+  - from: '2026-12-31'
+    to: '2026-12-31'
+    precision: observed
+    observed: '2026-12-31'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.076
+      output: 0.127
+      cache_read: 0.038
+  - from: '2026-12-31'
+    to: '2027-01-01'
+    precision: observed
+    observed: '2026-12-31'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.079
+      output: 0.132
+      cache_read: 0.039
+  - from: '2027-01-01'
+    to: '2027-01-02'
+    precision: observed
+    observed: '2027-01-01'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.041
+      output: 0.069
+      cache_read: 0.021
+  - from: '2027-01-02'
+    to: '2027-01-02'
+    precision: observed
+    observed: '2027-01-02'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.059
+      output: 0.098
+      cache_read: 0.029
+  - from: '2027-01-02'
+    to: null
+    precision: observed
+    observed: '2027-01-02'
+    source: https://openrouter.ai/google/gemma-4-31b-it
+    prices:
+      input: 0.083
+      output: 0.14
+      cache_read: 0.042

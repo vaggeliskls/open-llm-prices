@@ -18,7 +18,7 @@ offers:
       output: 0.15
       cache_read: 0.00625
   - from: '2026-12-18'
-    to: null
+    to: '2027-01-01'
     precision: observed
     observed: '2026-12-18'
     source: https://openrouter.ai/mistralai/mistral-5-nano
@@ -26,3 +26,12 @@ offers:
       input: 0.042
       output: 0.12
       cache_read: 0.005
+  - from: '2027-01-01'
+    to: null
+    precision: observed
+    observed: '2027-01-01'
+    source: https://openrouter.ai/mistralai/mistral-5-nano
+    prices:
+      input: 0.084
+      output: 0.24
+      cache_read: 0.01

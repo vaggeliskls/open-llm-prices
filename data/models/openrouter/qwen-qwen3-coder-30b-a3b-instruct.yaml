@@ -17,9 +17,25 @@ offers:
       input: 0.07
       output: 0.28
   - from: '2026-12-09'
-    to: null
+    to: '2026-12-28'
     precision: observed
     observed: '2026-12-09'
+    source: https://openrouter.ai/qwen/qwen3-coder-30b-a3b-instruct
+    prices:
+      input: 0.15
+      output: 0.6
+  - from: '2026-12-28'
+    to: '2027-01-02'
+    precision: observed
+    observed: '2026-12-28'
+    source: https://openrouter.ai/qwen/qwen3-coder-30b-a3b-instruct
+    prices:
+      input: 0.07
+      output: 0.28
+  - from: '2027-01-02'
+    to: null
+    precision: observed
+    observed: '2027-01-02'
     source: https://openrouter.ai/qwen/qwen3-coder-30b-a3b-instruct
     prices:
       input: 0.15

@@ -63,7 +63,7 @@ offers:
       output: 0.096
       cache_read: 0.01
   - from: '2026-12-21'
-    to: null
+    to: '2026-12-28'
     precision: observed
     observed: '2026-12-21'
     source: https://openrouter.ai/nvidia/nemotron-3.5-lightning
@@ -71,3 +71,12 @@ offers:
       input: 0.025
       output: 0.1
       cache_read: 0.005
+  - from: '2026-12-28'
+    to: null
+    precision: observed
+    observed: '2026-12-28'
+    source: https://openrouter.ai/nvidia/nemotron-3.5-lightning
+    prices:
+      input: 0.05
+      output: 0.16
+      cache_read: 0.01

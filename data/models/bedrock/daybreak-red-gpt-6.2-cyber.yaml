@@ -1,0 +1,97 @@
+provider: bedrock
+model: daybreak-red-gpt-6.2-cyber
+name: 'OpenAI Daybreak Red: GPT-6.2 Cyber'
+vendor: openai
+family: daybreak-red-gpt-6.2-cyber
+status: active
+offers:
+- tier: standard
+  endpoint: global
+  region: eu-central-1
+  context: short
+  history:
+  - from: '2026-12-22'
+    to: null
+    precision: observed
+    observed: '2026-12-22'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 40.0
+      output: 200.0
+      cache_read: 2.0
+      cache_write: 50.0
+- tier: standard
+  endpoint: global
+  region: eu-central-1
+  context: long
+  history:
+  - from: '2026-12-22'
+    to: null
+    precision: observed
+    observed: '2026-12-22'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 80.0
+      output: 300.0
+      cache_read: 4.0
+      cache_write: 100.0
+- tier: standard
+  endpoint: global
+  region: us-east-1
+  context: short
+  history:
+  - from: '2026-12-22'
+    to: null
+    precision: observed
+    observed: '2026-12-22'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 40.0
+      output: 200.0
+      cache_read: 2.0
+      cache_write: 50.0
+- tier: standard
+  endpoint: global
+  region: us-east-1
+  context: long
+  history:
+  - from: '2026-12-22'
+    to: null
+    precision: observed
+    observed: '2026-12-22'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 80.0
+      output: 300.0
+      cache_read: 4.0
+      cache_write: 100.0
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: short
+  history:
+  - from: '2026-12-22'
+    to: null
+    precision: observed
+    observed: '2026-12-22'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 44.0
+      output: 220.0
+      cache_read: 2.2
+      cache_write: 55.0
+- tier: standard
+  endpoint: regional
+  region: us-east-1
+  context: long
+  history:
+  - from: '2026-12-22'
+    to: null
+    precision: observed
+    observed: '2026-12-22'
+    source: https://aws.amazon.com/bedrock/pricing/
+    prices:
+      input: 88.0
+      output: 330.0
+      cache_read: 4.4
+      cache_write: 110.0

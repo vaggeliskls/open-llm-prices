@@ -1,0 +1,26 @@
+provider: openrouter
+model: scaledown-toolcall-fast
+name: Toolcall Fast
+vendor: scaledown
+family: toolcall-fast
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-22'
+    to: '2026-12-23'
+    precision: observed
+    observed: '2026-12-22'
+    source: https://openrouter.ai/scaledown/toolcall-fast
+    prices:
+      input: 0.04
+      output: 0.0
+  - from: '2026-12-23'
+    to: null
+    precision: observed
+    observed: '2026-12-23'
+    source: https://openrouter.ai/scaledown/toolcall-fast
+    prices:
+      input: 0.04
+      output: 0.0

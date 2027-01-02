@@ -1,0 +1,19 @@
+provider: openrouter
+model: upstage-solar-mini4
+name: Solar Mini 4
+vendor: upstage
+family: solar-mini4
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2027-01-02'
+    to: null
+    precision: observed
+    observed: '2027-01-02'
+    source: https://openrouter.ai/upstage/solar-mini4
+    prices:
+      input: 0.05
+      output: 0.2
+      cache_read: 0.005

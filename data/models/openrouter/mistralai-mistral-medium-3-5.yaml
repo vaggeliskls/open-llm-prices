@@ -9,10 +9,19 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2027-01-02'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/mistralai/mistral-medium-3-5
     prices:
       input: 1.5
       output: 7.5
+  - from: '2027-01-02'
+    to: null
+    precision: observed
+    observed: '2027-01-02'
+    source: https://openrouter.ai/mistralai/mistral-medium-3-5
+    prices:
+      input: 1.5
+      output: 7.5
+      cache_read: 0.15

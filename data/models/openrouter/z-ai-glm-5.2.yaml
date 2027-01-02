@@ -18,7 +18,7 @@ offers:
       output: 5.8
       cache_read: 0.006
   - from: '2026-12-13'
-    to: null
+    to: '2026-12-30'
     precision: observed
     observed: '2026-12-13'
     source: https://openrouter.ai/z-ai/glm-5.2
@@ -26,3 +26,12 @@ offers:
       input: 0.62
       output: 2.42
       cache_read: 0.14
+  - from: '2026-12-30'
+    to: null
+    precision: observed
+    observed: '2026-12-30'
+    source: https://openrouter.ai/z-ai/glm-5.2
+    prices:
+      input: 0.065
+      output: 5.2
+      cache_read: 0.055

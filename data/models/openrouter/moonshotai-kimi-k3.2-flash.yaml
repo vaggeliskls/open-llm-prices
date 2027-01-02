@@ -1,0 +1,19 @@
+provider: openrouter
+model: moonshotai-kimi-k3.2-flash
+name: Kimi K3.2 Flash
+vendor: moonshotai
+family: kimi-k3.2-flash
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2026-12-25'
+    to: null
+    precision: observed
+    observed: '2026-12-25'
+    source: https://openrouter.ai/moonshotai/kimi-k3.2-flash
+    prices:
+      input: 0.3
+      output: 1.2
+      cache_read: 0.006

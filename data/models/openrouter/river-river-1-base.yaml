@@ -1,0 +1,28 @@
+provider: openrouter
+model: river-river-1-base
+name: River-1 Base
+vendor: river
+family: river-1-base
+status: active
+offers:
+- tier: standard
+  context: all
+  history:
+  - from: '2027-01-01'
+    to: '2027-01-02'
+    precision: observed
+    observed: '2027-01-01'
+    source: https://openrouter.ai/river/river-1-base
+    prices:
+      input: 1.0
+      output: 5.0
+      cache_read: 0.1
+  - from: '2027-01-02'
+    to: null
+    precision: observed
+    observed: '2027-01-02'
+    source: https://openrouter.ai/river/river-1-base
+    prices:
+      input: 0.5
+      output: 2.5
+      cache_read: 0.05

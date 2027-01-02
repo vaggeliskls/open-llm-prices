@@ -9,11 +9,21 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2026-12-25'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/qwen/qwen3.5-plus-20260420
     prices:
       input: 0.3
       output: 1.8
+      cache_write: 0.375
+  - from: '2026-12-25'
+    to: null
+    precision: observed
+    observed: '2026-12-25'
+    source: https://openrouter.ai/qwen/qwen3.5-plus-20260420
+    prices:
+      input: 0.3
+      output: 1.8
+      cache_read: 0.03
       cache_write: 0.375

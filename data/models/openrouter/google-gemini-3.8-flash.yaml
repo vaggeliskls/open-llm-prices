@@ -9,7 +9,7 @@ offers:
   context: all
   history:
   - from: '2026-12-04'
-    to: null
+    to: '2027-01-01'
     precision: first_seen
     observed: '2026-12-04'
     source: https://openrouter.ai/google/gemini-3.8-flash
@@ -18,3 +18,13 @@ offers:
       output: 4.125
       cache_read: 0.0825
       cache_write: 0.041667
+  - from: '2027-01-01'
+    to: null
+    precision: observed
+    observed: '2027-01-01'
+    source: https://openrouter.ai/google/gemini-3.8-flash
+    prices:
+      input: 1.65
+      output: 8.25
+      cache_read: 0.165
+      cache_write: 0.083333

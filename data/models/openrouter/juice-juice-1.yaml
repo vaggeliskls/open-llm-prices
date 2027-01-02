@@ -17,10 +17,18 @@ offers:
       input: 4.0
       output: 22.0
   - from: '2026-12-16'
-    to: null
+    to: '2026-12-23'
     precision: observed
     observed: '2026-12-16'
     source: https://openrouter.ai/juice/juice-1
     prices:
       input: 3.2
       output: 17.6
+  - from: '2026-12-23'
+    to: null
+    precision: observed
+    observed: '2026-12-23'
+    source: https://openrouter.ai/juice/juice-1
+    prices:
+      input: 4.0
+      output: 22.0
